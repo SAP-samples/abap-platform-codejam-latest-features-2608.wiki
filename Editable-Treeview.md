@@ -62,7 +62,7 @@ The Editable Treeview feature requires specific hierarchical data modeling. That
 
 
 > [!IMPORTANT]  
-> For organization purposes, please use the pre-generated feature-specific package for Collaborative Draft in AI5: `ZDEVELOPER_TREEVIEW_###`
+> For organization purposes, please use the pre-generated feature-specific package for Treeview in AI5: `ZDEVELOPER_TREEVIEW_###`
 
 
 
