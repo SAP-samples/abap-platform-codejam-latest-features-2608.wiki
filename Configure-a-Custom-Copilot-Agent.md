@@ -26,8 +26,8 @@ To start using the agent, follow the guide in [Agent Docu](<insert docu>)  ?? wi
 
 ## 3. Follow the follow steps in Visual Studio Code  
  
-### 3.1 Open GitHub Copilot Chat (Ctrl+Shift+I / Cmd+Shift+I).
-### 3.2 In the chat input bar, click the agent selector icon (</>) to open the agent dropdown.
+#### 3.1 Open GitHub Copilot Chat (Ctrl+Shift+I / Cmd+Shift+I).
+#### 3.2 In the chat input bar, click the agent selector icon (</>) to open the agent dropdown.
 #### 3.3 Select "Configure Custom Agents..." at the bottom of the list. Then click on "+ Create new custom agent..."
 #### 3.4 Select copilot agent and give a name for your Agent. Click Enter. 
  Visual Studio Code opens a new agent.md file for editing (stored in .github/ in your workspace).
