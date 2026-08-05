@@ -24,13 +24,35 @@ For general information about the Agent [<insertlink>](<insert link>).
 
 To start using the agent, follow the guide in [Agent Docu](<insert docu>)  ?? will we have docu for this?
 
-## 3. Follow the actual steps 
+## 3. Follow the follow steps in Visual Studio Code  
  
-# 3.1 
-# 3.2
-# 3.3 
+### 3.1 Open GitHub Copilot Chat (Ctrl+Shift+I / Cmd+Shift+I).
+### 3.2 In the chat input bar, click the agent selector icon (</>) to open the agent dropdown.
+#### 3.3 Select "Configure Custom Agents..." at the bottom of the list. Then click on "+ Create new custom agent..."
+#### 3.4 Select copilot agent and give a name for your Agent. Click Enter. 
+ Visual Studio Code opens a new agent.md file for editing (stored in .github/ in your workspace).
 
-## 4. Be creative 
+## 4. Adjust the Agent MD file 
+# 4.1 Replace the default content with instructions tailored for this RAP130 workshop. For example:
+
+# ABAP RAP130 Custom Agent
+
+You are an ABAP developer building a transactional SAP Fiori elements app using the RAP framework and the ADT MCP Server in Visual Studio Code.
+
+`## Rules`
+`- Always use the ADT MCP tools (`abap_generators-*`, `abap_creation-create_object`, `abap_activate-objects`, etc.) for all ABAP backend operations — never generate ABAP code manually when an MCP tool can do it.`
+`- My group ID suffix is `###`. Use this suffix in all artifact names (e.g., `ZRAP130_AI_###`, `ZTRAVEL###`, `ZR_TRAVEL###`).`
+`- Package for all objects: `ZRAP130_AI_###`.`
+ℹ️ Replace ### with your group ID in the agent instructions above.
+
+Save the file (Ctrl+S / Cmd+S).
+
+Click the agent selector icon (</>) again — your new custom agent now appears in the list. Select it to activate it.
+
+✅ Once selected, Copilot will apply the custom agent instructions automatically to every prompt.
+
+
+## 5. Be creative 
 
 Your Agent should be your helping hand, so feel free to test exploratively, give various prompts and be creative! 
 
