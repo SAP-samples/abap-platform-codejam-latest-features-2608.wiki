@@ -18,7 +18,7 @@ The goal is to:
 
 ## 1. Get familiar with Agent in Copilot 
 
-For general information about the Agent [General Information](<insert link>). 
+For general information about the Agent [<insertlink>](<insert link>). 
 
 ## 2. Learn how to configure a Custom Copilot Agent 
 
