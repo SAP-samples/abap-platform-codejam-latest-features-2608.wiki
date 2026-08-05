@@ -9,7 +9,8 @@ In the RAP world, the requirement to create a ABAP RAP BO is the very first step
 ### Prerequisites
  1. Make sure to have an up-to-date version of the _ABAP Development Tools in Eclipse_ (ADT): [Installation Tutorial](https://developers.sap.com/tutorials/abap-install-adt.html)
  2. Make sure that you correctly followed the section _Technical Setup for the Event_, i.e know your participant number so that you can identify your development package in the ABAP System. 
- 3. Ensure to have the Copilot installed either in your ADT or in Visual Studio Code
+ 3. GitHub Copilot License (already mentioned as a prerequisite for CodeJam registration) 
+ 4. Visual Studio Code with Copilot installed 
  
 The goal is to: 
 
