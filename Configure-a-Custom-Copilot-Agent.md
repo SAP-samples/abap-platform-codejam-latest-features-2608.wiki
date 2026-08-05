@@ -1,6 +1,6 @@
 ## Feature Overview
 
-In the RAP world, the requirement to create a RAP BO is the very first step to start with. Among various existing generators ( see more [here](https://help.sap.com/docs/abap-cloud/abap-rap/generating-rap-business-service-with-generate-abap-repository-objects-wizard) ), OData UI Service from Scratch Generator is the wizard that actually allows you to reach this step from scratch, namely from an empty package. As the name implies, the Generator will then build an end-to-end a full-blown RAP UI service for you. 
+In the RAP world, the requirement to create a RAP BO is the very first step to start with. Among various existing generators ( see more [here](https://help.sap.com/docs/abap-cloud/abap-rap/generating-rap-business-service-with-generate-abap-repository-objects-wizard) ), Agent is the wizard that actually allows you to reach this step from scratch, namely from an empty package. As the name implies, the Generator will then build an end-to-end a full-blown RAP UI service for you. 
 
 ***
 
