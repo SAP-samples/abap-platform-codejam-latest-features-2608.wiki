@@ -1,6 +1,6 @@
 ## Feature Overview
 
-In the RAP world, the requirement to create a ABAP RAP BO is the very first step to start with. Among various existing helpers like generators, now it is also possible to use an actual Agent as your assistant  in your RAP development. The idea of this guide is to help you configure such an Agent through an iterative process: prompt the agent to perform a task, observe the result, and let the agent persist learned best practices in MD files. Get the experience with the development journey itself. 
+In the RAP world, the requirement to create a ABAP RAP BO is the very first step to start with. Among various existing helpers, now it is also possible to use an actual Agent as your assistant for this step. The idea of this guide is to help you configure such an Agent through an iterative process: prompt the agent to perform a task, observe the result, and let the agent persist learned best practices in MD files. Get the experience with the development journey itself. 
 
 ***
 
