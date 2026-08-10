@@ -1,6 +1,6 @@
 ## Feature Overview
 
-*ABAP Development Tools for Visual Studio Code* (ADT for VS Code) is the IDE you will use throughout RAP 130 to create, edit, activate, and test ABAP objects directly from VS Code — without switching to a browser or Eclipse.
+*ABAP Development Tools for Visual Studio Code* (ADT for VS Code) is the IDE you will use throughout RAP 130 to create, edit, activate, and test ABAP objects directly from VS Code.
 
 The purpose of this exercise is to familiarize you with the core VS Code / ADT mechanics before diving into Exercise 2. The four sub-exercises below cover everything you will use repeatedly throughout the rest of RAP 130.
 
