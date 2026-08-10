@@ -35,6 +35,12 @@ To start using the agent, follow the guide in [Agent Docu](<insert docu>)  ?? wi
 Visual Studio Code opens a new agent.md file for editing (stored in .github/ in your workspace).
 
 ## 4. Adjust the Agent MD file
+> [!IMPORTANT] 
+> Please ensure that your ADT MCP Server is running as below: 
+
+<img width="900" height="600" alt="image" src="https://github.tools.sap/user-attachments/assets/40c0c9e2-f167-408b-b18a-04f8c19627de" />
+
+
 Replace the default content with instructions tailored for this CodeJam. For example:
 
     # ABAP CodeJam Custom Agent
