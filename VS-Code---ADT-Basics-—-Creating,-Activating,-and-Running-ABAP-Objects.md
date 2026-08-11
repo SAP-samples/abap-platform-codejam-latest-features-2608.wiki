@@ -50,7 +50,7 @@ Every ABAP object type (CDS data definition, service definition, service binding
    - **Name**: object name (e.g. `ZC_TRAVEL_###`)
    - **Description**: short description
    - **Referenced Object** *(optional)*: CDS entity or database table to pre-populate fields
-5. Assign a **transport request** (required for on-prem systems)
+5. Assign a **transport request**
 6. Click **Finish**
 
 The object is created as **inactive** in the ABAP Repository, appears under the package in the **Explorer** sidebar, and opens in the editor.
