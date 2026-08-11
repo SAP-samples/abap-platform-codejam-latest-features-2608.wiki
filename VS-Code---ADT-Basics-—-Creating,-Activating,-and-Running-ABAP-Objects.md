@@ -67,7 +67,6 @@ Objects must be **activated** before they are usable (visible in the ABAP Dictio
 |---|---|---|
 | Keyboard shortcut | `Ctrl+F3` | `Cmd+F3` |
 | Command Palette | `Ctrl+Shift+P` → **ABAP: Activate** | `Cmd+Shift+P` → **ABAP: Activate** |
-| Toolbar | **Activate** button at the bottom toolbar | same |
 
 **Multiple objects:**
 
@@ -75,7 +74,7 @@ Objects must be **activated** before they are usable (visible in the ABAP Dictio
 |---|---|---|
 | Keyboard shortcut | `Ctrl+Shift+F3` | `Cmd+Shift+F3` |
 | Command Palette | `Ctrl+Shift+P` → **ABAP: Activate All...** | `Cmd+Shift+P` → **ABAP: Activate All...** |
-| Toolbar | **Activate** button at the bottom toolbar | same |
+| Toolbar | **Activate All** button at the bottom toolbar | same |
 
 > **Important:** ADT performs a **syntax check** before activation. Activation may succeed even with syntax errors — check the **Problems** panel afterward. Warnings don't block activation.
 
