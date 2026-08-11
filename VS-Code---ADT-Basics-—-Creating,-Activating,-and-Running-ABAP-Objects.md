@@ -120,6 +120,9 @@ define service ZUI_TRAVEL_O4_### {
 3. Click **Preview** to open the Fiori Elements app in your browser
 4. Test the app (list report, object page, create/update/delete if enabled)
 
+<img width="602" height="438" alt="image" src="https://github.tools.sap/user-attachments/assets/2d572358-9f41-45a7-b9c2-4de3afbf19a5" />
+
+
 > **Tip:** You'll create and test business services multiple times in RAP 130. This is how you verify the generated app works before moving to the next exercise.
 
 ### 4. Navigate the Project Explorer
