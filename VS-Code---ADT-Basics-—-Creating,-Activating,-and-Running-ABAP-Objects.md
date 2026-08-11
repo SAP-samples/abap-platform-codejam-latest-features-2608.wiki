@@ -128,20 +128,8 @@ define service ZUI_TRAVEL_O4_### {
 
 The **Explorer** sidebar (left side of VS Code) shows your ABAP project structure, grouped by object type:
 
-```
-📁 ZRAP130_AI_###
-  📁 Core Data Services
-    📄 ZC_TRAVEL_###
-    📄 ZC_BOOKING_###
-  📁 Business Services
-    📄 ZUI_TRAVEL_O4_###
-  📁 Service Bindings
-    📄 ZTRAVEL_O4_###
-  📁 Behavior Definitions
-    📄 ZR_TRAVEL_###
-  📁 Classes
-    📄 ZBP_R_TRAVEL_###
-```
+<img width="330" height="697" alt="image" src="https://github.tools.sap/user-attachments/assets/55311eda-da9c-4745-92d5-200a55884694" />
+
 
 | Task | How |
 |---|---|
