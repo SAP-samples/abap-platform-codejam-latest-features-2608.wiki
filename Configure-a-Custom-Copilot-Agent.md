@@ -57,7 +57,13 @@ Save the file (Ctrl+S / Cmd+S).
 
 (Click the agent selector icon (</>) again — your new custom agent now appears in the list. Select it to activate it.
 
-ℹ️ Once selected, Copilot will apply the custom agent instructions automatically to every prompt you give.
+ℹ️ Once selected, Copilot will apply the custom agent instructions automatically to every prompt you give and the rules you gave ib the md file. 
+
+## 5. Here is a list of some prompts/rules you can start with: 
+1. Create a RAP managed BO 
+2. Rename the field X to Y in my BO 
+3. Add a new field named "X" to my BO 
+4. Create a determination that sets value X always to Y on modify 
 
 
 ## 5. Be creative 
