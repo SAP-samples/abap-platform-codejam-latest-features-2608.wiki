@@ -73,6 +73,7 @@ Save the file (Ctrl+S / Cmd+S).
 3. Add a new field named "X" to my BO 
 4. Create a determination that sets value X always to Y on modify 
 
+You can add these requirement either as prompts, or persist them in your md file. 
 
 ## 5. Be creative! 
 
