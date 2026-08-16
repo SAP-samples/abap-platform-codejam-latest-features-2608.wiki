@@ -75,7 +75,15 @@ Save the file (Ctrl+S / Cmd+S).
 
 You can add these requirement either as prompts, or persist them in your md file. 
 
-## 5. Be creative! 
+
+## 5. OPTIONAL
+You can also create a Custom Agent via the Copilot in ADT. The custom agent option is not enabled in SAP yet and therefore you do not see 'abap-developer' Agent in there. In order to ensure that copilot follows the instruction that you want for your agent, you need to click on copilot settings -> Custom Instructions and add your instructions there. With this limitation you can have only one agent for a project. There is a link with instructions under Copilot Instructions: [CustomInstructions](https://docs.github.com/en/copilot/how-tos/copilot-on-github/customize-copilot/add-custom-instructions/add-repository-instructions?tool=eclipse) and [EclipseInstructions](https://docs.github.com/en/copilot/how-tos/configure-custom-instructions-in-your-ide/add-repository-instructions-in-your-ide?tool=eclipse). 
+
+In principle, the steps of giving prompts and persisting the rules should work. Sometimes however you might get an error like Session not found. For example, in the case when you want to rename a field. The field will be renamed, but the artifacts remain non active due to the error. This is a known limitation. In this case, try to restart the ADT. It might help. 
+In general however, be aware that the performance with the Copilot in ADT is slower, hence we highly recommned the Visual Studio Code. 
+
+
+## 6. Be creative! 
 
 Your Agent should be your helping hand, so feel free to test exploratively, give various prompts and change the rules accordingly!
 
@@ -84,3 +92,5 @@ Your Agent should be your helping hand, so feel free to test exploratively, give
 - We appreciate your feedback. See [Tell Us what You Think](./../blob/main/README.md#tell-us-what-you-think).
 
 ***
+
+
