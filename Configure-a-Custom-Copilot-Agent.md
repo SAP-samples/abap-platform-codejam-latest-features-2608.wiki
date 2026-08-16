@@ -46,7 +46,7 @@ Visual Studio Code opens a new agent.md file for editing (stored in .github/ in 
 > [!IMPORTANT] 
 > Please ensure that your ADT MCP Server is running as below: 
 
-<img width="900" height="600" alt="image" src="https://github.tools.sap/user-attachments/assets/40c0c9e2-f167-408b-b18a-04f8c19627de" />
+<img width="900" height="500" alt="image" src="https://github.tools.sap/user-attachments/assets/40c0c9e2-f167-408b-b18a-04f8c19627de" />
 
 
 Replace the default content with instructions tailored for this CodeJam. For example:
@@ -65,7 +65,7 @@ Save the file (Ctrl+S / Cmd+S).
 
 (Click the agent selector icon (</>) again — your new custom agent now appears in the list. Select it to activate it.
 
-ℹ️ Once selected, Copilot will apply the custom agent instructions automatically to every prompt you give and the rules you gave ib the md file. 
+ℹ️ Once selected, Copilot will apply the custom agent instructions automatically to every prompt you give and the rules you gave in the md file. 
 
 ## 4. Here is a list of some prompts/rules you can start with: 
 1. Create a RAP managed BO 
