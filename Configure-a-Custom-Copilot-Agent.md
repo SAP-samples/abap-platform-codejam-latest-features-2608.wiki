@@ -21,20 +21,28 @@ The goal is to:
 * Get familiar with the concept of configuring a Custom Agent in Copilot 
 * Use it continuously as a helping assistant when you need to build an ABAP RAP BO 
 
-## 1. Get familiar with Agent in Copilot 
-For general information about the Agent [<insertlink>](<insert link>). 
+## 1. Get familiar with Custom Agent in Copilot 
+A custom agent is a named Copilot Chat persona/workflow that you define in a markdown file, usually an .agent.md file.
+It tells Copilot things like:
+
+* what role to play, for example “ABAP RAP developer”
+* when the agent should be used
+* which tools it may use
+* what rules it must follow
+* what naming/package/system conventions apply
+* what kind of task input it expects
+
 
 ## 2. Learn how to configure a Custom Copilot Agent 
-To start using the agent, follow the guide in [Agent Docu](<insert docu>)  ?? will we have docu for this?
+The steps below show you how to configure a Custom Agent in Visual Studio Code. 
 
-## 3. Follow the follow steps in Visual Studio Code  
 1. ####  Open GitHub Copilot Chat (Ctrl+Shift+I / Cmd+Shift+I).
 1. ####  In the chat input bar, click the agent selector icon (</>) to open the agent dropdown.
 1. ####  Select "Configure Custom Agents..." at the bottom of the list. Then click on "+ Create new custom agent..."
 1. ####  Select copilot agent and give a name for your Agent. Click Enter. 
 Visual Studio Code opens a new agent.md file for editing (stored in .github/ in your workspace).
 
-## 4. Adjust the Agent MD file
+## 3. Adjust the Agent MD file
 > [!IMPORTANT] 
 > Please ensure that your ADT MCP Server is running as below: 
 
@@ -59,14 +67,14 @@ Save the file (Ctrl+S / Cmd+S).
 
 ℹ️ Once selected, Copilot will apply the custom agent instructions automatically to every prompt you give and the rules you gave ib the md file. 
 
-## 5. Here is a list of some prompts/rules you can start with: 
+## 4. Here is a list of some prompts/rules you can start with: 
 1. Create a RAP managed BO 
 2. Rename the field X to Y in my BO 
 3. Add a new field named "X" to my BO 
 4. Create a determination that sets value X always to Y on modify 
 
 
-## 5. Be creative 
+## 5. Be creative! 
 
 Your Agent should be your helping hand, so feel free to test exploratively, give various prompts and change the rules accordingly!
 
