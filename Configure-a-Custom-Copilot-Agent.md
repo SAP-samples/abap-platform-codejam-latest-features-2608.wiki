@@ -75,8 +75,16 @@ Visual Studio Code opens automatically a new MD file (with the name you gave) fo
     My group ID suffix is `###`. Use this suffix in all artifact names (e.g., `ZRAP_AI_###`, `ZTRAVEL###`, `ZR_TRAVEL###`).
     - Package for all objects: `ZRAP_AI_###`.
 
-Replace ### with your group ID in the Agent instructions above. Ensure that the package to generate artifacts is correctly given. 
-Save the file (Ctrl+S / Cmd+S).
+
+First task: Replace ### with your group ID in the Agent instructions above. You can do this via the Copilot chat, by giving the prompt: Change my suffix from '###' to <your suffix>. The Custom Agent if selected, knows exactly the file to change and asks for your permission to do that change like below: 
+<img width="900" height="500" alt="changeSuffixViaChat" src="https://github.tools.sap/user-attachments/assets/66742959-9285-4453-b9e5-a244b3495a0e" />
+
+After clicking Allow Once, the change will take place. Ensure to click Keep button. The first change should be seen as below (in this example the suffix is 'Z00'). 
+<img width="900" height="500" alt="ChangeSuffixSuccessfully" src="https://github.tools.sap/user-attachments/assets/f93b1073-2cbd-4b7f-ba9a-0e2b35767c59" />
+0'
+
+You can of course change this manually directly to the MD file. 
+Save the MD file (Ctrl+S / Cmd+S).
 
 The content of your MD file should look like this: 
 
@@ -87,13 +95,29 @@ The content of your MD file should look like this:
 Here is a list of some prompts/rules you can start with: 
  1. Give the following prompt in your Copilot Chat: _Create a RAP managed Business Object_
 
-The Custom Agent will read your MD file and follow the rules given. Namely, it should create the artifacts in the specified package and use tha naming convention defined. It will inform and ask you to confirm accordingly, like below: 
+The Custom Agent will read your MD file and follow the rules given. Namely, it should create the artifacts in the specified package and use tha naming convention defined. It will always inform and ask you to allow the changes accordingly, like below: 
+
+1. Get list of ABAP Destinations
+<img width="900" height="500" alt="1_ABAP_lisdestinations_allow" src="https://github.tools.sap/user-attachments/assets/2818e0fa-9bbf-480d-954d-b437b865c505" />
+
+2. Run abap_transport 
+2. Get Schema
+3. abap_generators - generate objects 
+<img width="900" height="500" alt="3_Allow_abap_generators" src="https://github.tools.sap/user-attachments/assets/c8034ddf-27eb-4c96-994b-97fe3f2800a5" />
+
+4. Generate Schema 
+5. Generate Objects
+6. Activation of objects 
+
+Please note that the generation will some seconds. 
 
 As a result you should see a RAP managed Business Object created for you in your package. The RAP Business Objects artifacts are activated, excpet the Service Binding. Please publish and activate it  
+<img width="900" height="500" alt="ActivationSuccessful" src="https://github.tools.sap/user-attachments/assets/5c032011-7225-49da-8691-05aed7310402" />
 
 
-## 6. Rename a field in your Business Object. 
-Now that we have ...
+
+## 6. Rename a field your Business Object. 
+
  2. Add a new rule to your MD file. Rename the field X to Y in my Business Object 
  3. Add a new field named "X" to my Business Object
  4. Create a determination that sets value X always to Y on modify 
