@@ -37,7 +37,7 @@ It tells Copilot things like:
 
 <img width="900" height="500" alt="image" src="https://github.tools.sap/user-attachments/assets/40c0c9e2-f167-408b-b18a-04f8c19627de" />
 
-## 2.Connect to the system via Visual Studio Code and add your ABAP Destination as Folder to your Workspace  
+## 2. Connect to the system via Visual Studio Code and add your ABAP Destination as Folder to your Workspace  
  1. In View Tab, open the Command Palette (Ctrl + Shift + P) 
  2. Type ">" and choose the option: ABAP: Logon to the Destination ..
  3. Select the System and give your pasword.
@@ -83,12 +83,17 @@ The content of your MD file should look like this:
 <img width="900" height="500" alt="InitialContent" src="https://github.tools.sap/user-attachments/assets/e6bc22aa-13e8-4fca-91fa-1d654e4d1ef6" />
 
 
-## 4. Now that you have some initial instructions to your Custom Agent, let us try to create our RAP Business Object. 
+## 5. Now that you have some initial instructions to your Custom Agent, let us try to create our RAP Business Object. 
 Here is a list of some prompts/rules you can start with: 
  1. Give the following prompt in your Copilot Chat: _Create a RAP managed Business Object_
 
-The Custom Agent will read your MD file and follow the rules given. It will create the artifacts in the specified package, it will use that naming convention and inform you about this. 
+The Custom Agent will read your MD file and follow the rules given. Namely, it should create the artifacts in the specified package and use tha naming convention defined. It will inform and ask you to confirm accordingly, like below: 
 
+As a result you should see a RAP managed Business Object created for you in your package. The RAP Business Objects artifacts are activated, excpet the Service Binding. Please publish and activate it  
+
+
+## 6. Rename a field in your Business Object. 
+Now that we have ...
  2. Add a new rule to your MD file. Rename the field X to Y in my Business Object 
  3. Add a new field named "X" to my Business Object
  4. Create a determination that sets value X always to Y on modify 
