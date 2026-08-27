@@ -32,51 +32,74 @@ It tells Copilot things like:
 * what naming/package/system conventions apply
 * what kind of task input it expects
 
-
-## 2. Learn how to configure a Custom Copilot Agent 
-The steps below show you how to configure a Custom Agent in Visual Studio Code. 
-
-1. ####  Open GitHub Copilot Chat (Ctrl+Shift+I / Cmd+Shift+I).
-1. ####  In the chat input bar, click the agent selector icon (</>) to open the agent dropdown.
-1. ####  Select "Configure Custom Agents..." at the bottom of the list. Then click on "+ Create new custom agent..."
-1. ####  Select Copilot Agent and give a name. Click Enter. 
-Visual Studio Code opens a new agent.md file for editing (stored in .github/ in your workspace).
-
-## 3. Adjust the Agent MD file
 > [!IMPORTANT] 
-> Please ensure that your ADT MCP Server is running as below: 
+> Please first ensure that your ADT MCP Server is running as below: 
 
 <img width="900" height="500" alt="image" src="https://github.tools.sap/user-attachments/assets/40c0c9e2-f167-408b-b18a-04f8c19627de" />
 
+## 2.Connect to the system via Visual Studio Code and add your ABAP Destination as Folder to your Workspace  
+1. In View Tab, open the Command Palette (Ctrl + Shift + P) 
+2. Type ">" and choose the option: ABAP: Logon to the Destination ..
+3. Select the System and give your pasword.
+4. Type ">" again and select the option: "ABAP: Add Destiantion as Folder to Workspace"  => you should see the System and your package in your Explorer Workspace 
 
-Replace the default content with instructions tailored for this CodeJam. For example:
+## 3. Learn how to configure a Custom Copilot Agent 
+The steps below show you how to configure a Custom Agent in Visual Studio Code. 
+
+### 1.Open GitHub Copilot Chat (Ctrl+Shift+I / Cmd+Shift+I).
+### 2.In the chat input bar, click the agent selector icon (</>) to open the agent dropdown.
+### 3.Select "Configure Custom Agents..." at the bottom of the list. Then click on "+ Create new custom agent..."
+### 4.Select the option _~/.copilot/agents Global (only used by Copilot Agents)_ and give a name to your Custom Agent. Click Enter. 
+
+Visual Studio Code opens automatically a new md file (with the name you gave) for editing (stored in .github/ in your workspace).
+<img width="900" height="500" alt="MDfile_Agent" src="https://github.tools.sap/user-attachments/assets/d6d1e80d-f086-458c-94c6-febb8f6fb633" />
+
+(Click the agent selector icon (</>) again — your new Custom Agent now appears in the list. Select it to activate it.
+
+ℹ️ Once selected, Copilot will apply the Custom Agent instructions automatically to every prompt you give and the rules you gave in your MD file. 
+
+## 4. Initial adjustment of your Agent MD file
+### 4.1 Enable the button Configure Tools by removing the '#' in front of tools. This allows you to always synchronize with Tools similarly as in the Copilot Chat. 
+
+<img width="900" height="500" alt="ConfigureTools" src="https://github.tools.sap/user-attachments/assets/c717cc10-74c9-4e27-82bb-1c2df8b150bf" />
+
+
+### 4.2 Replace the default content with some initial instructions tailored for this CodeJam. For example:
 
     # ABAP CodeJam Custom Agent
 
-    You are an ABAP developer building a transactional SAP Fiori elements app using the RAP framework and the ADT MCP Server in Visual Studio Code.
+    You are an RAP ABAP developer building a transactional SAP Fiori elements app using the RAP framework and the ADT MCP Server in Visual Studio Code.
 
     ## Rules
     - Always use the ADT MCP tools (`abap_generators-*`, `abap_creation-create_object`, `abap_activate-objects`, etc.) for all ABAP backend operations —     never generate ABAP code manually when an MCP tool can do it.
     My group ID suffix is `###`. Use this suffix in all artifact names (e.g., `ZRAP_AI_###`, `ZTRAVEL###`, `ZR_TRAVEL###`).
     - Package for all objects: `ZRAP_AI_###`.
 
-Replace ### with your group ID in the agent instructions above.
+Replace ### with your group ID in the Agent instructions above. Ensure that the package to generate artifacts is correctly given. 
 Save the file (Ctrl+S / Cmd+S).
 
-(Click the agent selector icon (</>) again — your new custom agent now appears in the list. Select it to activate it.
+The content of your MD file should look like this: 
 
-ℹ️ Once selected, Copilot will apply the Custom Agent instructions automatically to every prompt you give and the rules you gave in the md file. 
+<img width="900" height="500" alt="InitialContent" src="https://github.tools.sap/user-attachments/assets/e6bc22aa-13e8-4fca-91fa-1d654e4d1ef6" />
 
-## 4. Here is a list of some prompts/rules you can start with: 
-1. Create a RAP managed Business Object
-2. Rename the field X to Y in my Business Object 
+
+## 4. Now that you have some initial instructions to our Custom Agent, let us try to create our RAP Business Object. 
+Here is a list of some prompts/rules you can start with: 
+1. Give the following prompt in your Copilot Chat: _Create a RAP managed Business Object_
+
+The Custom Agent will read your MD file and follow the rules given. It will 
+
+
+2. Add a new rule to your MD file. Rename the field X to Y in my Business Object 
 3. Add a new field named "X" to my Business Object
 4. Create a determination that sets value X always to Y on modify 
 
-You can add these requirements either as prompts, or persist them in your md file. 
+You can add these requirements either as prompts, or persist them in your MD file. 
+
+## 5. Add the following rule to your Custom Agent MD file: 
 
 
-## 5. OPTIONAL
+## 6. OPTIONAL
 The Custom Agent option is not enabled in SAP yet and therefore you cannot see not see CustomAgent in Copilot options. But, you can still create a Custom Agent via the Copilot in ADT.  In order to ensure that Copilot follows the instruction that you want for your Agent, you need to click on Copilot Settings -> Custom Instructions and add your Instructions there. With this limitation you can have only one Agent for a project. Here are some helpful links for this: Copilot Instructions: [Copilot Instructions](https://docs.github.com/en/copilot/how-tos/copilot-on-github/customize-copilot/add-custom-instructions/add-repository-instructions?tool=eclipse) and [Eclipse Instructions](https://docs.github.com/en/copilot/how-tos/configure-custom-instructions-in-your-ide/add-repository-instructions-in-your-ide?tool=eclipse). 
 
 In principle, the steps of giving prompts and persisting the rules should work. Sometimes however you might get an error that states: "Session not found". For example, in the case when you want to rename a field. The field will be renamed, but the artifacts remain non active due to this error. This is a known limitation. In this case, try to restart the ADT. It might help. Or, manually activate the artifacts. 
