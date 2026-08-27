@@ -38,33 +38,33 @@ It tells Copilot things like:
 <img width="900" height="500" alt="image" src="https://github.tools.sap/user-attachments/assets/40c0c9e2-f167-408b-b18a-04f8c19627de" />
 
 ## 2.Connect to the system via Visual Studio Code and add your ABAP Destination as Folder to your Workspace  
-1. In View Tab, open the Command Palette (Ctrl + Shift + P) 
-2. Type ">" and choose the option: ABAP: Logon to the Destination ..
-3. Select the System and give your pasword.
-4. Type ">" again and select the option: "ABAP: Add Destiantion as Folder to Workspace"  => you should see the System and your package in your Explorer Workspace 
+ 1. In View Tab, open the Command Palette (Ctrl + Shift + P) 
+ 2. Type ">" and choose the option: ABAP: Logon to the Destination ..
+ 3. Select the System and give your pasword.
+ 4. Type ">" again and select the option: "ABAP: Add Destiantion as Folder to Workspace"  => you should see the System and your package in your Explorer Workspace 
 
 ## 3. Learn how to configure a Custom Copilot Agent 
 The steps below show you how to configure a Custom Agent in Visual Studio Code. 
 
-### 1.Open GitHub Copilot Chat (Ctrl+Shift+I / Cmd+Shift+I).
-### 2.In the chat input bar, click the agent selector icon (</>) to open the agent dropdown.
-### 3.Select "Configure Custom Agents..." at the bottom of the list. Then click on "+ Create new custom agent..."
-### 4.Select the option _~/.copilot/agents Global (only used by Copilot Agents)_ and give a name to your Custom Agent. Click Enter. 
+ 1. Open GitHub Copilot Chat (Ctrl+Shift+I / Cmd+Shift+I).
+ 2. In the chat input bar, click the agent selector icon (</>) to open the agent dropdown.
+ 3. Select "Configure Custom Agents..." at the bottom of the list. Then click on "+ Create new custom agent..."
+ 4. Select the option _~/.copilot/agents Global (only used by Copilot Agents)_ and give a name to your Custom Agent. Click Enter. 
 
-Visual Studio Code opens automatically a new md file (with the name you gave) for editing (stored in .github/ in your workspace).
+Visual Studio Code opens automatically a new MD file (with the name you gave) for editing (stored in .github/ in your workspace).
 <img width="900" height="500" alt="MDfile_Agent" src="https://github.tools.sap/user-attachments/assets/d6d1e80d-f086-458c-94c6-febb8f6fb633" />
 
-(Click the agent selector icon (</>) again — your new Custom Agent now appears in the list. Select it to activate it.
+(Click the agent selector icon (</>) in the Copilot Chat again — your new Custom Agent now appears in the list. Select it to activate it.
 
 ℹ️ Once selected, Copilot will apply the Custom Agent instructions automatically to every prompt you give and the rules you gave in your MD file. 
 
 ## 4. Initial adjustment of your Agent MD file
-### 4.1 Enable the button Configure Tools by removing the '#' in front of tools. This allows you to always synchronize with Tools similarly as in the Copilot Chat. 
+ 4.1 Enable the button Configure Tools by removing the '#' in front of tools. This allows you to always synchronize with Tools similarly as in the Copilot Chat. 
 
 <img width="900" height="500" alt="ConfigureTools" src="https://github.tools.sap/user-attachments/assets/c717cc10-74c9-4e27-82bb-1c2df8b150bf" />
 
 
-### 4.2 Replace the default content with some initial instructions tailored for this CodeJam. For example:
+ 4.2 Replace the default content with some initial instructions tailored for this CodeJam. For example:
 
     # ABAP CodeJam Custom Agent
 
@@ -83,16 +83,15 @@ The content of your MD file should look like this:
 <img width="900" height="500" alt="InitialContent" src="https://github.tools.sap/user-attachments/assets/e6bc22aa-13e8-4fca-91fa-1d654e4d1ef6" />
 
 
-## 4. Now that you have some initial instructions to our Custom Agent, let us try to create our RAP Business Object. 
+## 4. Now that you have some initial instructions to your Custom Agent, let us try to create our RAP Business Object. 
 Here is a list of some prompts/rules you can start with: 
-1. Give the following prompt in your Copilot Chat: _Create a RAP managed Business Object_
+ 1. Give the following prompt in your Copilot Chat: _Create a RAP managed Business Object_
 
-The Custom Agent will read your MD file and follow the rules given. It will 
+The Custom Agent will read your MD file and follow the rules given. It will create the artifacts in the specified package, it will use that naming convention and inform you about this. 
 
-
-2. Add a new rule to your MD file. Rename the field X to Y in my Business Object 
-3. Add a new field named "X" to my Business Object
-4. Create a determination that sets value X always to Y on modify 
+ 2. Add a new rule to your MD file. Rename the field X to Y in my Business Object 
+ 3. Add a new field named "X" to my Business Object
+ 4. Create a determination that sets value X always to Y on modify 
 
 You can add these requirements either as prompts, or persist them in your MD file. 
 
