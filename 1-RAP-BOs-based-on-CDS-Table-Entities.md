@@ -80,7 +80,7 @@ Step-by-step instructions on how to use the wizard can be found on the SAP Help 
 Open VS Code with your ABAP Cloud Project connected to the event system. Start a GitHub Copilot Chat session in **agent mode** so that the ADT MCP tools are available.
 
 Your prompt could look like this, where `###` is your assigned participant number:
-> Create a draft-enabled RAP BO with a root entity for travels and a child entity for bookings. Add some fields like end_date, start_date, total_price and description with meaningful names. Use **table entities** as the persistence layer. Create all repository objects in the package ZDEVELOPER_TABENT_### with the prefix '###' and the suffix '_TE'.
+> Create a draft-enabled RAP BO with a root entity for travels and a child entity for bookings in the package `ZDEVELOPER_TABENT_###`. Add some fields like end_date, start_date, total_price and description with meaningful names. Use **table entities** as the persistence layer. Create all repository objects in the package ZDEVELOPER_TABENT_### with the prefix '###' and the suffix '_TE'.
 
 After generating your BO, launch the Fiori Elements App Preview from the Service Binding artifact to verify that the UI service works end-to-end as expected.
 
