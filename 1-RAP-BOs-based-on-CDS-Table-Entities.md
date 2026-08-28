@@ -80,7 +80,7 @@ Step-by-step instructions on how to use the wizard can be found on the SAP Help 
 Open VS Code with your ABAP Cloud Project connected to the event system. Start a GitHub Copilot Chat session in **agent mode** so that the ADT MCP tools are available.
 
 Your prompt could look like this, where `###` is your assigned participant number:
-> Create a draft-enabled RAP BO with a root entity for travels and a child entity for bookings in the package `ZDEVELOPER_TABENT_###`. Add some fields like end_date, start_date, total_price and description with meaningful names. Use **table entities** as the persistence layer. Create all repository objects in the package ZDEVELOPER_TABENT_### with the prefix '###' and the suffix '_TE'.
+> Create a draft-enabled RAP BO with a root entity for travels and a child entity for bookings. Add some fields like end_date, start_date, total_price and description with meaningful names. Use **table entities** as the persistence layer. Create all repository objects in the package ZDEVELOPER_TABENT_### with the prefix '###' and the suffix '_TE'.
 
 After generating your BO, launch the Fiori Elements App Preview from the Service Binding artifact to verify that the UI service works end-to-end as expected.
 
@@ -94,7 +94,18 @@ The goal is to...
 - understand that the generator already creates a DCL access control artifact for the **active** table entity,
 - and manually add a DCL artifact for the **draft** table entity, inheriting its conditions from the active DCL.
 
-The generator creates a DCL role for the active table entity automatically. Open it in ADT to familiarize yourself with its structure. Then follow the guide for [CDS Access Control](https://help.sap.com/docs/ABAP_Cloud/aaae421481034feab3e71dd9e0f643bf/85cb9cf7c3eb442b82451a8294747785.html?locale=en-US&version=LATEST) in the ABAP Data Models guide on the SAP Help Portal to create a corresponding DCL role for the draft table entity. Use the `inheriting conditions from` syntax to reuse the conditions already defined in the active DCL, so that both entities are protected consistently without duplicating logic. No draft query view is needed at any point — DCL is attached directly to the table entity in both cases.
+The generator creates a DCL role for the active table entity automatically. Open it in ADT to familiarize yourself with its structure. 
+To define the same read authorization for the draft data, the restrictions can be inherited in an access control for the draft table entity. 
+
+1. Create access controls for the draft travel and booking entity: 
+Open the context menu on the draft table entities and choose `New Access Control` and fill out the necessary fields. 
+Choose the template `defineRoleWithInheritedConditions` and finish the wizard. 
+The access control is then directly generated with the correct syntax to inherit from another entity. In the placeholder, just reference the active table entity's name. 
+The conditions that are used in the active table entity are now also used for the draft table entity (which is the standard), so that both entities are protected consistently without duplicating logic. If you want to restrict draft data access differently than active data you can define that, too. 
+
+> [!Note]
+No draft query view is needed at any point — DCL is attached directly to the table entity in both cases.
+
 
 > [!TIP]
 > What happens to the Fiori Elements App Preview when you apply an access restriction? Try restricting by a field value and verify that only matching records are returned.
@@ -102,11 +113,9 @@ The generator creates a DCL role for the active table entity automatically. Open
 ---
 
 ## Feature Enhancement Ideas
-
-- Combine Table Entities with the **Best Practice Authorization Scenario** showcased in this CodeJam to build a complete authorization setup
-- Add a second composition node (child entity) also backed by a table entity and explore how the composition tree is modeled entirely in DDL
-- Combine with the **Recommendations** feature to add AI-assisted field suggestions on top of your table-entity-backed BO
 - Explore how the draft DCL inherits from the active DCL and experiment with overriding individual conditions
+- Add collaborative draft capabilities to experience the need for read authorizations in this scenario. 
+
 
 ## Feedback
 
