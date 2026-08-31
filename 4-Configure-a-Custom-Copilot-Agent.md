@@ -3,7 +3,7 @@
 In the RAP world, the requirement to create a ABAP RAP Business Object is the very first step to start with. Among various existing helpers, now it is also possible to use an actual Custom Agent as your assistant for this step. The idea of this guide is to help you configure such an Agent through an iterative process: prompt the agent to perform a task, observe the result, and let the agent persist learned best practices in MD files. 
 Get your own experience and enjoy the development journey!
 
->#### :bulb:  Development Effort: **S**  :bulb:
+>#### :bulb:  Development Effort: **M**  :bulb:
 
 ***
 
@@ -83,50 +83,59 @@ After clicking Allow Once, the change will take place. Ensure to click Keep butt
 <img width="900" height="500" alt="ChangeSuffixSuccessfully" src="https://github.tools.sap/user-attachments/assets/f93b1073-2cbd-4b7f-ba9a-0e2b35767c59" />
 0'
 
-You can of course also change this manually directly to the MD file. Save the MD file (Ctrl+S / Cmd+S).
+You can certainly change this also directly to the MD file. Save the MD file (Ctrl+S / Cmd+S).
 
 ## 5. Create RAP BO based on your initial instructions 
- Now that you have some initial instructions to your Custom Agent, let us try to create our RAP Business Object. Here is a list of some prompts/rules you can start with: 
+ Now that you have some initial instructions to your Custom Agent, let us create our RAP Business Object. Here is a list of some prompts/rules you can start with: 
  1. Give the following prompt in your Copilot Chat: _Create a RAP managed Business Object_
 
-The Custom Agent will read your MD file and follow the rules given. Namely, it should create the artifacts at the package you specified and use the naming convention you defined. Before any change, it will always inform and ask you to allow the changes accordingly, like below: 
+The Custom Agent will read your MD file and follow the current rules given. Namely, it should create the artifacts at the package you specified and use the naming convention you defined. Before doing any change, it will show the steps and always inform and ask you for your allowance, like below:
 
  1. Get list of ABAP Destinations
 <img width="900" height="500" alt="1_ABAP_lisdestinations_allow" src="https://github.tools.sap/user-attachments/assets/2818e0fa-9bbf-480d-954d-b437b865c505" />
+ 2. Run abap_transport-get
 
- 2. Run abap_transport 
- 2. Get Schema
- 3. abap_generators - generate objects 
-<img width="900" height="500" alt="3_Allow_abap_generators" src="https://github.tools.sap/user-attachments/assets/c8034ddf-27eb-4c96-994b-97fe3f2800a5" />
+<img width="1015" height="873" alt="2_allow_abap_transport_get" src="https://github.tools.sap/user-attachments/assets/ae7673c5-dd3c-49fa-82d7-d5aa7e0453ed" />
 
- 4. Generate Schema 
- 5. Generate Objects
+
+ 3. Abap_generators - get Schema
+<img width="900" height="500" alt="Allow_json_Schema" src="https://github.tools.sap/user-attachments/assets/d8b8a7c6-3085-4ce5-9edf-ebedb4b4d83c" />
+
+ 4. Abap_generators - generate objects 
+<img width="900" height="500" alt="4_Allow_abap_generators" src="https://github.tools.sap/user-attachments/assets/6a272d46-0a46-4c6e-94d1-79c0e7fcbb0c" />
+
+ 5. Abap_generators - generate objects 
+<img width="900" height="500" alt="5_Allow_abap_generators_generate_objects_5" src="https://github.tools.sap/user-attachments/assets/1fcf5e56-e741-401f-a8b0-02ae5d8c0397" />
+
+
  6. Activation of objects 
+<img width="900" height="500" alt="6_Allow_activate_objects" src="https://github.tools.sap/user-attachments/assets/e149b3e4-af7c-4452-8160-0e91a260fb77" />
 
-Please note that the generation will take some seconds. 
 
-As a result you should see a RAP managed Business Object created for you in your package. All your RAP Business Objects artifacts should be activate. You need to only publish your Service Binding. Please publish and activate it  
+Please note that the generation of the RAP BO will take some seconds. 
+
+After you allow the changes, as a result you should see a RAP managed Business Object created for you in your package. All your RAP Business Objects artifacts should be activate. You just need publish your Service Binding and activate it. 
 <img width="900" height="500" alt="ActivationSuccessful" src="https://github.tools.sap/user-attachments/assets/5c032011-7225-49da-8691-05aed7310402" />
 
 
 
-## 6. Add a new field your Business Object. 
- 
+## 6. Add a new field your RAP Business Object and persist it to your MD file. 
+ In case you need to add a new field to your BO, this is easily achivable with the Custom Agent. Give the following prompt to the chat: "" 
+The Custom Agent will add this field to to your BO and adjust your MD file accordingly like below: it similarly by prompting in the chat, and ensure 
 
 
 You can add these requirements either as prompts, or persist them in your MD file. 
 
 ## 5. Add a determination to your BO and persist it to your MD file
- In the list of the rules, let us add a determination for our BO. Give the following prompt in the chat 
+ In the list of the rules, let us add a determination for our BO. Give the following prompt in the chat: 
 
 
-## 6. OPTIONAL: Custom Agent in ADT
-The Custom Agent option is not enabled in SAP yet and therefore you cannot see not see CustomAgent in Copilot options. But, you can still create a Custom Agent via the Copilot in ADT.  In order to ensure that Copilot follows the instruction that you want for your Agent, you need to click on Copilot Settings -> Custom Instructions and add your Instructions there. With this limitation you can have only one Agent for a project. Here are some helpful links for this: Copilot Instructions: [Copilot Instructions](https://docs.github.com/en/copilot/how-tos/copilot-on-github/customize-copilot/add-custom-instructions/add-repository-instructions?tool=eclipse) and [Eclipse Instructions](https://docs.github.com/en/copilot/how-tos/configure-custom-instructions-in-your-ide/add-repository-instructions-in-your-ide?tool=eclipse). 
+## 6. OPTIONAL: Configure Custom Agent in ADT Eclipse 
+The Custom Agent option is not enabled in SAP yet and therefore you cannot see Custom Agent in Copilot Chat in Eclipse. But, you can still create a Custom Agent via the Copilot in ADT. In order to ensure that Copilot follows the instruction that you want for your Agent, you need to click on Copilot Settings -> Custom Instructions and add your Instructions there. With this limitation you can have only one Agent for a project. Here are some helpful links for this: Copilot Instructions: [Copilot Instructions](https://docs.github.com/en/copilot/how-tos/copilot-on-github/customize-copilot/add-custom-instructions/add-repository-instructions?tool=eclipse) and [Eclipse Instructions](https://docs.github.com/en/copilot/how-tos/configure-custom-instructions-in-your-ide/add-repository-instructions-in-your-ide?tool=eclipse). 
 
-In principle, the steps of giving prompts and persisting the rules should work. Sometimes however you might get an error that states: "Session not found". For example, in the case when you want to rename a field. The field will be renamed, but the artifacts remain non active due to this error. This is a known limitation. In this case, try to restart the ADT. It might help. Or, manually activate the artifacts. 
+In principle, the steps of giving prompts and persisting the rules should work. Sometimes however you might get an error that states: "Session not found". For example, in the case when you want to rename a field. The field will be renamed, but the artifacts might remain inactive due to this error. This is a known limitation. In this case, try to restart the ADT or manually activate the artifacts. 
 
-In general however, be aware that the performance with the Copilot in ADT is slower, hence we highly recommend the Visual Studio Code Studio for Configuring a Custom Agent. 
-
+In general however, be aware that the performance with the Copilot in ADT Eclipe is slower. Hence we highly recommend the Visual Studio Code Studio for Configuring a Custom Agent. 
 
 ## 6. Be creative! 
 
