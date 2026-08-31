@@ -76,54 +76,51 @@ Visual Studio Code opens automatically a new MD file (with the name you gave) fo
     - Package for all objects: `ZRAP_AI_###`.
 
 
-First task: Replace ### with your group ID in the Agent instructions above. You can do this via the Copilot chat, by giving the prompt: Change my suffix from '###' to <your suffix>. The Custom Agent if selected, knows exactly the file to change and asks for your permission to do that change like below: 
+First task: Replace ### with your group ID in the Agent instructions above. You can do this either via the Copilot chat, by giving the prompt: Change my suffix from '###' to <your suffix>. The Custom Agent if selected, knows exactly the file to change and asks for your permission to do that change like below: 
 <img width="900" height="500" alt="changeSuffixViaChat" src="https://github.tools.sap/user-attachments/assets/66742959-9285-4453-b9e5-a244b3495a0e" />
 
 After clicking Allow Once, the change will take place. Ensure to click Keep button. The first change should be seen as below (in this example the suffix is 'Z00'). 
 <img width="900" height="500" alt="ChangeSuffixSuccessfully" src="https://github.tools.sap/user-attachments/assets/f93b1073-2cbd-4b7f-ba9a-0e2b35767c59" />
 0'
 
-You can of course change this manually directly to the MD file. 
-Save the MD file (Ctrl+S / Cmd+S).
+You can of course also change this manually directly to the MD file. Save the MD file (Ctrl+S / Cmd+S).
 
 ## 5. Create RAP BO based on your initial instructions 
-Now that you have some initial instructions to your Custom Agent, let us try to create our RAP Business Object. 
-Here is a list of some prompts/rules you can start with: 
+ Now that you have some initial instructions to your Custom Agent, let us try to create our RAP Business Object. Here is a list of some prompts/rules you can start with: 
  1. Give the following prompt in your Copilot Chat: _Create a RAP managed Business Object_
 
 The Custom Agent will read your MD file and follow the rules given. Namely, it should create the artifacts at the package you specified and use the naming convention you defined. Before any change, it will always inform and ask you to allow the changes accordingly, like below: 
 
-1. Get list of ABAP Destinations
+ 1. Get list of ABAP Destinations
 <img width="900" height="500" alt="1_ABAP_lisdestinations_allow" src="https://github.tools.sap/user-attachments/assets/2818e0fa-9bbf-480d-954d-b437b865c505" />
 
-2. Run abap_transport 
-2. Get Schema
-3. abap_generators - generate objects 
+ 2. Run abap_transport 
+ 2. Get Schema
+ 3. abap_generators - generate objects 
 <img width="900" height="500" alt="3_Allow_abap_generators" src="https://github.tools.sap/user-attachments/assets/c8034ddf-27eb-4c96-994b-97fe3f2800a5" />
 
-4. Generate Schema 
-5. Generate Objects
-6. Activation of objects 
+ 4. Generate Schema 
+ 5. Generate Objects
+ 6. Activation of objects 
 
-Please note that the generation will some seconds. 
+Please note that the generation will take some seconds. 
 
-As a result you should see a RAP managed Business Object created for you in your package. The RAP Business Objects artifacts are activated, excpet the Service Binding. Please publish and activate it  
+As a result you should see a RAP managed Business Object created for you in your package. All your RAP Business Objects artifacts should be activate. You need to only publish your Service Binding. Please publish and activate it  
 <img width="900" height="500" alt="ActivationSuccessful" src="https://github.tools.sap/user-attachments/assets/5c032011-7225-49da-8691-05aed7310402" />
 
 
 
-## 6. Rename a field your Business Object. 
+## 6. Add a new field your Business Object. 
+ 
 
- 2. Add a new rule to your MD file. Rename the field X to Y in my Business Object 
- 3. Add a new field named "X" to my Business Object
- 4. Create a determination that sets value X always to Y on modify 
 
 You can add these requirements either as prompts, or persist them in your MD file. 
 
-## 5. Add the following rule to your Custom Agent MD file: 
+## 5. Add a determination to your BO and persist it to your MD file
+ In the list of the rules, let us add a determination for our BO. Give the following prompt in the chat 
 
 
-## 6. OPTIONAL
+## 6. OPTIONAL: Custom Agent in ADT
 The Custom Agent option is not enabled in SAP yet and therefore you cannot see not see CustomAgent in Copilot options. But, you can still create a Custom Agent via the Copilot in ADT.  In order to ensure that Copilot follows the instruction that you want for your Agent, you need to click on Copilot Settings -> Custom Instructions and add your Instructions there. With this limitation you can have only one Agent for a project. Here are some helpful links for this: Copilot Instructions: [Copilot Instructions](https://docs.github.com/en/copilot/how-tos/copilot-on-github/customize-copilot/add-custom-instructions/add-repository-instructions?tool=eclipse) and [Eclipse Instructions](https://docs.github.com/en/copilot/how-tos/configure-custom-instructions-in-your-ide/add-repository-instructions-in-your-ide?tool=eclipse). 
 
 In principle, the steps of giving prompts and persisting the rules should work. Sometimes however you might get an error that states: "Session not found". For example, in the case when you want to rename a field. The field will be renamed, but the artifacts remain non active due to this error. This is a known limitation. In this case, try to restart the ADT. It might help. Or, manually activate the artifacts. 
