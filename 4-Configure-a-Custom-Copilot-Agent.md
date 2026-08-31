@@ -86,16 +86,12 @@ After clicking Allow Once, the change will take place. Ensure to click Keep butt
 You can of course change this manually directly to the MD file. 
 Save the MD file (Ctrl+S / Cmd+S).
 
-The content of your MD file should look like this: 
-
-<img width="900" height="500" alt="InitialContent" src="https://github.tools.sap/user-attachments/assets/e6bc22aa-13e8-4fca-91fa-1d654e4d1ef6" />
-
-
-## 5. Now that you have some initial instructions to your Custom Agent, let us try to create our RAP Business Object. 
+## 5. Create RAP BO based on your initial instructions 
+Now that you have some initial instructions to your Custom Agent, let us try to create our RAP Business Object. 
 Here is a list of some prompts/rules you can start with: 
  1. Give the following prompt in your Copilot Chat: _Create a RAP managed Business Object_
 
-The Custom Agent will read your MD file and follow the rules given. Namely, it should create the artifacts in the specified package and use tha naming convention defined. It will always inform and ask you to allow the changes accordingly, like below: 
+The Custom Agent will read your MD file and follow the rules given. Namely, it should create the artifacts at the package you specified and use the naming convention you defined. Before any change, it will always inform and ask you to allow the changes accordingly, like below: 
 
 1. Get list of ABAP Destinations
 <img width="900" height="500" alt="1_ABAP_lisdestinations_allow" src="https://github.tools.sap/user-attachments/assets/2818e0fa-9bbf-480d-954d-b437b865c505" />
