@@ -117,20 +117,25 @@ Please note that the generation of the RAP BO will take some seconds. After you 
 <img width="900" height="500" alt="ActivationSuccessful" src="https://github.tools.sap/user-attachments/assets/5c032011-7225-49da-8691-05aed7310402" />
 
 
-## 6. Add a new field to your RAP Business Object and persist it to your MD file. 
- In case you need to add a new field to your BO, this is easily achivable with the Custom Agent. Give the following prompt to the chat: "Add a new field named CustomAgent_Field of type char to my BO. After this, persist this rule to my file: <your MD file name>." The Custom Agent will add this field to your BO and adjust your MD file accordingly like below: 
+## 6. Add a new field to your RAP Business Object. 
+ 6.1. In case you need to add a new field to your BO, this is easily achievable with the Custom Agent. Give the following prompt to the chat: "Add a new field named CustomAgent_Field of type char to my BO.". The Custom Agent will add this field to accross all artifacts to your BO like below: 
+<img width="1238" height="920" alt="CustomAgentFieldinBO" src="https://github.tools.sap/user-attachments/assets/825aaff6-645c-41f7-b3b1-c4a4e66f48b8" />
 
-<insert example>
+
+ 6.2. Persist the rule to your MD file. 
+Optionally, persist the rule to your BO by prompting in the chat:  "Persist the rule: "Add a field named CustomAgent_Field of type char to my file: <your MD file name>"." This will change your MD file accordingly. 
+<img width="2014" height="829" alt="PersistRuleAddedField" src="https://github.tools.sap/user-attachments/assets/e930fe9b-07f1-43d9-aacb-594b53104f56" />
 
 
-## 7. Add a determination to your BO and persist it to your MD file
+## 7. Add a determination to your BO. 
  Continue to advance the list of rules for your Agent by adding a determination for your BO. For instance, give the following prompt in the chat: 
 "Add a determination on save for the field Status, that sets the value to 'O'. Adjust this to my file '<your MD file>'. 
 
 Custom Agent will apply this change as below: 
 
 <INSERT EXAMPLE >
-
+## 7.2. Persist the rule to your MD file. 
+ Similarly, as at example 6.2, you can persist this rule to your MD file, so that the RAP BO will always create the artifacts with the determination. 
 
 You should see the added determination in your BO. Test it, by creating a new instance. 
 
