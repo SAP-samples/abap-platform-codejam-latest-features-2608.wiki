@@ -129,15 +129,29 @@ Optionally, persist the rule to your BO by prompting in the chat:  "Persist the 
 
 ## 7. Add a determination to your BO. 
  Continue to advance the list of rules for your Agent by adding a determination for your BO. For instance, give the following prompt in the chat: 
-"Add a determination on save for the field Status, that sets the value to 'O'. Adjust this to my file '<your MD file>'. 
+"Add a determination that sets the value of field CustomAgent_Field to 'SetByAgent' on modify. Adjust this to my file '<your MD file>'. 
 
-Custom Agent will apply this change as below: 
+Custom Agent will ask for your allowance and apply this change as below: 
+<img width="1235" height="851" alt="determination_allow_changes" src="https://github.tools.sap/user-attachments/assets/7a96f23f-cab2-4d8e-908d-466f989fd995" />
 
-<INSERT EXAMPLE >
+Then the change can be see at the BDEF: 
+<img width="770" height="904" alt="det_added_bdef" src="https://github.tools.sap/user-attachments/assets/8836a8e8-23bf-4736-91ff-70ef03b72bf4" />
+
+
+And the corresponding Behavivor Implementation: 
+
+<img width="1902" height="773" alt="determination_added_in_bil" src="https://github.tools.sap/user-attachments/assets/324a9d6c-7b3f-42ea-8a92-7f6423fa9cbf" />
+
 ## 7.2. Persist the rule to your MD file. 
- Similarly, as at example 6.2, you can persist this rule to your MD file, so that the RAP BO will always create the artifacts with the determination. 
+ Similarly, as at example 6.2, you can persist this rule to your MD file, so that the RAP BO will always create the artifacts with this determination. If you are at the same session, just add the prompt "Persist this determination to my MD file" and the Custom Agent will add this to your MD file like below: 
 
-You should see the added determination in your BO. Test it, by creating a new instance. 
+<img width="2172" height="898" alt="persist_det_keep" src="https://github.tools.sap/user-attachments/assets/8a5cbae4-9f63-4b8f-9426-7bbc7805f24d" />
+
+
+You should see the added determination in your BO. Test it in UI and you will see that it works as expected.
+
+<img width="1325" height="797" alt="UI_DET" src="https://github.tools.sap/user-attachments/assets/3036d367-5f9a-41bd-abca-7e4badcd2888" />
+
 
 ## 6. OPTIONAL: Configure Custom Agent in ADT Eclipse 
 The Custom Agent option is not enabled in SAP yet and therefore you cannot see Custom Agent in Copilot Chat in Eclipse. But, you can still create a Custom Agent via the Copilot in ADT. In order to ensure that Copilot follows the instruction that you want for your Agent, you need to click on Copilot Settings -> Custom Instructions and add your Instructions there. With this limitation you can have only one Agent for a project. Here are some helpful links for this: Copilot Instructions: [Copilot Instructions](https://docs.github.com/en/copilot/how-tos/copilot-on-github/customize-copilot/add-custom-instructions/add-repository-instructions?tool=eclipse) and [Eclipse Instructions](https://docs.github.com/en/copilot/how-tos/configure-custom-instructions-in-your-ide/add-repository-instructions-in-your-ide?tool=eclipse). 
