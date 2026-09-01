@@ -128,7 +128,7 @@ define service ZUI_TRAVEL_O4_### {
 
 The **Explorer** sidebar (left side of VS Code) shows your ABAP project structure, grouped by object type:
 
-<img width="280" height="700" alt="image" src="https://github.tools.sap/user-attachments/assets/fe842199-55bd-45fe-b746-3812b02fd6b2" />
+<img width="200" height="308" alt="image" src="https://github.tools.sap/user-attachments/assets/2f487c93-e0b3-4c0d-a4f6-73fea856c8f2" />
 
 
 
