@@ -179,18 +179,11 @@ Don't validate directly against the field the client can write freely. If `Booki
 
 <a id="ref-pitfall-8"></a>The fee limit itself is **not** a hardcoded ABAP constant. Both the determination and the validation call one shared helper, `is_booking_fee_authorized`, which asks PFCG what interval of `Z<xx>_BFEE` values the current user is actually authorized for on `Z<xx>_U_AU` — the business limit (e.g. 10,000 EUR) lives entirely in the PFCG role, not in code. See [Pitfall 8](#8-authorize-a-value-range-not-a-hardcoded-limit) for why this matters.
 
-**2.1 Data model — already in place, nothing to add**
+`BookingFeeForEdit` itself needs no data-model work — `Z000_R_TRAVEL_AU` and its draft counterpart `Z000_R_TRAVEL_D_AU` already declare it alongside `BookingFee`, both `@Semantics.amount.currencyCode: 'CurrencyCode'`, as part of your copy of `TEST_ZMO_6550`. Your job is everything that gates *how* it's allowed to flow into `BookingFee`.
 
-Both `Z000_R_TRAVEL_AU` and its draft counterpart `Z000_R_TRAVEL_D_AU` already declare `BookingFeeForEdit` alongside `BookingFee`, both `@Semantics.amount.currencyCode: 'CurrencyCode'`. You don't add this field — it's already part of your copy of `TEST_ZMO_6550`. Your job is everything that gates *how* `BookingFeeForEdit` is allowed to flow into `BookingFee`.
+**2.1 BDEF — what's already there, and what you add**
 
-```
-@Semantics.amount.currencyCode: 'CurrencyCode'
-BookingFee : /dmo/booking_fee;
-@Semantics.amount.currencyCode: 'CurrencyCode'
-BookingFeeForEdit : /dmo/booking_fee;
-```
-
-**2.2 BDEF — what's already there, and what you add**
+The starting BDEF already makes `BookingFee` readonly and already triggers `copyBookingFeeForEdit`. `authorization master ( global, instance )` was already added in section 1.3 — what's still missing here is the `precheck` addition on `create`/`update`, `field(features: instance)` on `AgencyUUID` (needed for section 3a), and the new `validateBookingFeeForEdit` validation.
 
 The starting BDEF already makes `BookingFee` readonly and already triggers `copyBookingFeeForEdit`. `authorization master ( global, instance )` was already added in section 1.3 — what's still missing here is the `precheck` addition on `create`/`update`, `field(features: instance)` on `AgencyUUID` (needed for section 3a), and the new `validateBookingFeeForEdit` validation.
 
@@ -216,7 +209,7 @@ The starting BDEF already makes `BookingFee` readonly and already triggers `copy
 
 Note that `TotalPrice` is deliberately **not** in the readonly list — end users can set it directly; only `BookingFee` is derived and protected.
 
-**2.3 `Travel` behavior pool — extend the existing determination, add the validation and the interval-based authorization check**
+**2.2 `Travel` behavior pool — extend the existing determination, add the validation and the interval-based authorization check**
 
 `copyBookingFeeForEdit` already exists and already copies the edited fee into the real field unconditionally. Add the highlighted authorization gate so it only copies when the current user is authorized for that exact value — otherwise it silently leaves `BookingFee` untouched (the new validation is what actually surfaces the rejection to the user):
 
@@ -244,7 +237,7 @@ Note that `TotalPrice` is deliberately **not** in the readonly list — end user
  ENDMETHOD.
 ```
 
-`validateBookingFeeForEdit` is a genuinely new method — declare it in the BDEF (section 2.2) and implement it from scratch:
+`validateBookingFeeForEdit` is a genuinely new method — declare it in the BDEF (section 2.1) and implement it from scratch:
 
 ```abap
 CLASS lhc_Travel DEFINITION INHERITING FROM cl_abap_behavior_handler.
