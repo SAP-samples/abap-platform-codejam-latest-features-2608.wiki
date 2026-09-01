@@ -185,8 +185,6 @@ Don't validate directly against the field the client can write freely. If `Booki
 
 The starting BDEF already makes `BookingFee` readonly and already triggers `copyBookingFeeForEdit`. `authorization master ( global, instance )` was already added in section 1.3 — what's still missing here is the `precheck` addition on `create`/`update`, `field(features: instance)` on `AgencyUUID` (needed for section 3a), and the new `validateBookingFeeForEdit` validation.
 
-The starting BDEF already makes `BookingFee` readonly and already triggers `copyBookingFeeForEdit`. `authorization master ( global, instance )` was already added in section 1.3 — what's still missing here is the `precheck` addition on `create`/`update`, `field(features: instance)` on `AgencyUUID` (needed for section 3a), and the new `validateBookingFeeForEdit` validation.
-
 ```diff
  field ( readonly )
   UUID, TravelID, BookingFee, CountryCode, ... ;
