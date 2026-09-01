@@ -61,7 +61,7 @@ Visual Studio Code opens automatically a new MD file (with the name you gave) fo
 ## 4. Initial adjustment of your Agent MD file
  4.1 Enable the button Configure Tools by removing the '#' in front of tools. This allows you to always synchronize with Tools similarly as in the Copilot Chat. 
 
-<img width="900" height="500" alt="ConfigureTools" src="https://github.tools.sap/user-attachments/assets/c717cc10-74c9-4e27-82bb-1c2df8b150bf" />
+<img width="800" height="400" alt="ConfigureTools" src="https://github.tools.sap/user-attachments/assets/c717cc10-74c9-4e27-82bb-1c2df8b150bf" />
 
 
  4.2 Replace the default content with some initial instructions tailored for this CodeJam. For example:
@@ -76,39 +76,38 @@ Visual Studio Code opens automatically a new MD file (with the name you gave) fo
     - Package for all objects: `ZRAP_AI_###`.
 
 
-4.3 First Task for the Custom Agent: Replace ### with your group ID in the Agent instructions above. You can do this via the Copilot chat, by giving the prompt: Change my suffix from '###' to '<your suffix>'. The Custom Agent knows exactly the file to change and asks for your permission to do that change like below: 
+4.3 First Task for the Custom Agent: Replace ### with your group ID in the Agent instructions above. You can do this via the Copilot chat, by giving the prompt: Change my suffix from '###' to 'insert_your_suffix'. The Custom Agent knows exactly the file to change and asks for your permission to do that change like below: 
 <img width="900" height="500" alt="changeSuffixViaChat" src="https://github.tools.sap/user-attachments/assets/66742959-9285-4453-b9e5-a244b3495a0e" />
 
 After clicking Allow Once, the change will take place. Ensure to click the Keep button. The first change should be seen as below (in this example the suffix is 'Z00'). 
 
 <img width="900" height="500" alt="ChangeSuffixSuccessfully" src="https://github.tools.sap/user-attachments/assets/f93b1073-2cbd-4b7f-ba9a-0e2b35767c59" />
 
-
 You can certainly change your suffix also directly to the MD file. Save the MD file (Ctrl+S / Cmd+S).
 
 ## 5. Create RAP BO based on your initial instructions 
  Now that you have some initial instructions to your Custom Agent, let us create our RAP Business Object. Here is a list of some prompts/rules you can start with: 
- 1. Give the following prompt in your Copilot Chat: _Create a RAP managed Business Object_
+ 5.1. Give the following prompt in your Copilot Chat: _Create a RAP managed Business Object_
 
 The Custom Agent will read your MD file and follow the current rules given. Namely, it should create the artifacts at the package you specified and use the naming convention you defined. Before doing any change, it will show the steps and always inform and ask you for your allowance, like below:
 
- 5.1. Get list of ABAP Destinations
+ 5.2. Get list of ABAP Destinations
 <img width="900" height="500" alt="1_ABAP_lisdestinations_allow" src="https://github.tools.sap/user-attachments/assets/2818e0fa-9bbf-480d-954d-b437b865c505" />
  
- 5.2. Run abap_transport-get
+ 5.3. Run abap_transport-get
 
 <img width="1015" height="873" alt="2_allow_abap_transport_get" src="https://github.tools.sap/user-attachments/assets/ae7673c5-dd3c-49fa-82d7-d5aa7e0453ed" />
 
- 5.3. Abap_generators - get Schema
+ 5.4. Abap_generators - get Schema
 <img width="900" height="500" alt="Allow_json_Schema" src="https://github.tools.sap/user-attachments/assets/d8b8a7c6-3085-4ce5-9edf-ebedb4b4d83c" />
 
- 5.4. Abap_generators - generate objects 
+ 5.5. Abap_generators - generate objects 
 <img width="900" height="500" alt="4_Allow_abap_generators" src="https://github.tools.sap/user-attachments/assets/6a272d46-0a46-4c6e-94d1-79c0e7fcbb0c" />
 
- 5.5. Abap_generators - generate objects 
+ 5.6. Abap_generators - generate objects 
 <img width="900" height="500" alt="5_Allow_abap_generators_generate_objects_5" src="https://github.tools.sap/user-attachments/assets/1fcf5e56-e741-401f-a8b0-02ae5d8c0397" />
 
- 5.6. Activation of objects 
+ 5.7. Activation of objects 
 <img width="900" height="500" alt="6_Allow_activate_objects" src="https://github.tools.sap/user-attachments/assets/e149b3e4-af7c-4452-8160-0e91a260fb77" />
 
 
@@ -131,14 +130,14 @@ Optionally, persist the rule to your BO by prompting in the chat:  "Persist the 
  Continue to advance the list of rules for your Agent by adding a determination for your BO. For instance, give the following prompt in the chat: 
 "Add a determination that sets the value of field CustomAgent_Field to 'SetByAgent' on modify. Adjust this to my file '<your MD file>'. 
 
-Custom Agent will ask for your allowance and apply this change as below: 
+ Custom Agent will ask for your allowance and apply the change at your BDEF and Behvaior Implementation Class as below: 
 <img width="1235" height="851" alt="determination_allow_changes" src="https://github.tools.sap/user-attachments/assets/7a96f23f-cab2-4d8e-908d-466f989fd995" />
 
-Then the change can be see at the BDEF: 
+ The added determination can be seen at the BDEF: 
 <img width="770" height="904" alt="det_added_bdef" src="https://github.tools.sap/user-attachments/assets/8836a8e8-23bf-4736-91ff-70ef03b72bf4" />
 
 
-And the corresponding Behavivor Implementation: 
+ The implementation of the determination g Behavivor Implementation: 
 
 <img width="1902" height="773" alt="determination_added_in_bil" src="https://github.tools.sap/user-attachments/assets/324a9d6c-7b3f-42ea-8a92-7f6423fa9cbf" />
 
