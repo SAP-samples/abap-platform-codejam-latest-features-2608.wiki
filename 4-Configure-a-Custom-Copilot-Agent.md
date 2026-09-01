@@ -93,44 +93,45 @@ Visual Studio Code opens automatically a new MD file (with the name you gave) fo
 
 The Custom Agent will read your MD file and follow the current rules given. Namely, it should create the artifacts at the package you specified and use the naming convention you defined. Before doing any change, it will show the steps and always inform and ask you for your allowance, like below:
 
- 5.2. Get list of ABAP Destinations
+ 5.2. Run ABAP Destinations-get list 
+ℹ️ The following exercices screenshots show UIA as destination. Please keep in mind that your destination is AI3. 
+
 <img width="900" height="500" alt="1_ABAP_lisdestinations_allow" src="https://github.tools.sap/user-attachments/assets/2818e0fa-9bbf-480d-954d-b437b865c505" />
  
- 5.3. Run abap_transport-get
+ 5.3. Run abap_generators-get schema
+<img width="900" height="500" alt="Allow_json_Schema" src="https://github.tools.sap/user-attachments/assets/d8b8a7c6-3085-4ce5-9edf-ebedb4b4d83c" />
+ 
+ 5.4. Run abap_transport-get
 
 <img width="1015" height="873" alt="2_allow_abap_transport_get" src="https://github.tools.sap/user-attachments/assets/ae7673c5-dd3c-49fa-82d7-d5aa7e0453ed" />
 
- 5.4. Abap_generators - get Schema
-<img width="900" height="500" alt="Allow_json_Schema" src="https://github.tools.sap/user-attachments/assets/d8b8a7c6-3085-4ce5-9edf-ebedb4b4d83c" />
-
- 5.5. Abap_generators - generate objects 
+ 5.5. Run abap_generators-generate objects 
 <img width="900" height="500" alt="4_Allow_abap_generators" src="https://github.tools.sap/user-attachments/assets/6a272d46-0a46-4c6e-94d1-79c0e7fcbb0c" />
 
- 5.6. Abap_generators - generate objects 
+ 5.6. Run abap_generators-generate objects 
 <img width="900" height="500" alt="5_Allow_abap_generators_generate_objects_5" src="https://github.tools.sap/user-attachments/assets/1fcf5e56-e741-401f-a8b0-02ae5d8c0397" />
 
  5.7. Activation of objects 
 <img width="900" height="500" alt="6_Allow_activate_objects" src="https://github.tools.sap/user-attachments/assets/e149b3e4-af7c-4452-8160-0e91a260fb77" />
 
 
-Please note that the generation of the RAP BO will take some seconds. After you allow the changes, as a result you should see a RAP managed Business Object created for you in your package. All your RAP Business Objects artifacts should be activate. You just need publish your Service Binding and activate it. 
+Please note that the generation of the RAP BO will take some seconds. After you allow the changes, as a result you should see a RAP managed Business Object created for you in your package in AI3. All your RAP Business Objects artifacts should be active. You just need to publish your Service Binding and activate it as the Copilot Chat suggests you. 
 
 <img width="900" height="500" alt="ActivationSuccessful" src="https://github.tools.sap/user-attachments/assets/5c032011-7225-49da-8691-05aed7310402" />
 
 
 ## 6. Add a new field to your RAP Business Object. 
- 6.1. In case you need to add a new field to your BO, this is easily achievable with the Custom Agent. Give the following prompt to the chat: "Add a new field named CustomAgent_Field of type char to my BO.". The Custom Agent will add this field to accross all artifacts to your BO like below: 
+ 6.1. In case you need to add a new field to your BO, this is easily achievable with the Custom Agent. Give the following prompt to the chat: "Add a new field named CustomAgent_Field of type char to my BO". The Custom Agent will add this field accross all artifacts to your BO like below: 
 <img width="1238" height="920" alt="CustomAgentFieldinBO" src="https://github.tools.sap/user-attachments/assets/825aaff6-645c-41f7-b3b1-c4a4e66f48b8" />
 
-
  6.2. Persist the rule to your MD file. 
-Optionally, persist the rule to your BO by prompting in the chat:  "Persist the rule: "Add a field named CustomAgent_Field of type char to my file: <your MD file name>"." This will change your MD file accordingly. 
+Optionally, persist the rule to your MD file by prompting in the chat: "Persist the rule: "Add a field named CustomAgent_Field of type char to my MD file." This will change your MD file accordingly. 
 <img width="2014" height="829" alt="PersistRuleAddedField" src="https://github.tools.sap/user-attachments/assets/e930fe9b-07f1-43d9-aacb-594b53104f56" />
 
 
 ## 7. Add a determination to your BO. 
- Continue to advance the list of rules for your Agent by adding a determination for your BO. For instance, give the following prompt in the chat: 
-"Add a determination that sets the value of field CustomAgent_Field to 'SetByAgent' on modify. Adjust this to my file '<your MD file>'. 
+ Continue to customize your Custom Agent by adding a determination for your Business Object. For instance, give the following prompt in the chat: 
+"Add a determination that sets the value of field CustomAgent_Field to 'SetByAgent' on modify. Adjust this to my MD file: "insert_your_MD_name'. 
 
  Custom Agent will ask for your allowance and apply the change at your BDEF and Behvaior Implementation Class as below: 
 <img width="1235" height="851" alt="determination_allow_changes" src="https://github.tools.sap/user-attachments/assets/7a96f23f-cab2-4d8e-908d-466f989fd995" />
