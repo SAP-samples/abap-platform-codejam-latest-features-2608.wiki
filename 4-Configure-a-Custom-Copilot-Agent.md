@@ -107,19 +107,20 @@ The Custom Agent will read your MD file and follow the current rules given. Name
 <img width="1015" height="873" alt="2_allow_abap_transport_get" src="https://github.tools.sap/user-attachments/assets/ae7673c5-dd3c-49fa-82d7-d5aa7e0453ed" />
 
  5.5. Run abap_generators-generate objects 
+
 <img width="900" height="500" alt="4_Allow_abap_generators" src="https://github.tools.sap/user-attachments/assets/6a272d46-0a46-4c6e-94d1-79c0e7fcbb0c" />
 
  5.6. Run abap_generators-generate objects 
+
 <img width="900" height="500" alt="5_Allow_abap_generators_generate_objects_5" src="https://github.tools.sap/user-attachments/assets/1fcf5e56-e741-401f-a8b0-02ae5d8c0397" />
 
  5.7. Activation of objects 
-<img width="900" height="500" alt="6_Allow_activate_objects" src="https://github.tools.sap/user-attachments/assets/e149b3e4-af7c-4452-8160-0e91a260fb77" />
 
+<img width="900" height="500" alt="6_Allow_activate_objects" src="https://github.tools.sap/user-attachments/assets/e149b3e4-af7c-4452-8160-0e91a260fb77" />
 
 The generation of the RAP Business Object will take some seconds. After you allow the changes, as a result you should see a RAP managed Business Object created for you in your package in AI3. All your RAP Business Objects artifacts should be active. You just need to publish your Service Binding and activate it as the Copilot Chat suggests you. 
 
 <img width="900" height="500" alt="ActivationSuccessful" src="https://github.tools.sap/user-attachments/assets/5c032011-7225-49da-8691-05aed7310402" />
-
 
 ## 6. Add a new field to your RAP Business Object. 
  6.1. In case you need to add a new field to your BO, this is easily achievable with the Custom Agent. Give the following prompt to the chat: "Add a new field named CustomAgent_Field of type char to my BO". The Custom Agent will ask you for the allowance to add the field in the corresponding artifacts like below: 
@@ -132,13 +133,15 @@ Once allowed, you can check that the field is added to all corresponding layers 
 <img width="1238" height="920" alt="CustomAgentFieldinBO" src="https://github.tools.sap/user-attachments/assets/825aaff6-645c-41f7-b3b1-c4a4e66f48b8" />
 
  6.2. Persist the rule to your MD file. 
-Optionally, persist the rule to your MD file by prompting in the chat: "Persist the rule: "Add a field named CustomAgent_Field of type char to my file: "insert_your_filename" This will change your MD file accordingly. 
+
+Optionally, persist the rule to your MD file by prompting in the chat: "Persist the rule: "Add a field named CustomAgent_Field of type char to my file: "insert_your_filename". This will change your MD file accordingly. 
+
 <img width="2014" height="829" alt="PersistRuleAddedField" src="https://github.tools.sap/user-attachments/assets/e930fe9b-07f1-43d9-aacb-594b53104f56" />
 
 
 ## 7. Add a determination to your BO. 
  Continue to customize your Custom Agent by adding a determination for your Business Object. For instance, give the following prompt in the chat: 
-"Add a determination that sets the value of field CustomAgent_Field to 'SetByAgent' on modify. Adjust this to my MD file: "insert_your_MD_name'. 
+"Add a determination that sets the value of field CustomAgent_Field to 'SetByAgent' on modify." 
 
  Custom Agent will ask for your allowance and apply the change at your BDEF and Behvaior Implementation Class as below: 
 <img width="1235" height="851" alt="determination_allow_changes" src="https://github.tools.sap/user-attachments/assets/7a96f23f-cab2-4d8e-908d-466f989fd995" />
@@ -147,12 +150,12 @@ Optionally, persist the rule to your MD file by prompting in the chat: "Persist 
 <img width="770" height="904" alt="det_added_bdef" src="https://github.tools.sap/user-attachments/assets/8836a8e8-23bf-4736-91ff-70ef03b72bf4" />
 
 
- The implementation of the determination g Behavivor Implementation: 
+ The implementation of the determination will be added to the Behavivor Implementation: 
 
 <img width="1902" height="773" alt="determination_added_in_bil" src="https://github.tools.sap/user-attachments/assets/324a9d6c-7b3f-42ea-8a92-7f6423fa9cbf" />
 
 ## 7.2. Persist the rule to your MD file. 
- Similarly, as at example 6.2, you can persist this rule to your MD file, so that the RAP BO will always create the artifacts with this determination. If you are at the same session, just add the prompt "Persist this determination to my MD file" and the Custom Agent will add this to your MD file like below: 
+ Similarly, as at example 6.2, you can persist this rule to your MD file, so that when generating the RAP Business Object, this determination will be included. If you are at the same session, just add the prompt "Persist this determination to my MD file" and the Custom Agent will add this to your MD file like below: 
 
 <img width="2172" height="898" alt="persist_det_keep" src="https://github.tools.sap/user-attachments/assets/8a5cbae4-9f63-4b8f-9426-7bbc7805f24d" />
 
@@ -164,12 +167,14 @@ You should see the added determination in your BO. Test it in UI and you will se
 ## 6. Be creative! 
 
 Your Agent should be your helping hand, so feel free to test exploratively, give various prompts and change the rules accordingly!
-Some other prompts you can try: 
- 6.1. Add a new entity to my BO 
- 6.2. Add side effects on field X 
- 6.3. For each field add a validation that ensures that no field is initial. 
+Some other prompts/rules you can try: 
+
+ 6.1. Add a new entity to my BO.  
+ 6.2. Add side effects on field X. 
+ 6.3. For each field add a validation that ensures that no field is initial
 
 ## 7. OPTIONAL: Configure Custom Agent in ADT Eclipse 
+
 The Custom Agent option is not enabled in SAP yet and therefore you cannot see Custom Agent in Copilot Chat in Eclipse. But, you can still create a Custom Agent via the Copilot in ADT. In order to ensure that Copilot follows the instruction that you want for your Agent, you need to click on Copilot Settings -> Custom Instructions and add your Instructions there. With this limitation you can have only one Agent for a project. Here are some helpful links for this: Copilot Instructions: [Copilot Instructions](https://docs.github.com/en/copilot/how-tos/copilot-on-github/customize-copilot/add-custom-instructions/add-repository-instructions?tool=eclipse) and [Eclipse Instructions](https://docs.github.com/en/copilot/how-tos/configure-custom-instructions-in-your-ide/add-repository-instructions-in-your-ide?tool=eclipse). 
 
 In principle, the steps of giving prompts and persisting the rules should work. Sometimes however you might get an error that states: "Session not found". For example, in the case when you want to rename a field. The field will be renamed, but the artifacts might remain inactive due to this error. This is a known limitation. In this case, try to restart the ADT or manually activate the artifacts. 
