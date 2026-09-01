@@ -76,7 +76,7 @@ Visual Studio Code opens automatically a new MD file (with the name you gave) fo
     - Package for all objects: `ZRAP_AI_###`.
 
 
-4.3 First Task for the Custom Agent: Replace ### with your group ID in the Agent instructions above. You can do this via the Copilot chat, by giving the prompt: "Change my suffix from '###' to 'insert_your_suffix'". The Custom Agent knows exactly the file to change and asks for your permission to do that change like below: 
+ 4.3 First Task for the Custom Agent: Replace ### with your group ID in the Agent instructions above. You can do this via the Copilot chat, by giving the prompt: "Change my suffix from '###' to 'insert_your_suffix'". The Custom Agent knows exactly the file to change and asks for your permission to do that change like below: 
 <img width="900" height="500" alt="changeSuffixViaChat" src="https://github.tools.sap/user-attachments/assets/66742959-9285-4453-b9e5-a244b3495a0e" />
 
  After clicking Allow Once, the change will take place. Ensure to click the Keep button. The first change should be seen as below (in this example the suffix is 'Z00'). 
@@ -87,6 +87,7 @@ Visual Studio Code opens automatically a new MD file (with the name you gave) fo
 
 ## 5. Create RAP BO based on your initial instructions 
  Now that you have some initial instructions to your Custom Agent, let us create our RAP Business Object. Here is a list of some prompts/rules you can start with: 
+ 
  5.1. Give the following prompt in your Copilot Chat: _Create a RAP managed Business Object_
 
 The Custom Agent will read your MD file and follow the current rules given. Namely, it should create the artifacts at the package you specified and use the naming convention you defined. Before doing any change, it will show the steps and always inform and ask you for your allowance, like below:
