@@ -41,7 +41,7 @@ It tells Copilot things like:
  1. In View Tab, open the Command Palette (Ctrl + Shift + P) 
  2. Type ">" and choose the option: ABAP: Logon to the Destination ..
  3. Give the corresponding [AI3 URL](https://b8443c56-ceb0-4a12-8f4b-d0a004bb2f72.abap.eu10.hana.ondemand.com) for the System and the System ID: AI3. You should be logged on successfully. 
- 4. Type ">" in the Command Palette again and select the option: "ABAP: Add Destiantion as Folder to Workspace". Click Enter. You should see the System AI3 and your package in your Explorer Workspace 
+ 4. Type ">" in the Command Palette again and select the option: "ABAP: Add Destiantion as Folder to Workspace". Click Enter. You should see the System AI3 and your package in your Explorer Workspace. 
 
 ## 3. Learn how to configure a Custom Copilot Agent 
 The steps below show you how to configure a Custom Agent in Visual Studio Code. 
@@ -76,14 +76,14 @@ Visual Studio Code opens automatically a new MD file (with the name you gave) fo
     - Package for all objects: `ZRAP_AI_###`.
 
 
-4.3 First Task for the Custom Agent: Replace ### with your group ID in the Agent instructions above. You can do this via the Copilot chat, by giving the prompt: Change my suffix from '###' to 'insert_your_suffix'. The Custom Agent knows exactly the file to change and asks for your permission to do that change like below: 
+4.3 First Task for the Custom Agent: Replace ### with your group ID in the Agent instructions above. You can do this via the Copilot chat, by giving the prompt: "Change my suffix from '###' to 'insert_your_suffix'". The Custom Agent knows exactly the file to change and asks for your permission to do that change like below: 
 <img width="900" height="500" alt="changeSuffixViaChat" src="https://github.tools.sap/user-attachments/assets/66742959-9285-4453-b9e5-a244b3495a0e" />
 
-After clicking Allow Once, the change will take place. Ensure to click the Keep button. The first change should be seen as below (in this example the suffix is 'Z00'). 
+ After clicking Allow Once, the change will take place. Ensure to click the Keep button. The first change should be seen as below (in this example the suffix is 'Z00'). 
 
 <img width="900" height="500" alt="ChangeSuffixSuccessfully" src="https://github.tools.sap/user-attachments/assets/f93b1073-2cbd-4b7f-ba9a-0e2b35767c59" />
 
-You can certainly change your suffix also directly to the MD file. Save the MD file (Ctrl+S / Cmd+S).
+ You can certainly change your suffix also directly to the MD file. Save the MD file (Ctrl+S / Cmd+S).
 
 ## 5. Create RAP BO based on your initial instructions 
  Now that you have some initial instructions to your Custom Agent, let us create our RAP Business Object. Here is a list of some prompts/rules you can start with: 
