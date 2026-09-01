@@ -122,12 +122,17 @@ The generation of the RAP Business Object will take some seconds. After you allo
 
 
 ## 6. Add a new field to your RAP Business Object. 
- 6.1. In case you need to add a new field to your BO, this is easily achievable with the Custom Agent. Give the following prompt to the chat: "Add a new field named CustomAgent_Field of type char to my BO". The Custom Agent will add this field accross all artifacts to your BO like below: 
+ 6.1. In case you need to add a new field to your BO, this is easily achievable with the Custom Agent. Give the following prompt to the chat: "Add a new field named CustomAgent_Field of type char to my BO". The Custom Agent will ask you for the allowance to add the field in the corresponding artifacts like below: 
+
+<img width="1082" height="814" alt="allo_add_field" src="https://github.tools.sap/user-attachments/assets/0f332376-3ab0-4ac0-9292-c4bb6dfbaa73" />
+
+
+Once allowed, you can check that the field is added to all corresponding layers to your BO like below: 
 
 <img width="1238" height="920" alt="CustomAgentFieldinBO" src="https://github.tools.sap/user-attachments/assets/825aaff6-645c-41f7-b3b1-c4a4e66f48b8" />
 
  6.2. Persist the rule to your MD file. 
-Optionally, persist the rule to your MD file by prompting in the chat: "Persist the rule: "Add a field named CustomAgent_Field of type char to my MD file." This will change your MD file accordingly. 
+Optionally, persist the rule to your MD file by prompting in the chat: "Persist the rule: "Add a field named CustomAgent_Field of type char to my file: "insert_your_filename" This will change your MD file accordingly. 
 <img width="2014" height="829" alt="PersistRuleAddedField" src="https://github.tools.sap/user-attachments/assets/e930fe9b-07f1-43d9-aacb-594b53104f56" />
 
 
@@ -156,17 +161,21 @@ You should see the added determination in your BO. Test it in UI and you will se
 
 <img width="1325" height="797" alt="UI_DET" src="https://github.tools.sap/user-attachments/assets/3036d367-5f9a-41bd-abca-7e4badcd2888" />
 
+## 6. Be creative! 
 
-## 6. OPTIONAL: Configure Custom Agent in ADT Eclipse 
+Your Agent should be your helping hand, so feel free to test exploratively, give various prompts and change the rules accordingly!
+Some other prompts you can try: 
+ 6.1. Add a new entity to my BO 
+ 6.2. Add side effects on field X 
+ 6.3. For each field add a validation that ensures that no field is initial. 
+
+## 7. OPTIONAL: Configure Custom Agent in ADT Eclipse 
 The Custom Agent option is not enabled in SAP yet and therefore you cannot see Custom Agent in Copilot Chat in Eclipse. But, you can still create a Custom Agent via the Copilot in ADT. In order to ensure that Copilot follows the instruction that you want for your Agent, you need to click on Copilot Settings -> Custom Instructions and add your Instructions there. With this limitation you can have only one Agent for a project. Here are some helpful links for this: Copilot Instructions: [Copilot Instructions](https://docs.github.com/en/copilot/how-tos/copilot-on-github/customize-copilot/add-custom-instructions/add-repository-instructions?tool=eclipse) and [Eclipse Instructions](https://docs.github.com/en/copilot/how-tos/configure-custom-instructions-in-your-ide/add-repository-instructions-in-your-ide?tool=eclipse). 
 
 In principle, the steps of giving prompts and persisting the rules should work. Sometimes however you might get an error that states: "Session not found". For example, in the case when you want to rename a field. The field will be renamed, but the artifacts might remain inactive due to this error. This is a known limitation. In this case, try to restart the ADT or manually activate the artifacts. 
 
 In general however, be aware that the performance with the Copilot in ADT Eclipe is slower. Hence we highly recommend the Visual Studio Code Studio for Configuring a Custom Agent. 
 
-## 6. Be creative! 
-
-Your Agent should be your helping hand, so feel free to test exploratively, give various prompts and change the rules accordingly!
 
 ## Feedback
 
