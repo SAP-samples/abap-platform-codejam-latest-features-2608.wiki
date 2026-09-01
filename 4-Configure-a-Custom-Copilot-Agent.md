@@ -40,7 +40,7 @@ It tells Copilot things like:
 ## 2. Connect to the system via Visual Studio Code and add your ABAP Destination as Folder to your Workspace  
  1. In View Tab, open the Command Palette (Ctrl + Shift + P) 
  2. Type ">" and choose the option: ABAP: Logon to the Destination ..
- 3. Give the corresponding AI3 URL ( https://b8443c56-ceb0-4a12-8f4b-d0a004bb2f72.abap.eu10.hana.ondemand.com ) for the System and the System ID: AI3. You should be logged on successfully. 
+ 3. Give the corresponding [AI3 URL](https://b8443c56-ceb0-4a12-8f4b-d0a004bb2f72.abap.eu10.hana.ondemand.com) for the System and the System ID: AI3. You should be logged on successfully. 
  4. Type ">" in the Command Palette again and select the option: "ABAP: Add Destiantion as Folder to Workspace". Click Enter. You should see the System AI3 and your package in your Explorer Workspace 
 
 ## 3. Learn how to configure a Custom Copilot Agent 
