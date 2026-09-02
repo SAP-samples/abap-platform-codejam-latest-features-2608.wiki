@@ -9,7 +9,7 @@ Get your own experience and enjoy the development journey!
 
 ##  Development Guide 
 
-##  Prerequisites
+###  Prerequisites
  1. Make sure to have an up-to-date version of the _ABAP Development Tools in Eclipse_ (ADT): [Installation Tutorial](https://developers.sap.com/tutorials/abap-install-adt.html)
  2. Make sure that you correctly followed the section _Technical Setup for the Event_, i.e know your participant number so that you can identify your development package in the ABAP System. 
  3. GitHub Copilot License (already mentioned as a prerequisite for CodeJam registration) 
@@ -21,7 +21,7 @@ The goal is to:
 * Get familiar with the concept of configuring a Custom Agent in Copilot 
 * Use it continuously as your helping assistant when you need to build an ABAP RAP Business Object  
 
-## 1. Get familiar with Custom Agent in Copilot 
+### 1. Get familiar with Custom Agent in Copilot 
 A Custom Agent is a named Copilot Chat persona/workflow that you define in a markdown file, usually an .agent.md file.
 It tells Copilot things like:
 
@@ -37,14 +37,14 @@ It tells Copilot things like:
 
 <img width="920" height="865" alt="image" src="https://github.tools.sap/user-attachments/assets/bfcd0654-22b5-4639-8b4d-5b8c104e7aa8" />
 
-## 2. Connect to the system via Visual Studio Code and add your ABAP Destination as Folder to your Workspace  
+### 2. Connect to the system via Visual Studio Code and add your ABAP Destination as Folder to your Workspace  
  1. In View Tab, open the Command Palette (Ctrl + Shift + P) 
  2. Type ">" and choose the option: ABAP: Logon to the Destination ..
  3. Give the corresponding [AI3 URL](https://b8443c56-ceb0-4a12-8f4b-d0a004bb2f72.abap.eu10.hana.ondemand.com) for the System and the System ID: AI3. You should be logged on successfully. 
  4. Type ">" in the Command Palette and select the option: "ABAP: Add Destiantion as Folder to Workspace". Select AI3 and click Enter. You should see the System AI3 in your Explorer Workspace. 
  5. Type ">" in the Command Palette and select the option: "ABAP: Add Package as Folder to Workspace". Enter your package name and click Enter. You should see your package in your Explorer Workspace.
 
-## 3. Learn how to configure a Custom Copilot Agent 
+### 3. Learn how to configure a Custom Copilot Agent 
 The steps below show you how to configure a Custom Agent in Visual Studio Code. 
 
  1. Open GitHub Copilot Chat (Ctrl+Shift+I / Cmd+Shift+I).
@@ -59,7 +59,7 @@ Visual Studio Code opens automatically a new MD file (with the name you gave) fo
 
 ℹ️ Once selected, Copilot will apply the Custom Agent instructions automatically to every prompt you give and the rules you gave in your MD file. 
 
-## 4. Initial adjustment of your Agent MD file
+### 4. Initial adjustment of your Agent MD file
  4.1 Enable the button Configure Tools by removing the '#' in front of tools. This allows you to always synchronize with Tools similarly as in the Copilot Chat. 
 
 <img width="1714" height="901" alt="ConfigureTools" src="https://github.tools.sap/user-attachments/assets/8812bd18-37a7-45ed-a5fb-c333fd76f99e" />
@@ -84,7 +84,7 @@ Visual Studio Code opens automatically a new MD file (with the name you gave) fo
 
 You can certainly change your suffix also directly to the MD file. Save the MD file (Ctrl+S / Cmd+S).
 
-## 5. Create your RAP Business Object based on your initial instructions 
+### 5. Create your RAP Business Object based on your initial instructions 
  Now that you have some initial instructions to your Custom Agent, let us create our RAP Business Object. Here is a list of some prompts/rules you can start with: 
  
  5.1. Create your RAP Business Object 
@@ -115,7 +115,7 @@ You can certainly change your suffix also directly to the MD file. Save the MD f
 
 <img width="982" height="457" alt="ActivationSuccessful" src="https://github.tools.sap/user-attachments/assets/54a8fa21-ba87-4056-ae01-e45f60e65737" />
 
-## 6. Add a new field to your RAP Business Object
+### 6. Add a new field to your RAP Business Object
 
  6.1. In case you need to add a new field to your BO, this is easily achievable with the Custom Agent. Give the following prompt to the chat: "Add a new field named CustomAgent_Field of type char to my BO". The Custom Agent will ask you for the allowance to add the field in the corresponding artifacts like below: 
 
@@ -133,7 +133,7 @@ Optionally, persist the rule to your MD file by prompting in the chat: "Persist 
 <img width="1200" height="500" alt="PersistRuleAddedField" src="https://github.tools.sap/user-attachments/assets/e930fe9b-07f1-43d9-aacb-594b53104f56" />
 
 
-## 7. Add a determination to your Business Object. 
+### 7. Add a determination to your Business Object. 
 
  7.1. Continue to customize your Custom Agent by adding a determination for your Business Object. For instance, give the following prompt in the chat: 
 "Add a determination that sets the value of field CustomAgent_Field to 'SetByAgent' on modify." 
@@ -162,16 +162,16 @@ Optionally, persist the rule to your MD file by prompting in the chat: "Persist 
 <img width="1000" height="600" alt="UI_DET" src="https://github.tools.sap/user-attachments/assets/3036d367-5f9a-41bd-abca-7e4badcd2888" />
 
 
-## 8. Be creative! 
+### 8. Be creative! 
 
 Your Agent should be your helping hand, so feel free to test exploratively, give various prompts and change the rules accordingly!
 Some other prompts/rules you can try: 
 
- 8.1. Add a new entity to my BO.
+ * Add a new entity to my BO.
   
- 8.2. Add side effects on field X. 
+ * Add side effects on field X. 
 
- 8.3. For each field add a validation that ensures that no field is initial
+ * For each field add a validation that ensures that no field is initial
 
 ## 9. OPTIONAL: Configure Custom Agent in ADT Eclipse 
 
