@@ -64,7 +64,7 @@ PFCG roles `/DMO/AGENT_AU` (Agent read/write) and `/DMO/INTERN_AU` (Intern read-
 The working syntax for `aspect pfcg_auth` in CDS DCL is:
 
 ```
-where (<cds_element>) = aspect pfcg_auth( <SUSO_object>, <auth_field>, ACTVT = '<activity>' );
+where (<cds_element>) = aspect pfcg_auth( <authorization_object>, <auth_field>, ACTVT = '<activity>' );
 ```
 
 <a id="ref-pitfall-4"></a>The element list on the left maps positionally to the auth-field list inside `pfcg_auth(...)`: the first auth field named corresponds to the first CDS element, and so on. An auth field written as `FIELD = 'literal'` (like `ACTVT` here) is a fixed check, not a mapped one. See [Pitfall 4](#4-pfcg_auth-dcl-syntax-the-field-list-is-positional) if activation rejects a field with a "not part of object" error.
@@ -165,7 +165,7 @@ This uses one method with one parameter (`activity`), reused for create/update/d
 
 Don't validate directly against the field the client can write freely. If `BookingFee` itself were that field, an unauthorized value would sit in it until the save fails — and anything that reads `BookingFee` outside the behavior layer (a plain `SELECT`, a report, another BO) has no way to know whether that value has actually passed authorization. Instead, introduce a **shadow field** (`BookingFeeForEdit`) that the UI edits. A determination copies its value into the "real" field, and a validation runs on the shadow field *before* that copy happens. A rejected value therefore never reaches the persisted `BookingFee` — that field only ever changes once its new value is already confirmed authorized.
 
-<a id="ref-pitfall-8"></a>The fee limit itself is **not** a hardcoded ABAP constant. Both the determination and the validation call one shared helper, `is_booking_fee_authorized`, which asks PFCG what interval of `/DMO/BFEE` values the current user is actually authorized for on `/DMO/U_AU` — the business limit (e.g. 10,000 EUR) lives entirely in the PFCG role, not in code. See [Pitfall 8](#8-authorize-a-value-range-not-a-hardcoded-limit) for why this matters.
+<a id="ref-pitfall-6"></a>The fee limit itself is **not** a hardcoded ABAP constant. Both the determination and the validation call one shared helper, `is_booking_fee_authorized`, which asks PFCG what interval of `/DMO/BFEE` values the current user is actually authorized for on `/DMO/U_AU` — the business limit (e.g. 10,000 EUR) lives entirely in the PFCG role, not in code. See [Pitfall 6](#6-authorize-a-value-range-not-a-hardcoded-limit) for why this matters.
 
 `BookingFeeForEdit` itself needs no data-model work — `Z000_R_TRAVEL_AU` and its draft counterpart `Z000_R_TRAVEL_D_AU` already declare it alongside `BookingFee`, both `@Semantics.amount.currencyCode: 'CurrencyCode'`, as part of your copy of `TEST_ZMO_6550`. Your job is everything that gates *how* it's allowed to flow into `BookingFee`.
 
@@ -518,7 +518,7 @@ ENDCLASS.
 Note `delete_authorization` layers a *second* check (`has_change_authorization( '06' )`, activity `06` = delete) on top of the country check — delete needs both.
 
 > [!TIP]
-> <a id="ref-pitfall-7"></a>All four call sites resolve the agency country for a whole list of Travels at once. `read_agencies` already handles the dedup gotcha this creates — see [Pitfall 7](#7-deduplicate-lookup-tables-built-from-parent-side-loops) for why the pre-built version is shaped the way it is, in case you extend it.
+> <a id="ref-pitfall-5"></a>All four call sites resolve the agency country for a whole list of Travels at once. `read_agencies` already handles the dedup gotcha this creates — see [Pitfall 5](#5-deduplicate-lookup-tables-built-from-parent-side-loops) for why the pre-built version is shaped the way it is, in case you extend it.
 
 > [!TIP]
 > `@ObjectModel.text.element` plus `@UI.textArrangement: #TEXT_LAST` on the semantic-ID field (`AgencyID`) makes the F4 dialog and the selected-value display show "AgencyID (CountryCode)" instead of the technical `AgencyUUID` — worth adding purely for usability, independent of the authorization restriction.
@@ -734,29 +734,15 @@ Because the write uses `WITH PRIVILEGED ACCESS` / `PRIVILEGED`, an Intern *can* 
 
 These cost real debugging time while building the reference scenario. Check them first if something doesn't behave as documented.
 
-#### 1. Create authorization objects in SU21 (SAP GUI), not ADT
+#### 1. Not every codeline supports `aspect pfcg_auth` in DCL
 
-*(referenced from [Prerequisites](#ref-pitfall-1) and section 1.1)*
-
-ADT's "create SUSO object" action calls `CL_SU21_ADT_OBJECT` internally. Under some conditions this tries to render a classic dynpro popup (`POPUP_TO_CONFIRM`). ADT's RFC connection has no screen to render it on, so it dumps with `DYNPRO_SEND_IN_BACKGROUND`. Create and maintain authorization objects in classic SAP GUI transaction `SU21` instead.
-
-#### 2. Authorization objects must live in your own namespace
-
-*(referenced from [section 1.1](#ref-pitfall-2))*
-
-Authorization objects and fields are written into SAP-owned tables (`TOBJ`, `AUTHX`), regardless of which development package you put your CDS/BDEF objects in. SU21 rejects `SUSO` creation — for the object itself, or for any newly referenced field — outside your own namespace. This applies even inside a package like `/DMO/...` that otherwise happily accepts new CDS views, tables, and classes.
-
-Use `Z<xx>_...` names for the object and every custom field it introduces. Standard fields like `ACTVT` can still be reused freely.
-
-#### 3. Not every codeline supports `aspect pfcg_auth` in DCL
-
-*(referenced from [section 1.2](#ref-pitfall-3))*
+*(referenced from [section 1.2](#ref-pitfall-1))*
 
 Some systems' DCL parsers only accept `aspect user` and literal conditions. On those systems `aspect pfcg_auth` fails to parse at all ("Unexpected token 'pfcg_auth'"). Confirm with a quick syntax check before designing a whole scenario around it. If it's unsupported, differentiate roles on the modify side only (global/instance authorization), and use literal conditions for read filtering.
 
-#### 4. `pfcg_auth` DCL syntax: the field list is positional
+#### 2. `pfcg_auth` DCL syntax: the field list is positional
 
-*(referenced from [section 1.2](#ref-pitfall-4))*
+*(referenced from [section 1.2](#ref-pitfall-2))*
 
 ```
 where (<cds_element_1>, <cds_element_2>)
@@ -767,31 +753,31 @@ The CDS elements on the left map **positionally** to the mapped auth fields insi
 
 Mixing up which auth field belongs to which object — for example, using a field that's only defined on the *other* authorization object — fails activation with a clear "field not part of object" error. Read that error exactly; it names the real cause.
 
-#### 5. Cross-BO actions must not run `IN LOCAL MODE` — but `PRIVILEGED` is a valid, different thing
+#### 3. Cross-BO actions must not run `IN LOCAL MODE` — but `PRIVILEGED` is a valid, different thing
 
-*(referenced from [section 3b](#ref-pitfall-5))*
+*(referenced from [section 3b](#ref-pitfall-3))*
 
 `IN LOCAL MODE` restricts EML to the current BO's own behavior pool acting on itself, and bypasses that BO's access control, authorization, feature control, and precheck. The framework rejects it outright for a cross-BO write — it's simply not a valid operand there.
 
 `PRIVILEGED` is the actual cross-BO equivalent, and it's opt-in on the *target* side: the target BDEF must declare `with privileged mode disabling <context>` plus `define authorization context <context> { '<object_1>'; '<object_2>'; ... }` naming exactly which authorization objects a privileged caller bypasses. Without that declaration, a consumer's `PRIVILEGED` EML call against that BO fails — it isn't something the caller can decide unilaterally. Once declared, `PRIVILEGED` genuinely *does* bypass those checks — the opposite intent of "reuse the target's own authorization," so use it only where bypassing is the actual business requirement (see section 3b).
 
-#### 6. `GET GLOBAL AUTHORIZATION` is mandatory the moment it's declared
+#### 4. `GET GLOBAL AUTHORIZATION` is mandatory the moment it's declared
 
-*(referenced from [section 1.3](#ref-pitfall-6) and section 3b)*
+*(referenced from [section 1.3](#ref-pitfall-4) and section 3b)*
 
 Declaring `authorization master ( global )` (or `( global, instance )`) in the BDEF, without implementing the corresponding handler method, compiles and activates without error. It only dumps at runtime, on the first request that needs it (`CX_SADL_DUMP_APPL_MODEL_ERROR: Handler not implemented`). Add the handler — even a permissive stub — the moment you add the BDEF clause, not after the first Fiori Elements dump.
 
-#### 7. Deduplicate lookup tables built from parent-side loops
+#### 5. Deduplicate lookup tables built from parent-side loops
 
-*(referenced from [section 3a](#ref-pitfall-7))*
+*(referenced from [section 3a](#ref-pitfall-5))*
 
 Say a helper method resolves related data (e.g. an agency's country) for a list of instances, and returns it in a `SORTED TABLE ... WITH UNIQUE KEY`. Make sure the *input* type is a plain `STANDARD TABLE`, not the same unique-keyed type.
 
 Building the input from `VALUE #( FOR row IN rows ( key = row-key ) )` produces duplicates the moment two rows share the same related key — for example, two Travels using the same Agency. Inserting those into a unique-keyed table dumps with `ITAB_DUPLICATE_KEY`. This is easy to miss in ABAP Unit tests that only ever create one instance per related key.
 
-#### 8. Authorize a value range, not a hardcoded limit
+#### 6. Authorize a value range, not a hardcoded limit
 
-*(referenced from [section 2](#ref-pitfall-8))*
+*(referenced from [section 2](#ref-pitfall-6))*
 
 `AUTHORITY-CHECK OBJECT ... ID 'FIELD' FIELD value` answers "is this exact value authorized" — it can't tell you whether an arbitrary amount falls inside an authorized *range*. For a business rule like "cap the booking fee," don't hardcode the cap as an ABAP constant; instead let PFCG grant an interval (`von`/`bis`) on the authorization field, and read the user's actual authorized intervals at runtime with `SUSR_USER_AUTH_FOR_OBJ_GET`, matching the candidate value against each interval for the required activity. This is what actually makes two roles behave differently against the same code — the number never appears in ABAP, only in the PFCG role.
 
