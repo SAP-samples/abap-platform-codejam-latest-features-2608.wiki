@@ -53,7 +53,7 @@ The steps below show you how to configure a Custom Agent in Visual Studio Code.
  4. Select the option _~/.copilot/agents Global (only used by Copilot Agents)_ and give a name to your Custom Agent. Click Enter. 
 
 Visual Studio Code opens automatically a new MD file (with the name you gave) for editing (stored in .github/ in your workspace).
-> <img width="1200" height="700" alt="MDfile_Agent" src="https://github.tools.sap/user-attachments/assets/d6d1e80d-f086-458c-94c6-febb8f6fb633" />
+ <img width="1200" height="700" alt="MDfile_Agent" src="https://github.tools.sap/user-attachments/assets/d6d1e80d-f086-458c-94c6-febb8f6fb633" />
 
 (Click the agent selector icon (</>) in the Copilot Chat again — your new Custom Agent now appears in the list. Select it to activate it.
 
@@ -62,7 +62,7 @@ Visual Studio Code opens automatically a new MD file (with the name you gave) fo
 ### 4. Initial adjustment of your Agent MD file
  1. Enable the button Configure Tools by removing the '#' in front of tools. This allows you to always synchronize with Tools similarly as in the Copilot Chat. 
 
-> <img width="1714" height="901" alt="ConfigureTools" src="https://github.tools.sap/user-attachments/assets/8812bd18-37a7-45ed-a5fb-c333fd76f99e" />
+ <img width="1714" height="901" alt="ConfigureTools" src="https://github.tools.sap/user-attachments/assets/8812bd18-37a7-45ed-a5fb-c333fd76f99e" />
 
 
  2. Replace the default content with some initial instructions tailored for this CodeJam. For example:
@@ -78,7 +78,7 @@ Visual Studio Code opens automatically a new MD file (with the name you gave) fo
 
  3. First Task for the Custom Agent :Replace ### with your group ID in the Agent instructions above. You can do this via the Copilot chat, by giving the prompt: "Change my suffix from '###' to 'insert_your_suffix'". The Custom Agent knows exactly the file to change and asks for your permission to do these changes. After clicking "Allow Once", the change will take place and can be seen as below (in this example the suffix is 'Z00'). 
 
-> <img width="722" height="621" alt="image" src="https://github.tools.sap/user-attachments/assets/af098476-c2b3-4098-9277-99ef5c0a9f14" />
+ <img width="722" height="621" alt="image" src="https://github.tools.sap/user-attachments/assets/af098476-c2b3-4098-9277-99ef5c0a9f14" />
 
 You can certainly change your suffix also directly to the MD file. Save the MD file (Ctrl+S / Cmd+S).
 
@@ -91,40 +91,40 @@ Now that you have some initial instructions to your Custom Agent, let us create 
 
 ℹ️ The following exercices screenshots show UIA as destination. Please keep in mind that your destination is AI3. 
 
-> <img width="1238" height="920" alt="1_ABAP_lisdestinations_allow" src="https://github.tools.sap/user-attachments/assets/2818e0fa-9bbf-480d-954d-b437b865c505" />
+ <img width="1238" height="920" alt="1_ABAP_lisdestinations_allow" src="https://github.tools.sap/user-attachments/assets/2818e0fa-9bbf-480d-954d-b437b865c505" />
  
  3. Run abap_generators-get schema
 
-> <img width="1024" height="846" alt="Allow_abap_generators_getSchema4" src="https://github.tools.sap/user-attachments/assets/4f5a4f1a-4034-4a3e-8685-62217379ed67" />
+ <img width="1024" height="846" alt="Allow_abap_generators_getSchema4" src="https://github.tools.sap/user-attachments/assets/4f5a4f1a-4034-4a3e-8685-62217379ed67" />
 
  4. Run abap_transport-get
 
-> <img width="1015" height="873" alt="2_allow_abap_transport_get" src="https://github.tools.sap/user-attachments/assets/3ae5ad45-75e6-497f-8324-663af9c3e8fc" />
+ <img width="1015" height="873" alt="2_allow_abap_transport_get" src="https://github.tools.sap/user-attachments/assets/3ae5ad45-75e6-497f-8324-663af9c3e8fc" />
 
 
  5. Run abap_generators-generate objects 
 
 
-> <img width="997" height="834" alt="4_Allow_abap_generators" src="https://github.tools.sap/user-attachments/assets/2fb351d4-0bb2-492b-a983-a70c1b6b8258" />
+ <img width="997" height="834" alt="4_Allow_abap_generators" src="https://github.tools.sap/user-attachments/assets/2fb351d4-0bb2-492b-a983-a70c1b6b8258" />
 
  6. Activation of objects: The generation of the RAP Business Object will take some seconds. After you allow the changes, as a result you should see a RAP managed Business Object created for you in your package in AI3. All your RAP Business Objects artifacts should be active. You just need to publish your Service Binding and activate it as the Copilot Chat suggests you. 
 
-> <img width="982" height="457" alt="ActivationSuccessful" src="https://github.tools.sap/user-attachments/assets/54a8fa21-ba87-4056-ae01-e45f60e65737" />
+ <img width="982" height="457" alt="ActivationSuccessful" src="https://github.tools.sap/user-attachments/assets/54a8fa21-ba87-4056-ae01-e45f60e65737" />
 
 ### 6. Add a new field to your RAP Business Object
 
  1. In case you need to add a new field to your BO, this is easily achievable with the Custom Agent. Give the following prompt to the chat: "Add a new field named CustomAgent_Field of type char to my BO". The Custom Agent will ask you for the allowance to add the field in the corresponding artifacts like below: 
 
-> <img width="1082" height="814" alt="allo_add_field" src="https://github.tools.sap/user-attachments/assets/41cd89d9-bc6a-4455-af45-1ef2e2103f06" />
+ <img width="1082" height="814" alt="allo_add_field" src="https://github.tools.sap/user-attachments/assets/41cd89d9-bc6a-4455-af45-1ef2e2103f06" />
 
  Once allowed, you can check that the field is added to all corresponding layers to your BO like below: 
 
-> <img width="1238" height="900" alt="CustomAgentFieldinBO" src="https://github.tools.sap/user-attachments/assets/825aaff6-645c-41f7-b3b1-c4a4e66f48b8" />
+ <img width="1238" height="900" alt="CustomAgentFieldinBO" src="https://github.tools.sap/user-attachments/assets/825aaff6-645c-41f7-b3b1-c4a4e66f48b8" />
 
 
  2. Persist the rule to your MD file by prompting in the chat: "Persist the rule: "Add a field named CustomAgent_Field of type char to my file: "insert_your_filename". This will change your MD file accordingly. 
 
-> <img width="1200" height="500" alt="PersistRuleAddedField" src="https://github.tools.sap/user-attachments/assets/e930fe9b-07f1-43d9-aacb-594b53104f56" />
+ <img width="1200" height="500" alt="PersistRuleAddedField" src="https://github.tools.sap/user-attachments/assets/e930fe9b-07f1-43d9-aacb-594b53104f56" />
 
 
 ### 7. Add a determination to your Business Object. 
@@ -132,24 +132,24 @@ Now that you have some initial instructions to your Custom Agent, let us create 
  1. Continue to customize your Custom Agent by adding a determination for your Business Object. For instance, give the following prompt in the chat: 
 "Add a determination that sets the value of field CustomAgent_Field to 'SetByAgent' on modify." Custom Agent will ask for your allowance and apply the change at your BDEF and Behavior Implementation Class as below: 
 
-> <img width="1235" height="851" alt="determination_allow_changes" src="https://github.tools.sap/user-attachments/assets/7a96f23f-cab2-4d8e-908d-466f989fd995" />
+ <img width="1235" height="851" alt="determination_allow_changes" src="https://github.tools.sap/user-attachments/assets/7a96f23f-cab2-4d8e-908d-466f989fd995" />
 
  The added determination can be seen at the BDEF:
  
-> <img width="724" height="872" alt="det_added_bdef" src="https://github.tools.sap/user-attachments/assets/012fec4a-69ac-4f5f-b592-19b5e99452b6" />
+ <img width="724" height="872" alt="det_added_bdef" src="https://github.tools.sap/user-attachments/assets/012fec4a-69ac-4f5f-b592-19b5e99452b6" />
 
  The implementation of the determination will be added to the Behavior Implementation: 
 
-> <img width="1902" height="773" alt="determination_added_in_bil" src="https://github.tools.sap/user-attachments/assets/6093cd4b-e7a9-4811-bcd1-74a9a23c58ca" />
+ <img width="1902" height="773" alt="determination_added_in_bil" src="https://github.tools.sap/user-attachments/assets/6093cd4b-e7a9-4811-bcd1-74a9a23c58ca" />
 
 
  2. Persist the rule to your MD file. Similarly, as at example above, you can persist this rule to your MD file, so that when generating the RAP Business Object, this determination will be included. If you are at the same session, just add the prompt "Persist this determination to my MD file" and the Custom Agent will add this to your MD file like below: 
 
-> <img width="1325" height="600" alt="persist_det_keep" src="https://github.tools.sap/user-attachments/assets/8a5cbae4-9f63-4b8f-9426-7bbc7805f24d" />
+ <img width="1325" height="600" alt="persist_det_keep" src="https://github.tools.sap/user-attachments/assets/8a5cbae4-9f63-4b8f-9426-7bbc7805f24d" />
 
-> You should see the added determination in your BO. Test it in UI and you will see that it works as expected.
+ You should see the added determination in your BO. Test it in UI and you will see that it works as expected.
 
-> <img width="1000" height="600" alt="UI_DET" src="https://github.tools.sap/user-attachments/assets/3036d367-5f9a-41bd-abca-7e4badcd2888" />
+ <img width="1000" height="600" alt="UI_DET" src="https://github.tools.sap/user-attachments/assets/3036d367-5f9a-41bd-abca-7e4badcd2888" />
 
 
 ### 8. Be creative! 
