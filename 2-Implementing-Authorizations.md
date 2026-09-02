@@ -122,7 +122,7 @@ The starting BDEF has no `authorization` clause at all yet — add `authorizatio
 ```abap
 CLASS lhc_Travel DEFINITION INHERITING FROM cl_abap_behavior_handler.
   PRIVATE SECTION.
-    " ... other method declarations ...
+    [...]
 
     METHODS get_global_authorizations FOR GLOBAL AUTHORIZATION
       IMPORTING REQUEST requested_authorizations FOR Travel RESULT result.
@@ -133,7 +133,7 @@ CLASS lhc_Travel DEFINITION INHERITING FROM cl_abap_behavior_handler.
 ENDCLASS.
 
 CLASS lhc_Travel IMPLEMENTATION.
-  " ... other method implementations ...
+  [...]
 
   METHOD get_global_authorizations.
     IF requested_authorizations-%create = if_abap_behv=>mk-on.
@@ -162,7 +162,7 @@ CLASS lhc_Travel IMPLEMENTATION.
       ID 'ACTVT'      FIELD activity.
     is_allowed = xsdbool( sy-subrc = 0 ).
   ENDMETHOD.
-  " ... other method implementations ...
+  [...]
 ENDCLASS.
 ```
 
@@ -240,14 +240,14 @@ Note that `TotalPrice` is deliberately **not** in the readonly list — end user
 ```abap
 CLASS lhc_Travel DEFINITION INHERITING FROM cl_abap_behavior_handler.
   PRIVATE SECTION.
-    " ... other method declarations ...
+    [...]
 
     METHODS validateBookingFeeForEdit FOR VALIDATE ON SAVE
       IMPORTING keys FOR Travel~validateBookingFeeForEdit.
 ENDCLASS.
 
 CLASS lhc_Travel IMPLEMENTATION.
-  " ... other method implementations ...
+  [...]
 
   METHOD validateBookingFeeForEdit.
     READ ENTITIES OF /dmo/r_travel_au IN LOCAL MODE
@@ -275,7 +275,7 @@ CLASS lhc_Travel IMPLEMENTATION.
                     ) TO reported-travel.
     ENDLOOP.
   ENDMETHOD.
-  " ... other method implementations ...
+  [...]
 ENDCLASS.
 ```
 
@@ -286,7 +286,7 @@ The `%state_area` on both appended entries matters: it lets a later, passing val
 ```abap
 CLASS lhc_Travel DEFINITION INHERITING FROM cl_abap_behavior_handler.
   PRIVATE SECTION.
-    " ... other method declarations ...
+    [...]
 
     METHODS is_booking_fee_authorized
       IMPORTING fee               TYPE /dmo/booking_fee
@@ -294,7 +294,7 @@ CLASS lhc_Travel DEFINITION INHERITING FROM cl_abap_behavior_handler.
 ENDCLASS.
 
 CLASS lhc_Travel IMPLEMENTATION.
-  " ... other method implementations ...
+  [...]
 
   METHOD is_booking_fee_authorized.
     DATA authorized_values TYPE STANDARD TABLE OF usvalues WITH DEFAULT KEY.
@@ -353,7 +353,7 @@ CLASS lhc_Travel IMPLEMENTATION.
       is_allowed = abap_true.
     ENDIF.
   ENDMETHOD.
-  " ... other method implementations ...
+  [...]
 ENDCLASS.
 ```
 
@@ -404,7 +404,7 @@ define role Z<xx>_I_AGENCYVH_AU {
 ```abap
 CLASS lhc_Travel DEFINITION INHERITING FROM cl_abap_behavior_handler.
   PRIVATE SECTION.
-    " ... other method declarations ...
+    [...]
 
     METHODS is_country_authorized
       IMPORTING country           TYPE land1
@@ -412,7 +412,7 @@ CLASS lhc_Travel DEFINITION INHERITING FROM cl_abap_behavior_handler.
 ENDCLASS.
 
 CLASS lhc_Travel IMPLEMENTATION.
-  " ... other method implementations ...
+  [...]
 
   METHOD is_country_authorized.
     AUTHORITY-CHECK OBJECT '/DMO/TRVL'
@@ -420,7 +420,7 @@ CLASS lhc_Travel IMPLEMENTATION.
       ID 'ACTVT'      FIELD '03'.
     is_allowed = xsdbool( sy-subrc = 0 ).
   ENDMETHOD.
-  " ... other method implementations ...
+  [...]
 ENDCLASS.
 ```
 
@@ -429,7 +429,7 @@ Bind the F4 help to `Z<xx>_I_AGENCYVH_AU` on the Travel projection's `AgencyUUID
 ```abap
 CLASS lhc_Travel DEFINITION INHERITING FROM cl_abap_behavior_handler.
   PRIVATE SECTION.
-    " ... other method declarations ...
+    [...]
 
     METHODS read_agencies
       IMPORTING agency_uuids      TYPE ty_agency_lookups
@@ -437,7 +437,7 @@ CLASS lhc_Travel DEFINITION INHERITING FROM cl_abap_behavior_handler.
 ENDCLASS.
 
 CLASS lhc_Travel IMPLEMENTATION.
-  " ... other method implementations ...
+  [...]
 ```
 
 The declaration and the dedup logic already exist exactly as above — only the `SELECT` itself needs `WITH PRIVILEGED ACCESS` added:
@@ -473,14 +473,14 @@ The declaration and the dedup logic already exist exactly as above — only the 
 ```abap
 CLASS lhc_Travel DEFINITION INHERITING FROM cl_abap_behavior_handler.
   PRIVATE SECTION.
-    " ... other method declarations ...
+    [...]
 
     METHODS get_instance_authorizations FOR INSTANCE AUTHORIZATION
       IMPORTING keys REQUEST requested_authorizations FOR Travel RESULT result.
 ENDCLASS.
 
 CLASS lhc_Travel IMPLEMENTATION.
-  " ... other method implementations ...
+  [...]
 
   METHOD get_instance_authorizations.
     READ ENTITIES OF /dmo/r_travel_au IN LOCAL MODE
@@ -523,7 +523,7 @@ CLASS lhc_Travel IMPLEMENTATION.
       ENDIF.
     ENDLOOP.
   ENDMETHOD.
-  " ... other method implementations ...
+  [...]
 ENDCLASS.
 ```
 
