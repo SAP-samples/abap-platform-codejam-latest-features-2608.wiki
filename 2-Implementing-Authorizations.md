@@ -1,4 +1,4 @@
-## Feature Overview
+﻿## Feature Overview
 
 RAP Business Objects are unprotected by default. Every user who can reach the OData service can read and change every instance. _Authorization_ closes that gap on three independent levels:
 
@@ -42,7 +42,6 @@ If you get stuck, refer to the completed reference implementation in package [`/
 
 - Access to the XT7 ABAP system, logged on in ADT
 - Your own package to work in: copy [`TEST_ZMO_6550`](adt://XT7/sap/bc/adt/packages/test_zmo_6550), appending your participant number as a suffix (e.g. `TEST_ZMO_6550_042`). Work only in your copy — `TEST_ZMO_6550` itself is the shared template.
-- <a id="ref-pitfall-1"></a>Classic SAP GUI access for transaction `SU21` (see [Pitfall 1](#1-create-authorization-objects-in-su21-sap-gui-not-adt))
 
 > [!IMPORTANT]
 > `TEST_ZMO_6550` already contains the generated RAP BO for `Travel` (root, draft-enabled) with a composition child `Booking` and a standalone `Agency` reference entity, exposed as an OData V4 UI service. You don't generate the BOs yourself.
@@ -58,20 +57,9 @@ If you get stuck, refer to the completed reference implementation in package [`/
 
 The "Agent" role may read and change all Travels and Bookings. The "Intern" role may only **read** them, and only within a subset that the business decides via PFCG — not via hardcoded ABAP. Two authorization objects drive this contrast. DCL is what actually filters the OData query.
 
-**1.1 Create the PFCG authorization objects (once per scenario)**
+**1.1 Wire the read side in DCL**
 
-Create these in **classic SAP GUI, transaction `SU21`**, not through ADT's authorization-object creator. See [Pitfall 1](#1-create-authorization-objects-in-su21-sap-gui-not-adt) for why.
-
-<a id="ref-pitfall-2"></a>Authorization objects and their fields are written into SAP-owned tables (`TOBJ`/`AUTHX`). Because of that, **the object and every custom field it uses must be named in your own namespace** (e.g. `Z<xx>_...`) — even inside a package like `/DMO/...` that otherwise accepts your changes freely. See [Pitfall 2](#2-authorization-objects-must-live-in-your-own-namespace).
-
-| Object | Fields | Purpose |
-|---|---|---|
-| `Z<xx>_R_AU` (Read) | `ACTVT`, `Z<xx>_TPRC` (Total Price), `Z<xx>_BSTTS` (Booking Status) | Filters what Intern/Agent may *see* |
-| `Z<xx>_U_AU` (Update) | `ACTVT`, `Z<xx>_BFEE` (Booking Fee) | Gates *change* access — this is what makes Intern read-only |
-
-The PFCG roles for "Agent" and "Intern" then differ only in the field values assigned to these two objects. For example, Intern's role has no `ACTVT = 02` entry in `Z<xx>_U_AU` at all. The ABAP and DCL code is identical for both roles.
-
-**1.2 Wire the read side in DCL**
+PFCG roles `/DMO/AGENT_AU` (Agent read/write) and `/DMO/INTERN_AU` (Intern read-only) are pre-created for you. Both map to authorization objects that the DCL roles reference.
 
 The working syntax for `aspect pfcg_auth` in CDS DCL is:
 
@@ -81,27 +69,27 @@ where (<cds_element>) = aspect pfcg_auth( <SUSO_object>, <auth_field>, ACTVT = '
 
 <a id="ref-pitfall-4"></a>The element list on the left maps positionally to the auth-field list inside `pfcg_auth(...)`: the first auth field named corresponds to the first CDS element, and so on. An auth field written as `FIELD = 'literal'` (like `ACTVT` here) is a fixed check, not a mapped one. See [Pitfall 4](#4-pfcg_auth-dcl-syntax-the-field-list-is-positional) if activation rejects a field with a "not part of object" error.
 
-`Z<xx>_R_TRAVEL_AU` (DCL role for the `Travel` table entity):
+`Z000_R_TRAVEL_AU` (DCL role for the `Travel` table entity):
 
 ```
 @EndUserText.label: 'Read access Travel'
 @MappingRole: true
-define role Z<xx>_R_TRAVEL_AU {
-  grant select on Z<xx>_R_TRAVEL_AU
-    where (TotalPrice) = aspect pfcg_auth( Z<xx>_R_AU, Z<xx>_TPRC, ACTVT = '03' );
+define role Z000_R_TRAVEL_AU {
+  grant select on Z000_R_TRAVEL_AU
+    where (TotalPrice) = aspect pfcg_auth( /DMO/TRVL, /DMO/TPRC, ACTVT = '03' );
 }
 ```
 
-`Z<xx>_R_BOOKING_AU` (DCL role for the `Booking` table entity) combines its own `pfcg_auth` condition with `inheriting conditions from entity`. Because Booking's association back to its parent is named `_Travel` (not `root`), the inherited condition needs `replacing { root with _Travel }` to remap it:
+`Z000_R_BOOKING_AU` (DCL role for the `Booking` table entity) combines its own `pfcg_auth` condition with `inheriting conditions from entity`. Because Booking's association back to its parent is named `_Travel` (not `root`), the inherited condition needs `replacing { root with _Travel }` to remap it:
 
 ```
 @EndUserText.label: 'Read access Booking'
 @MappingRole: true
-define role Z<xx>_R_BOOKING_AU {
-  grant select on Z<xx>_R_BOOKING_AU
-    where inheriting conditions from entity Z<xx>_R_TRAVEL_AU
+define role Z000_R_BOOKING_AU {
+  grant select on Z000_R_BOOKING_AU
+    where inheriting conditions from entity Z000_R_TRAVEL_AU
             replacing { root with _Travel }
-      and (BookingStatus) = aspect pfcg_auth( Z<xx>_R_AU, Z<xx>_BSTTS, ACTVT = '03' );
+      and (BookingStatus) = aspect pfcg_auth( /DMO/TRVL, /DMO/BSTTS, ACTVT = '03' );
 }
 ```
 
@@ -157,8 +145,8 @@ CLASS lhc_Travel IMPLEMENTATION.
   ENDMETHOD.
 
   METHOD has_change_authorization.
-    AUTHORITY-CHECK OBJECT 'Z<xx>_U_AU'
-      ID 'Z<xx>_BFEE' DUMMY
+    AUTHORITY-CHECK OBJECT '/DMO/U_AU'
+      ID '/DMO/BFEE' DUMMY
       ID 'ACTVT'      FIELD activity.
     is_allowed = xsdbool( sy-subrc = 0 ).
   ENDMETHOD.
@@ -177,7 +165,7 @@ This uses one method with one parameter (`activity`), reused for create/update/d
 
 Don't validate directly against the field the client can write freely. If `BookingFee` itself were that field, an unauthorized value would sit in it until the save fails — and anything that reads `BookingFee` outside the behavior layer (a plain `SELECT`, a report, another BO) has no way to know whether that value has actually passed authorization. Instead, introduce a **shadow field** (`BookingFeeForEdit`) that the UI edits. A determination copies its value into the "real" field, and a validation runs on the shadow field *before* that copy happens. A rejected value therefore never reaches the persisted `BookingFee` — that field only ever changes once its new value is already confirmed authorized.
 
-<a id="ref-pitfall-8"></a>The fee limit itself is **not** a hardcoded ABAP constant. Both the determination and the validation call one shared helper, `is_booking_fee_authorized`, which asks PFCG what interval of `Z<xx>_BFEE` values the current user is actually authorized for on `Z<xx>_U_AU` — the business limit (e.g. 10,000 EUR) lives entirely in the PFCG role, not in code. See [Pitfall 8](#8-authorize-a-value-range-not-a-hardcoded-limit) for why this matters.
+<a id="ref-pitfall-8"></a>The fee limit itself is **not** a hardcoded ABAP constant. Both the determination and the validation call one shared helper, `is_booking_fee_authorized`, which asks PFCG what interval of `/DMO/BFEE` values the current user is actually authorized for on `/DMO/U_AU` — the business limit (e.g. 10,000 EUR) lives entirely in the PFCG role, not in code. See [Pitfall 8](#8-authorize-a-value-range-not-a-hardcoded-limit) for why this matters.
 
 `BookingFeeForEdit` itself needs no data-model work — `Z000_R_TRAVEL_AU` and its draft counterpart `Z000_R_TRAVEL_D_AU` already declare it alongside `BookingFee`, both `@Semantics.amount.currencyCode: 'CurrencyCode'`, as part of your copy of `TEST_ZMO_6550`. Your job is everything that gates *how* it's allowed to flow into `BookingFee`.
 
@@ -270,7 +258,7 @@ CLASS lhc_Travel IMPLEMENTATION.
       APPEND VALUE #( %tky                       = travel-%tky
                       %state_area                = 'VALIDATE_BOOKING_FEE_FOR_EDIT'
                       %element-BookingFeeForEdit = if_abap_behv=>mk-on
-                      %msg = new_message( id = 'Z<xx>_CM_FLIGHT_AU' number = '002'
+                      %msg = new_message( id = '/DMO/CM_FLIGHT' number = '002'
                                           severity = if_abap_behv_message=>severity-error )
                     ) TO reported-travel.
     ENDLOOP.
@@ -302,7 +290,7 @@ CLASS lhc_Travel IMPLEMENTATION.
     CALL FUNCTION 'SUSR_USER_AUTH_FOR_OBJ_GET'
       EXPORTING
         user_name           = sy-uname
-        sel_object          = 'Z<xx>_U_AU'
+        sel_object          = '/DMO/U_AU'
       TABLES
         values              = authorized_values
       EXCEPTIONS
@@ -333,7 +321,7 @@ CLASS lhc_Travel IMPLEMENTATION.
           IF auth_row-von = '02' OR auth_row-von = '*'.
             has_activity = abap_true.
           ENDIF.
-        WHEN 'Z<xx>_BFEE'.
+        WHEN '/DMO/BFEE'.
           IF auth_row-von = '*'.
             fee_matched = abap_true.
           ELSE.
@@ -357,10 +345,10 @@ CLASS lhc_Travel IMPLEMENTATION.
 ENDCLASS.
 ```
 
-One PFCG authorization can have several `auth` groups (e.g. one row per role assignment); the loop resets `has_activity`/`fee_matched` at each group boundary so a match requires *both* conditions from the *same* group — a user with `ACTVT = 02` in one group and a wide `Z<xx>_BFEE` range in an unrelated group should not pass.
+One PFCG authorization can have several `auth` groups (e.g. one row per role assignment); the loop resets `has_activity`/`fee_matched` at each group boundary so a match requires *both* conditions from the *same* group — a user with `ACTVT = 02` in one group and a wide `/DMO/BFEE` range in an unrelated group should not pass.
 
 > [!TIP]
-> Keep the numeric limit (e.g. 10,000) out of ABAP entirely — set it as the `bis` value of `Z<xx>_BFEE` in the PFCG role. That's what actually makes Agent and Intern behave differently here without any `IF`/`ELSE` on role name in code.
+> Keep the numeric limit (e.g. 10,000) out of ABAP entirely — set it as the `bis` value of `/DMO/BFEE` in the PFCG role. That's what actually makes Agent and Intern behave differently here without any `IF`/`ELSE` on role name in code.
 
 ---
 
@@ -516,7 +504,7 @@ CLASS lhc_Travel IMPLEMENTATION.
         APPEND VALUE #( %tky                = travel-%tky
                         %element-AgencyUUID = if_abap_behv=>mk-on
                         %msg                = new_message(
-                                                id       = 'Z<xx>_CM_FLIGHT_AU'
+                                                id       = '/DMO/CM_FLIGHT'
                                                 number   = '001'
                                                 severity = if_abap_behv_message=>severity-error )
                       ) TO reported-travel.
@@ -541,7 +529,7 @@ Note `delete_authorization` layers a *second* check (`has_change_authorization( 
 
 `Agency` is its own root entity, not a Travel child. Assigning one to a Travel is therefore a **cross-BO action**: an action on `Agency` that writes a field on `Travel`.
 
-<a id="ref-pitfall-5"></a>The reference implementation deliberately runs this cross-BO write in **`PRIVILEGED` mode** — the opposite of "reuse Travel's own checks." Assigning an agency is treated as an administrative operation: it bypasses Travel's read-DCL (`Z<xx>_R_AU`), fee authorization (`Z<xx>_U_AU`), and country check (`/DMO/TRVL`) for this one action, rather than requiring the acting user to separately hold update rights on the target Travel. `IN LOCAL MODE` still can't be used here — that operand is for a BO's own behavior pool acting on itself, not for cross-BO EML. `PRIVILEGED` is the mechanism that's actually valid across BO borders, and only when the target entity opts in. See [Pitfall 5](#5-cross-bo-actions-must-not-run-in-local-mode) for the distinction.
+<a id="ref-pitfall-5"></a>The reference implementation deliberately runs this cross-BO write in **`PRIVILEGED` mode** — the opposite of "reuse Travel's own checks." Assigning an agency is treated as an administrative operation: it bypasses Travel's read-DCL (`Z<xx>_R_AU`), fee authorization (`/DMO/U_AU`), and country check (`/DMO/TRVL`) for this one action, rather than requiring the acting user to separately hold update rights on the target Travel. `IN LOCAL MODE` still can't be used here — that operand is for a BO's own behavior pool acting on itself, not for cross-BO EML. `PRIVILEGED` is the mechanism that's actually valid across BO borders, and only when the target entity opts in. See [Pitfall 5](#5-cross-bo-actions-must-not-run-in-local-mode) for the distinction.
 
 **3b.1 Opt Travel into privileged access**
 
@@ -554,7 +542,7 @@ with draft;
 
 with privileged mode disabling TravelPrivileged;
 define authorization context TravelPrivileged
-  { 'Z<xx>_R_AU'; 'Z<xx>_U_AU'; '/DMO/TRVL'; }
+  { 'Z<xx>_R_AU'; '/DMO/U_AU'; '/DMO/TRVL'; }
 define own authorization context by privileged mode;
 
 define behavior for Z<xx>_R_TRAVEL_AU alias Travel
