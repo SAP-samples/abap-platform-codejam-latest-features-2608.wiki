@@ -140,7 +140,8 @@ Now that you have some initial instructions to your Custom Agent, let us create 
 
  The implementation of the determination will be added to the Behavior Implementation: 
 
- <img width="1902" height="773" alt="determination_added_in_bil" src="https://github.tools.sap/user-attachments/assets/6093cd4b-e7a9-4811-bcd1-74a9a23c58ca" />
+<img width="1902" height="773" alt="determination_added_in_bil" src="https://github.tools.sap/user-attachments/assets/bf92b055-7028-43b3-b3c1-5ec021780e6e" />
+
 
 
  2. Persist the rule to your MD file. Similarly, as at example above, you can persist this rule to your MD file, so that when generating the RAP Business Object, this determination will be included. If you are at the same session, just add the prompt "Persist this determination to my MD file" and the Custom Agent will add this to your MD file like below: 
