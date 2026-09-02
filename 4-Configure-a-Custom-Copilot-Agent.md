@@ -133,7 +133,7 @@ Now that you have some initial instructions to your Custom Agent, let us create 
  1. Continue to customize your Custom Agent by adding a determination for your Business Object. For instance, give the following prompt in the chat: 
 "Add a determination that sets the value of field CustomAgent_Field to 'SetByAgent' on modify." Custom Agent will ask for your allowance and apply the change at your BDEF and Behavior Implementation Class as below: 
 
- <img width="1235" height="851" alt="determination_allow_changes" src="https://github.tools.sap/user-attachments/assets/7a96f23f-cab2-4d8e-908d-466f989fd995" />
+ <img width="1235" height="700" alt="determination_allow_changes" src="https://github.tools.sap/user-attachments/assets/7a96f23f-cab2-4d8e-908d-466f989fd995" />
 
  The added determination can be seen at the BDEF:
  
@@ -141,7 +141,7 @@ Now that you have some initial instructions to your Custom Agent, let us create 
 
  The implementation of the determination will be added to the Behavior Implementation: 
 
-<img width="1902" height="773" alt="determination_added_in_bil" src="https://github.tools.sap/user-attachments/assets/bf92b055-7028-43b3-b3c1-5ec021780e6e" />
+<img width="1235" height="700" alt="determination_added_in_bil" src="https://github.tools.sap/user-attachments/assets/bf92b055-7028-43b3-b3c1-5ec021780e6e" />
 
 
 
