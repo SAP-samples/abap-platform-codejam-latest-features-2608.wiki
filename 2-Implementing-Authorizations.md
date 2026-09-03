@@ -30,9 +30,9 @@ sequenceDiagram
   participant Cache
   participant DB
 
+  Stream->>Stream: Precheck
   Stream->>Cache: Edit request
   activate Cache
-  Cache->>Cache: Precheck
   Cache->>Cache: Authorization handler
   Cache-->>Stream: Edit accepted
   deactivate Cache
