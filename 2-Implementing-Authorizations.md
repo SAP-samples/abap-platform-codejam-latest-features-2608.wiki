@@ -1,6 +1,6 @@
 ﻿## Feature Overview
 
-RAP Business Objects are unprotected by default. Every user who can reach the OData service can read and change every instance. _Authorization_ closes that gap on three independent levels:
+RAP Business Objects are unprotected by default. Every user who can reach the OData service can read and change every instance. Authorization closes that gap on three independent levels:
 
 - **Global** — is this user allowed to use the BO at all (create/update/delete, via activity `01`/`02`/`06`)?
 - **Instance** — is this user allowed to change *this particular* instance, based on a value in one of its fields?
