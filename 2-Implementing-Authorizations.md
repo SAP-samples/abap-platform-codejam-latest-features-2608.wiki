@@ -21,6 +21,33 @@ This guide walks through a concrete authorization scenario on the Flight Referen
 
 >#### :bulb: Development Effort: **L** :bulb:
 
+### Request Flow
+
+```mermaid
+%%{init: {'theme': 'base', 'themeVariables': {'actorBkg': '#ffffff', 'actorBorder': '#202020', 'actorTextColor': '#202020', 'signalColor': '#303030', 'signalTextColor': '#202020', 'activationBkgColor': '#e5a11a', 'activationBorderColor': '#202020', 'labelBoxBkgColor': '#ffffff', 'labelBoxBorderColor': '#202020', 'labelTextColor': '#202020', 'loopTextColor': '#202020'}}}%%
+sequenceDiagram
+  participant Stream
+  participant Cache
+  participant DB
+
+  Stream->>Cache: Edit request
+  activate Cache
+  Cache->>Cache: Precheck
+  Cache->>Cache: Authorization handler
+  Cache-->>Stream: Edit accepted
+  deactivate Cache
+
+  Stream->>Cache: Save request
+  activate Cache
+  Cache->>Cache: Validation
+  Cache->>DB: Save
+  activate DB
+  DB-->>Cache: Save confirmed
+  deactivate DB
+  Cache-->>Stream: Save confirmed
+  deactivate Cache
+```
+
 ### Further Reading
 
 - [PFCG Authorizations for CDS-Based Access Control](https://help.sap.com/docs/abap-cloud/abap-rap/pfcg-authorizations-for-access-control) on the SAP Help Portal
