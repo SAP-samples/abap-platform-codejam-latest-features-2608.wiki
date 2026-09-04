@@ -120,6 +120,11 @@ Give the following prompt in your Copilot Chat: `Create a RAP managed Business O
 
  <img width="982" height="457" alt="ActivationSuccessful" src="https://github.tools.sap/user-attachments/assets/54a8fa21-ba87-4056-ae01-e45f60e65737" />
 
+ * For publishing the Service Binding, look for a button **"Publish"** inside the file and press it.
+
+<img width="499" height="413" alt="image" src="https://github.tools.sap/user-attachments/assets/6c92e28c-7e5d-448b-853a-ed6de5097157" />
+
+
 ### 6. Add a new field to your RAP Business Object
 
  1. In case you need to add a new field to your BO, this is easily achievable with the Custom Agent. Give the following prompt to the chat: "Add a new field named CustomAgent_Field of type char to my BO". The Custom Agent will ask you for the allowance to add the field in the corresponding artifacts like below: 
