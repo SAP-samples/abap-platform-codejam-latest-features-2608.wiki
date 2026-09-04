@@ -74,17 +74,19 @@ Visual Studio Code opens automatically a new MD file (with the name you gave) fo
 
 
  2. Replace the default content with some initial instructions tailored for this CodeJam. For example:
+```
+   # ABAP CodeJam Custom Agent
 
-   ` # ABAP CodeJam Custom Agent`
+    You are an RAP ABAP developer building a transactional SAP Fiori elements app using the RAP framework and the ADT MCP Server in Visual Studio Code.
 
-    `You are an RAP ABAP developer building a transactional SAP Fiori elements app using the RAP framework and the ADT MCP Server in Visual Studio Code.`
+    ## Rules
+    - Always use the ADT MCP tools (`abap_generators-*`, `abap_creation-create_object`, `abap_activate-objects`, etc.) for all ABAP backend operations —     never generate ABAP code manually when an MCP tool can do it.
+    My group ID suffix is `###`. Use this suffix in all artifact names (e.g., `ZRAP_AI_###`, `ZTRAVEL###`, `ZR_TRAVEL###`).`
+    `- Package for all objects: `ZRAP_AI_###`.
+```
 
-    `## Rules`
-    `- Always use the ADT MCP tools (`abap_generators-*`, `abap_creation-create_object`, `abap_activate-objects`, etc.) for all ABAP backend operations —     never generate ABAP code manually when an MCP tool can do it.`
-    `My group ID suffix is `###`. Use this suffix in all artifact names (e.g., `ZRAP_AI_###`, `ZTRAVEL###`, `ZR_TRAVEL###`).`
-    `- Package for all objects: `ZRAP_AI_###`.`
-
- 3. First Task for the Custom Agent :Replace ### with your group ID in the Agent instructions above. You can do this via the Copilot chat, by giving the prompt: "Change my suffix from '###' to 'insert_your_suffix'". The Custom Agent knows exactly the file to change and asks for your permission to do these changes. After clicking "Allow Once", the change will take place and can be seen as below (in this example the suffix is 'Z00'). 
+ 3. First Task for the Custom Agent:
+Replace `###` with your group ID in the Agent instructions above. You can do this via the Copilot chat, by giving the prompt: "Change my suffix from '###' to 'insert_your_suffix'". The Custom Agent knows exactly the file to change and asks for your permission to do these changes. After clicking "Allow Once", the change will take place and can be seen as below (in this example the suffix is 'Z00'). 
 
  <img width="722" height="621" alt="image" src="https://github.tools.sap/user-attachments/assets/af098476-c2b3-4098-9277-99ef5c0a9f14" />
 
@@ -94,7 +96,8 @@ You can certainly change your suffix also directly to the MD file. Save the MD f
 Now that you have some initial instructions to your Custom Agent, let us create our RAP Business Object. Here is a list of some prompts/rules you can start with: 
  
  1. Create your RAP Business Object
-Give the following prompt in your Copilot Chat: `Create a RAP managed Business Object`. The Custom Agent will read your MD file and follow the current rules given. Namely, it should create the artifacts at the package you specified and use the naming convention you defined. Before doing any change, it will show the steps and always inform and ask you for your allowance, like below:
+Give the following prompt in your Copilot Chat: `Create a RAP managed Business Object with Table Entities.`
+The Custom Agent will read your MD file and follow the current rules given. Namely, it should create the artifacts at the package you specified and use the naming convention you defined. Before doing any change, it will show the steps and always inform and ask you for your allowance, like below:
  
  * Run ABAP Destinations-get list
 
@@ -133,8 +136,11 @@ Give the following prompt in your Copilot Chat: `Create a RAP managed Business O
 
  Once allowed, you can check that the field is added to all corresponding layers to your BO like below: 
 
- <img width="1238" height="900" alt="CustomAgentFieldinBO" src="https://github.tools.sap/user-attachments/assets/825aaff6-645c-41f7-b3b1-c4a4e66f48b8" />
+<img width="1044" height="334" alt="image" src="https://github.tools.sap/user-attachments/assets/55b99126-81a5-4abf-bf6c-2a30d90b9b23" />
 
+<img width="1144" height="875" alt="image" src="https://github.tools.sap/user-attachments/assets/ed327696-e68b-4c0f-a3db-7db37e0f438d" />
+
+<img width="902" height="751" alt="image" src="https://github.tools.sap/user-attachments/assets/5633efef-fd49-4370-89dc-96bfc855e1f8" />
 
  2. Persist the rule to your MD file by prompting in the chat: "Persist the rule: "Add a field named CustomAgent_Field of type char to my file: "insert_your_filename". This will change your MD file accordingly. 
 
