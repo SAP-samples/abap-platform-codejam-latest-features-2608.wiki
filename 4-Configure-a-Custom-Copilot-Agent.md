@@ -38,11 +38,19 @@ It tells Copilot things like:
 <img width="920" height="865" alt="image" src="https://github.tools.sap/user-attachments/assets/bfcd0654-22b5-4639-8b4d-5b8c104e7aa8" />
 
 ### 2. Connect to the system via Visual Studio Code and add your ABAP Destination as Folder to your Workspace  
- 1. In View Tab, open the Command Palette (Ctrl + Shift + P) 
- 2. Type ">" and choose the option: ABAP: Logon to the Destination ..
- 3. Give the corresponding [AI3 URL](https://b8443c56-ceb0-4a12-8f4b-d0a004bb2f72.abap.eu10.hana.ondemand.com) for the System and the System ID: AI3. You should be logged on successfully. 
- 4. Type ">" in the Command Palette and select the option: "ABAP: Add Destiantion as Folder to Workspace". Select AI3 and click Enter. You should see the System AI3 in your Explorer Workspace. 
- 5. Type ">" in the Command Palette and select the option: "ABAP: Add Package as Folder to Workspace". Enter your package name and click Enter. You should see your package in your Explorer Workspace.
+> #### 💡 If the system connection has been established already, then continue with step 7 💡
+
+ 1. In View Tab, open the Command Palette (Ctrl + Shift + P| Cmd + Shift + P).
+ 2. Type ```ABAP: New Destination``` and select **"ABAP:New Destination..."**.
+ 3. Select HTTP as the connection type.
+ 4. Enter the **system URL** of your ABAP Cloud system: ```https://b8443c56-ceb0-4a12-8f4b-d0a004bb2f72.abap.eu10.hana.ondemand.com```
+ 5. Press **Enter**, then enter a short ID for this destination: ```AI3```
+ 6. Press **Enter**. The connection is established.
+ 7. Open the Command Palette (Ctrl + Shift + P| Cmd + Shift + P).
+ 8. Type ```ABAP: Add Package as Package as Folder to Workspace...``` and select **"ABAP: Add Package as Package as Folder to Workspace..."**
+ 9. Type your package name `ZDEVELOPER_###`. Press Enter.
+10. Press Enter zu confirm.
+11. If there is a warning next to your added package, then right-click on it and select **"Log On to Destination..."**.
 
 ### 3. Learn how to configure a Custom Copilot Agent 
 The steps below show you how to configure a Custom Agent in Visual Studio Code. 
@@ -85,12 +93,12 @@ You can certainly change your suffix also directly to the MD file. Save the MD f
 ### 5. Create your RAP Business Object based on your initial instructions 
 Now that you have some initial instructions to your Custom Agent, let us create our RAP Business Object. Here is a list of some prompts/rules you can start with: 
  
- 1. Create your RAP Business Object 
- Give the following prompt in your Copilot Chat: _Create a RAP managed Business Object_. The Custom Agent will read your MD file and follow the current rules given. Namely, it should create the artifacts at the package you specified and use the naming convention you defined. Before doing any change, it will show the steps and always inform and ask you for your allowance, like below:
+ 1. Create your RAP Business Object
+Give the following prompt in your Copilot Chat: `Create a RAP managed Business Object`. The Custom Agent will read your MD file and follow the current rules given. Namely, it should create the artifacts at the package you specified and use the naming convention you defined. Before doing any change, it will show the steps and always inform and ask you for your allowance, like below:
  
  * Run ABAP Destinations-get list
 
-ℹ️ The following exercices screenshots show UIA as destination. Please keep in mind that your destination is AI3. 
+ℹ️ The following exercises screenshots show UIA as destination. Please keep in mind that your destination is AI3. 
 
  <img width="1238" height="920" alt="1_ABAP_lisdestinations_allow" src="https://github.tools.sap/user-attachments/assets/2818e0fa-9bbf-480d-954d-b437b865c505" />
  
