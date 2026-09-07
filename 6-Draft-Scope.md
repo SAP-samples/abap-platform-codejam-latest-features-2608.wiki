@@ -29,7 +29,7 @@ This guide provides links to official documentation on the SAP Help Portal, that
 
 ### Prerequisites
 
-- Access to the [AI5 ABAP System](https://811b8f03-fcbb-4aef-84ea-be223d95c35d.abap-web.eu10.hana.ondemand.com/ui#Shell-home) in a SAP BTP ABAP environment
+- Access to the [AI3 ABAP System](https://b8443c56-ceb0-4a12-8f4b-d0a004bb2f72.abap.eu10.hana.ondemand.com) in a SAP BTP ABAP environment
 - Know your participant number, so you can identify your development package in the ABAP System
 - Make sure to have an up-to-date version of the _ABAP Development Tools in Eclipse_ (ADT)
 
@@ -49,11 +49,11 @@ You can generate your BOs using the [OData UI Service from Scratch Wizard](https
 The entities and data fields you want to use for your application are entirely up to you, but to experience the _Draft Scope_ feature, it would make sense to have some editable data fields. 
 
 1. For the **first** BO, your prompt could look like this, where `###` is your assigned participant number:
-> Create a transactional application for travel agencies. Create a root entity for agencies. Add some fields like agency_id, name, city, country_code an web_adress. Create all repository objects with the prefix '###' and the suffix '_DS'.
+> Create a transactional application for travel agencies. Create a root entity for agencies. Add some fields like agency_id, name, city, country_code an web_adress. Create all repository objects with the prefix 'DS_' and the suffix '###'.
 
 2. For the **second** BO, you need to **include a dedicated field to hold the foreign keys** from BO one.
 Your prompt could look like this:
-> Create a transactional application for travels. Create a root entity for travel. **As the first field after the key fields, add the field agency_uuid to hold foreign keys.** Add some fields like travel_id, begin_date, end_date, total_price, currency_code and description with meaningful names.  Create all repository objects with the prefix '###' and the suffix '_DS'.
+> Create a transactional application for travels. Create a root entity for travel. **As the first field after the key fields, add the field agency_uuid to hold foreign keys.** Add some fields like travel_id, begin_date, end_date, total_price, currency_code and description with meaningful names.  Create all repository objects with the prefix 'DS_' and the suffix '###'.
 
 After generating your BOs, you can try to launch the Fiori Elements App Preview from the Service Binding artifact to verify that the UI Service works as expected.
 
