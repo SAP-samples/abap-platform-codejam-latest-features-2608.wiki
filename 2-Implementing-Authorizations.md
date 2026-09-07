@@ -3,8 +3,8 @@
 RAP Business Objects are unprotected by default. Every user who can reach the OData service can read and change every instance. Authorization closes that gap on three independent levels:
 
 - **Global** — is this user allowed to use the BO at all (create/update/delete, via activity `01`/`02`/`06`)?
-- **Instance** — is this user allowed to change *this particular* instance, based on a value in one of its fields?
-- **Read** — which rows is this user even allowed to see? Enforced via DCL/CDS access control.
+- **Instance** — is this user allowed to change *this particular* instance, based on a value in one of its fields (via activities `02` for update, `06` for delete)?
+- **Read** — which rows is this user even allowed to see (via activity `03`)? Enforced via DCL/CDS access control.
 
 A **precheck** adds a fourth, earlier gate: it can reject a create or update before the record ever reaches persistence.
 
@@ -19,45 +19,47 @@ This guide walks through a concrete authorization scenario on the Flight Referen
 - an **Agency value-help restriction**: users can view all Agencies, but when editing a Travel they can select only Agencies in PFCG-authorized countries
 - a cross-BO **"Assign to Travel"** action on `Agency` that deliberately runs in `PRIVILEGED` mode, bypassing Travel's own read/fee/country checks for this one administrative operation
 
->#### :bulb: Development Effort: **L** :bulb:
+>#### Development Effort: **L**
 
 ### Request Flow
+
+Schematic overview of the request path; participant names are roles, not literal handler names (see the numbered sections below for the actual handler methods).
 
 ```mermaid
 %%{init: {'theme': 'base', 'themeVariables': {'actorBkg': '#ffffff', 'actorBorder': '#202020', 'actorTextColor': '#202020', 'signalColor': '#303030', 'signalTextColor': '#202020', 'activationBkgColor': '#e5a11a', 'activationBorderColor': '#202020', 'labelBoxBkgColor': '#ffffff', 'labelBoxBorderColor': '#202020', 'labelTextColor': '#202020', 'loopTextColor': '#202020'}}}%%
 sequenceDiagram
   participant Stream
-  participant Cache
+  participant Buffer
   participant DB
 
   Stream->>Stream: Precheck
-  Stream->>Cache: Edit request
-  activate Cache
-  Cache->>Cache: Authorization handler
-  Cache-->>Stream: Edit accepted
-  deactivate Cache
+  Stream->>Buffer: Edit request
+  activate Buffer
+  Buffer->>Buffer: Authorization handler
+  Buffer-->>Stream: Edit accepted
+  deactivate Buffer
 
-  Stream->>Cache: Save request
-  activate Cache
-  Cache->>Cache: Validation
-  Cache->>DB: Save
+  Stream->>Buffer: Save request
+  activate Buffer
+  Buffer->>Buffer: Validation
+  Buffer->>DB: Save
   activate DB
-  DB-->>Cache: Save confirmed
+  DB-->>Buffer: Save confirmed
   deactivate DB
-  Cache-->>Stream: Save confirmed
-  deactivate Cache
+  Buffer-->>Stream: Save confirmed
+  deactivate Buffer
 ```
 
 ### Further Reading
 
-- [PFCG Authorizations for CDS-Based Access Control](https://help.sap.com/docs/abap-cloud/abap-rap/pfcg-authorizations-for-access-control) on the SAP Help Portal
-- [Authorization Concept for the RAP Business Object](https://help.sap.com/docs/abap-cloud/abap-rap/authorization-concept-for-business-object) — global, instance, and precheck authorization
-- [Field Control](https://help.sap.com/docs/abap-cloud/abap-rap/field-control) — read-only fields and instance feature control
+- [PFCG Authorizations for CDS-Based Access Control](https://help.sap.com/docs/abap-cloud/abap-rap/pfcg-authorizations-for-access-control?locale=en-US&version=LATEST) on the SAP Help Portal
+- [Authorization Concept for the RAP Business Object](https://help.sap.com/docs/abap-cloud/abap-rap/authorization-concept-for-business-object?locale=en-US&version=LATEST) — global, instance, and precheck authorization
+- [Field Control](https://help.sap.com/docs/abap-cloud/abap-rap/field-control?locale=en-US&version=LATEST) — read-only fields and instance feature control
 - ABAP Keyword Documentation: `AUTHORITY-CHECK`, `GET GLOBAL AUTHORIZATION`, `GET INSTANCE AUTHORIZATION`, `PRECHECK`
 
 ### Reference Scenario
 
-For reference, consult the completed implementation in package [`/DMO/FLIGHT_AUTH`](adt://XT7/sap/bc/adt/packages/%2fdmo%2fflight_auth) on XT7. Do not modify this package; copy the pattern into your own package.
+For reference, consult the completed implementation in package `/DMO/FLIGHT_AUTH` on system XT7 (open in ADT: **System Library → BASIS → (DMO)FLIGHT → (DMO)FLIGHT_AUTH**). Do not modify this package; copy the pattern into your own package.
 
 ---
 
@@ -66,15 +68,15 @@ For reference, consult the completed implementation in package [`/DMO/FLIGHT_AUT
 ### Prerequisites
 
 - Access to the XT7 ABAP system, logged on in ADT
-- Your own package to work in: copy [`TEST_ZMO_6550`](adt://XT7/sap/bc/adt/packages/test_zmo_6550), appending your participant number as a suffix (e.g. `TEST_ZMO_6550_042`). Work only in your copy — `TEST_ZMO_6550` itself is the shared template.
+- Your own package to work in: per-participant packages `TEST_ZMO_6550_<nn>` (where `<nn>` is your assigned participant number, e.g. `TEST_ZMO_6550_042`) are **pre-provisioned on XT7 by the organizer**. Open your package in ADT and work inside it. Do not attempt to copy `TEST_ZMO_6550` yourself — a plain package copy creates an empty shell without the contained development objects. `TEST_ZMO_6550` is the shared, read-only template; do not modify it. (The `6550` suffix is an internal Jira reference number, not something you need to interpret.)
 
 > [!IMPORTANT]
 > `TEST_ZMO_6550` already contains the generated RAP BO for `Travel` (root, draft-enabled) with a composition child `Booking` and a standalone `Agency` reference entity, exposed as an OData V4 UI service. No BO generation is required.
 >
-> It also contains the `BookingFeeForEdit` shadow field, the `copyBookingFeeForEdit` determination, the `bookBooking`/`cancelBooking` actions, and the unrestricted `Z000_I_AGENCYVH_AU` value help. Sections 2 and 3a identify the pre-built components and the required additions.
+> It also contains the `BookingFeeForEdit` shadow field, the `copyBookingFeeForEdit` determination, the `bookBooking`/`cancelBooking` actions, the unrestricted `Z000_I_AGENCYVH_AU` value help, and the message class `/DMO/CM_FLIGHT_AU` (messages `001`, `002`) used by the handlers you add. Sections 2 and 3a identify the pre-built components and the required additions.
 
 > [!IMPORTANT]
-> All four sections below build on the same data model. Do sections 1–3 in order; section 4 needs a second, standalone root entity (`Agency`) and touches Travel from the outside, so build it last.
+> Sections 1, 2, 3a, and 3b below build on the same data model. Do sections 1–3a in order; section 3b needs a second, standalone root entity (`Agency`) and touches Travel from the outside, so build it last.
 
 ---
 
@@ -95,7 +97,7 @@ The working syntax for `aspect pfcg_auth` in CDS DCL is:
 where (<cds_element>) = aspect pfcg_auth( <authorization_object>, <auth_field>, ACTVT = '<activity>' );
 ```
 
-<a id="ref-pitfall-4"></a>The element list on the left maps positionally to the auth-field list inside `pfcg_auth(...)`: the first auth field named corresponds to the first CDS element, and so on. An auth field written as `FIELD = 'literal'` (like `ACTVT` here) is a fixed check, not a mapped one. See [Pitfall 4](#4-pfcg_auth-dcl-syntax-the-field-list-is-positional) if activation rejects a field with a "not part of object" error.
+<a id="ref-pitfall-2"></a>The element list on the left maps positionally to the auth-field list inside `pfcg_auth(...)`: the first auth field named corresponds to the first CDS element, and so on. An auth field written as `FIELD = 'literal'` (like `ACTVT` here) is a fixed check, not a mapped one. See [Pitfall 2](#2-pfcg_auth-dcl-syntax-the-field-list-is-positional) if activation rejects a field with a "not part of object" error.
 
 `Z000_R_TRAVEL_AU` (DCL role for the `Travel` table entity):
 
@@ -124,12 +126,26 @@ define role Z000_R_BOOKING_AU {
 Create one matching DCL role per exposed entity:
 
 - The projection views `C_TRAVEL_AU` and `C_BOOKING_AU` each use `inheriting conditions from entity <base>`. They require neither `replacing` nor a second `pfcg_auth` condition because the base role already defines the restrictions.
-- The two draft table entities get the same inheritance. The draft Booking role is the one exception: like the active Booking role, it also needs `replacing { root with _Travel }` plus its own `pfcg_auth` condition.
+- The draft Travel role (`Z000_R_TRAVEL_D_AU`) uses the same plain `inheriting conditions from entity Z000_R_TRAVEL_AU`, no `replacing`.
+- The draft Booking role is the one non-obvious case: like the active Booking role, it also needs `replacing { root with _Travel }` plus its own `pfcg_auth` condition, this time inheriting from the *draft* Travel role:
 
-All six entities — `Z000_R_TRAVEL_AU`, `Z000_R_BOOKING_AU`, `Z000_R_TRAVEL_D_AU`, `Z000_R_BOOKING_D_AU`, `Z000_C_TRAVEL_AU`, and `Z000_C_BOOKING_AU` — start out with `@AccessControl.authorizationCheck: #NOT_REQUIRED` in `TEST_ZMO_6550`. Switch every one of them to `#CHECK`. Otherwise a role is defined but never evaluated for that entity.
+```
+@EndUserText.label: 'Read access Booking (draft)'
+@MappingRole: true
+define role Z000_R_BOOKING_D_AU {
+  grant select on Z000_R_BOOKING_D_AU
+    where inheriting conditions from entity Z000_R_TRAVEL_D_AU
+            replacing { root with _Travel }
+          and (BookingStatus) = aspect pfcg_auth( /DMO/R_AU, /DMO/BSTTS, ACTVT = '03' );
+}
+```
+
+**1.2 Activate the DCL check on every exposed entity**
+
+All six entities — `Z000_R_TRAVEL_AU`, `Z000_R_BOOKING_AU`, `Z000_R_TRAVEL_D_AU`, `Z000_R_BOOKING_D_AU`, `Z000_C_TRAVEL_AU`, and `Z000_C_BOOKING_AU` — start out with `@AccessControl.authorizationCheck: #NOT_REQUIRED` in `TEST_ZMO_6550`. Switch every one of them to `#CHECK`. A DCL role is evaluated by the framework regardless of this setting; `#NOT_REQUIRED` instead suppresses the activation-time warning that a CDS view has no assigned DCL role. Leaving an entity on `#NOT_REQUIRED` after adding a DCL role suppresses the warning but does not affect runtime evaluation — the role is still applied.
 
 > [!TIP]
-> <a id="ref-pitfall-3"></a>If the parser rejects `aspect pfcg_auth` ("Unexpected token", expects only `aspect user`), the system codeline does not support it. Use a literal condition (`where TotalPrice <= 10000;`) and differentiate Agent and Intern only on the modify side (section 2); see [Pitfall 3](#3-not-every-codeline-supports-aspect-pfcg_auth-in-dcl).
+> <a id="ref-pitfall-1"></a>If the parser rejects `aspect pfcg_auth` ("Unexpected token", expects only `aspect user`), your system runs an ABAP release older than 7.40 SP08, the minimum required for `aspect pfcg_auth` in CDS DCL. Use a literal condition (`where TotalPrice <= 10000;`) and differentiate Agent and Intern only on the modify side (section 2); see [Pitfall 1](#1-not-every-abap-release-supports-aspect-pfcg_auth-in-dcl).
 
 **1.3 Wire the global authorization in the `Travel` behavior pool**
 
@@ -153,14 +169,14 @@ CLASS lhc_Travel IMPLEMENTATION.
 
   METHOD get_global_authorizations.
     IF requested_authorizations-%create = if_abap_behv=>mk-on.
-      result-%create = COND #( WHEN has_change_authorization( '01' ) = abap_true
+      result-%create = COND #( WHEN has_change_authorization( '01' )
                                 THEN if_abap_behv=>auth-allowed
                                 ELSE if_abap_behv=>auth-unauthorized ).
     ENDIF.
 
     IF requested_authorizations-%update = if_abap_behv=>mk-on
     OR requested_authorizations-%action-Edit = if_abap_behv=>mk-on.
-      DATA(update_result) = COND #( WHEN has_change_authorization( '02' ) = abap_true
+      DATA(update_result) = COND #( WHEN has_change_authorization( '02' )
                                      THEN if_abap_behv=>auth-allowed
                                      ELSE if_abap_behv=>auth-unauthorized ).
       result-%update      = update_result.
@@ -182,10 +198,36 @@ CLASS lhc_Travel IMPLEMENTATION.
 ENDCLASS.
 ```
 
+Because the BDEF now declares `authorization master ( global, instance )`, the framework also expects a `GET INSTANCE AUTHORIZATION` handler. The real implementation (country-based) arrives in section 3a. Add this permissive stub now so sections 2 and 3a can be tested without a runtime dump:
+
+```abap
+  METHOD get_instance_authorizations.
+    result = VALUE #( FOR key IN keys
+                      ( %tky    = key-%tky
+                        %update = if_abap_behv=>auth-allowed
+                        %delete = if_abap_behv=>auth-allowed ) ).
+  ENDMETHOD.
+```
+
+Section 3a.2 replaces this stub with the full country-authorization logic.
+
 This uses one method with one parameter (`activity`) for create and update/Edit instead of near-duplicate checks. Delete is allowed globally here and is gated later by the instance-level country and activity `06` checks. Note `%action-Edit` is set alongside `%update` — entering edit mode on a draft-enabled BO is itself gated by the update check.
 
 > [!IMPORTANT]
-> <a id="ref-pitfall-6"></a>When a BDEF declares `authorization master ( global )` or `( global, instance )` on an entity, **the behavior pool must implement `GET GLOBAL AUTHORIZATION`**. Omitting the handler does not prevent activation, but causes a runtime dump when Fiori Elements first queries the entity (`CX_SADL_DUMP_APPL_MODEL_ERROR: Handler not implemented; Method: GLOBAL_AUTHORIZATION`). See [Pitfall 6](#6-get-global-authorization-is-mandatory-the-moment-its-declared).
+> <a id="ref-pitfall-4"></a>When a BDEF declares `authorization master ( global )` or `( global, instance )` on an entity, **the behavior pool must implement `GET GLOBAL AUTHORIZATION`**. Omitting the handler does not prevent activation, but causes a runtime dump when Fiori Elements first queries the entity (`CX_RAP_HANDLER_NOT_IMPLEMENTED`, message `RAP_RUNTIME006`). See [Pitfall 4](#4-get-global-authorization-is-mandatory-the-moment-its-declared).
+
+Because section 1.3 already adds `authorization master ( global, instance )`, the framework also expects `GET INSTANCE AUTHORIZATION`. Its full implementation (country-based) arrives in section 3a. Add this permissive stub now so you can test in between without a runtime dump:
+
+```abap
+  METHOD get_instance_authorizations.
+    result = VALUE #( FOR key IN keys
+                      ( %tky    = key-%tky
+                        %update = if_abap_behv=>auth-allowed
+                        %delete = if_abap_behv=>auth-allowed ) ).
+  ENDMETHOD.
+```
+
+Section 3a.2 replaces this stub with the real country-authorization logic.
 
 ---
 
@@ -225,7 +267,7 @@ Note that `TotalPrice` is deliberately **not** in the readonly list — end user
 
 **2.2 `Travel` behavior pool — extend the existing determination, add the validation and the authorization check**
 
-`copyBookingFeeForEdit` already exists and already copies the edited fee into the real field unconditionally. Add the highlighted authorization gate so it only copies when the current user is authorized for that exact value — otherwise it silently leaves `BookingFee` untouched (the new validation is what actually surfaces the rejection to the user):
+`copyBookingFeeForEdit` already exists in the template but copies unconditionally. Add the authorization gate:
 
 ```diff
  METHOD copyBookingFeeForEdit.
@@ -251,7 +293,11 @@ Note that `TotalPrice` is deliberately **not** in the readonly list — end user
  ENDMETHOD.
 ```
 
-`validateBookingFeeForEdit` is a genuinely new method — declare it in the BDEF (section 2.1) and implement it from scratch:
+`validateBookingFeeForEdit` is a genuinely new method — declare it in the BDEF (section 2.1) and implement it from scratch.
+
+Also add the declaration and implementation for the two precheck handlers (required because section 2.1 adds `create ( precheck )` and `update ( precheck )`) and for `get_instance_features` (required because section 2.1 adds `field ( features : instance ) AgencyUUID`). These three handlers are not in the starting template. All share the same method signatures and use `read_agencies` / `is_country_authorized` from section 3a.2 — add stub implementations now and complete them when you reach section 3a.2, or copy the finished versions from `/DMO/FLIGHT_AUTH` directly.
+
+Signatures:
 
 ```abap
 CLASS lhc_Travel DEFINITION INHERITING FROM cl_abap_behavior_handler.
@@ -260,6 +306,12 @@ CLASS lhc_Travel DEFINITION INHERITING FROM cl_abap_behavior_handler.
 
     METHODS validateBookingFeeForEdit FOR VALIDATE ON SAVE
       IMPORTING keys FOR Travel~validateBookingFeeForEdit.
+
+    METHODS precheck_create FOR PRECHECK IMPORTING entities FOR CREATE Travel.
+    METHODS precheck_update FOR PRECHECK IMPORTING entities FOR UPDATE Travel.
+
+    METHODS get_instance_features FOR INSTANCE FEATURES
+      IMPORTING keys REQUEST requested_features FOR Travel RESULT result.
 ENDCLASS.
 
 CLASS lhc_Travel IMPLEMENTATION.
@@ -342,7 +394,7 @@ ENDCLASS.
 
 ---
 
-### 3a. Implement ValueHelp restriction for Agency (no DE)
+### 3a. Implement ValueHelp restriction for Agency
 
 Do not hardcode an excluded country. Reuse the existing `/DMO/TRVL` authorization object and its `/DMO/CNTRY` field so that PFCG determines the countries available to each role. The same `is_country_authorized` check is used by the value help, precheck, feature control, and draft resume.
 
@@ -444,7 +496,7 @@ The declaration and the logic that removes duplicate Agency UUIDs already exist 
 - `get_instance_authorizations` — the main gate: `%update` *and* `%delete` on a Travel both require the assigned agency's country to be authorized
 - `precheck_create` / `precheck_update` — rejects assignment of an agency from an unauthorized country, in addition to the value-help restriction
 - `get_instance_features` — makes `AgencyUUID` read-only once an unauthorized-country agency is already assigned
-- the draft `resume` handler — re-runs the same check when an edit-draft is resumed, so the rule still holds if the user's authorization changed in between
+- `resume` (draft) — the reference overrides the normally-managed `Resume` draft action to re-run the country check when an edit-draft is resumed, so the rule holds if the user's authorization changed in between. Add this override in your behavior pool alongside the other handlers; copy the implementation from `/DMO/FLIGHT_AUTH` — the signature is `METHODS resume FOR MODIFY IMPORTING keys FOR ACTION Travel~Resume.`
 
 `get_instance_authorizations` is shown in full because it also reports message `001`, which the prechecks use when the country authorization check fails:
 
@@ -513,17 +565,140 @@ Note `delete_authorization` layers a *second* check (`has_change_authorization( 
 > [!TIP]
 > `@ObjectModel.text.element` together with `@UI.textArrangement: #TEXT_LAST` on the semantic ID field (`AgencyID`) displays `AgencyID (CountryCode)` instead of the technical `AgencyUUID` in the value help and selected value.
 
+`precheck_create` and `precheck_update` (the second call site) reject an agency from an unauthorized country before the record reaches the determination or persistence. A precheck appends directly to `failed` and `reported`; for the create case there is no key yet, so `%cid` (client-defined ID) is used instead of `%tky`:
+
+```abap
+CLASS lhc_Travel DEFINITION INHERITING FROM cl_abap_behavior_handler.
+  PRIVATE SECTION.
+    [...]
+
+    METHODS precheck_create FOR PRECHECK
+      IMPORTING entities FOR CREATE Travel.
+
+    METHODS precheck_update FOR PRECHECK
+      IMPORTING entities FOR UPDATE Travel.
+ENDCLASS.
+
+CLASS lhc_Travel IMPLEMENTATION.
+  [...]
+
+  METHOD precheck_create.
+    cl_abap_behv_aux=>get_current_context(
+      IMPORTING privileged = DATA(is_privileged) ).
+    IF is_privileged = abap_true.
+      RETURN.
+    ENDIF.
+
+    DATA(agencies) = read_agencies( VALUE #( FOR e IN entities ( agencyuuid = e-AgencyUUID ) ) ).
+
+    LOOP AT entities INTO DATA(entity) WHERE %control-AgencyUUID = if_abap_behv=>mk-on.
+      IF NOT line_exists( agencies[ agencyuuid = entity-AgencyUUID ] ).
+        CONTINUE.
+      ENDIF.
+      DATA(country) = agencies[ agencyuuid = entity-AgencyUUID ]-countrycode.
+      IF is_country_authorized( country ) = abap_true.
+        CONTINUE.
+      ENDIF.
+
+      APPEND VALUE #( %cid = entity-%cid ) TO failed-travel.
+      APPEND VALUE #( %cid                = entity-%cid
+                      %element-AgencyUUID = if_abap_behv=>mk-on
+                      %msg                = new_message(
+                                              id       = '/DMO/CM_FLIGHT_AU'
+                                              number   = '001'
+                                              severity = if_abap_behv_message=>severity-error )
+                    ) TO reported-travel.
+    ENDLOOP.
+  ENDMETHOD.
+
+  METHOD precheck_update.
+    cl_abap_behv_aux=>get_current_context(
+      IMPORTING privileged = DATA(is_privileged) ).
+    IF is_privileged = abap_true.
+      RETURN.
+    ENDIF.
+
+    DATA(agencies) = read_agencies( VALUE #( FOR e IN entities ( agencyuuid = e-AgencyUUID ) ) ).
+
+    LOOP AT entities INTO DATA(entity) WHERE %control-AgencyUUID = if_abap_behv=>mk-on.
+      IF NOT line_exists( agencies[ agencyuuid = entity-AgencyUUID ] ).
+        CONTINUE.
+      ENDIF.
+      DATA(country) = agencies[ agencyuuid = entity-AgencyUUID ]-countrycode.
+      IF is_country_authorized( country ) = abap_true.
+        CONTINUE.
+      ENDIF.
+
+      APPEND VALUE #( %tky = entity-%tky ) TO failed-travel.
+      APPEND VALUE #( %tky                = entity-%tky
+                      %element-AgencyUUID = if_abap_behv=>mk-on
+                      %msg                = new_message(
+                                              id       = '/DMO/CM_FLIGHT_AU'
+                                              number   = '001'
+                                              severity = if_abap_behv_message=>severity-error )
+                    ) TO reported-travel.
+    ENDLOOP.
+  ENDMETHOD.
+  [...]
+ENDCLASS.
+```
+
+> [!IMPORTANT]
+> The `create ( precheck )` and `update ( precheck )` declarations in section 2.1 **require** these handlers to be implemented. Omitting either one causes a runtime dump on the first create or update request — same pattern as [Pitfall 4](#4-get-global-authorization-is-mandatory-the-moment-its-declared). Note the signature: `FOR PRECHECK IMPORTING entities FOR CREATE Travel` (not `keys`; no `~operation` form).
+
+`get_instance_features` (the third call site) makes `AgencyUUID` read-only when the currently assigned agency is already from an unauthorized country. This prevents a user from swapping an out-of-authorization assignment for another one while still in the same edit session:
+
+```abap
+CLASS lhc_Travel DEFINITION INHERITING FROM cl_abap_behavior_handler.
+  PRIVATE SECTION.
+    [...]
+
+    METHODS get_instance_features FOR INSTANCE FEATURES
+      IMPORTING keys REQUEST requested_features FOR Travel RESULT result.
+ENDCLASS.
+
+CLASS lhc_Travel IMPLEMENTATION.
+  [...]
+
+  METHOD get_instance_features.
+    READ ENTITIES OF /dmo/r_travel_au IN LOCAL MODE
+      ENTITY Travel FIELDS ( AgencyUUID ) WITH CORRESPONDING #( keys )
+      RESULT DATA(travels).
+
+    DATA(agencies) = read_agencies( VALUE #( FOR t IN travels ( agencyuuid = t-AgencyUUID ) ) ).
+
+    result = VALUE #( FOR travel IN travels
+                      ( %tky              = travel-%tky
+                        %field-AgencyUUID = COND #(
+                                                WHEN NOT line_exists( agencies[ agencyuuid = travel-AgencyUUID ] )
+                                                  THEN if_abap_behv=>fc-f-unrestricted
+                                                WHEN is_country_authorized(
+                                                       agencies[ agencyuuid = travel-AgencyUUID ]-countrycode ) = abap_true
+                                                  THEN if_abap_behv=>fc-f-unrestricted
+                                                ELSE if_abap_behv=>fc-f-read_only ) ) ).
+  ENDMETHOD.
+  [...]
+ENDCLASS.
+```
+
+> [!IMPORTANT]
+> The `field ( features : instance ) AgencyUUID` declaration added in section 2.1 **requires** this handler to be implemented. Omitting it causes a runtime dump the first time Fiori Elements renders a Travel form — identical in character to [Pitfall 4](#4-get-global-authorization-is-mandatory-the-moment-its-declared). Implement `get_instance_features` at the same time you add the BDEF clause.
+
+The fourth call site is the draft `resume` handler. `RESUME` is **normally fully managed** — the framework handles re-entry into an edit session without any pool implementation. The reference deliberately overrides this with a custom check that re-runs `is_country_authorized` on resume. Without the override, a user whose country authorization was revoked since they last saved the draft can resume and submit it without the restriction being re-evaluated.
+
+To add the override, declare `draft action Resume` in the Travel BDEF's draft handling section. The handler reads `AgencyUUID` for each resuming Travel, resolves the agency country via `read_agencies`, calls `is_country_authorized`, and appends to `failed`/`reported` on rejection — the same logic as `precheck_update`. The `FOR` clause and method name differ from the standard instance-auth handlers; copy the exact BDEF declaration and signature from `/DMO/FLIGHT_AUTH` on XT7.
+
 ---
 
 ### 3b. Implement Action "Assign to Travel"
 
 `Agency` is its own root entity, not a Travel child. Assigning one to a Travel is therefore a **cross-BO action**: an action on `Agency` that writes a field on `Travel`.
 
-<a id="ref-pitfall-5"></a>The reference implementation executes this cross-BO write in **`PRIVILEGED` mode**. Assigning an agency is an administrative operation that bypasses Travel read access (`/DMO/R_AU`), fee authorization (`/DMO/U_AU`), and country authorization (`/DMO/TRVL`) for this action. `IN LOCAL MODE` is restricted to a BO's own behavior pool and is not valid for cross-BO EML. `PRIVILEGED` is valid across BO boundaries only when the target entity explicitly enables it. See [Pitfall 5](#5-cross-bo-actions-must-not-run-in-local-mode) for the distinction.
+<a id="ref-pitfall-3"></a>The reference implementation executes this cross-BO write in **`PRIVILEGED` mode**. Assigning an agency is an administrative operation that bypasses Travel read access (`/DMO/R_AU`), fee authorization (`/DMO/U_AU`), and country authorization (`/DMO/TRVL`) for this action. `IN LOCAL MODE` is restricted to a BO's own behavior pool and is not valid for cross-BO EML. `PRIVILEGED` is valid across BO boundaries only when the target entity explicitly enables it. See [Pitfall 3](#3-cross-bo-actions-must-not-run-in-local-mode--but-privileged-is-a-valid-different-thing) for the distinction.
 
 **3b.1 Opt Travel into privileged access**
 
-`Z<xx>_R_TRAVEL_AU`'s own BDEF has to declare an authorization context that names every authorization object `PRIVILEGED` is allowed to bypass, then enable it via `with privileged mode`:
+`Z<xx>_R_TRAVEL_AU`'s own BDEF needs three coordinated declarations: `define authorization context TravelPrivileged` names the authorization objects a privileged caller is allowed to bypass; `with privileged mode disabling TravelPrivileged` activates the mechanism, binding it to that named context; and `define own authorization context by privileged mode` is a security-governance declaration that enumerates the complete set of authorization objects this BO owns, so the framework can reason about what a privileged call actually bypasses:
 
 ```
 managed implementation in class z<xx>_bp_r_travel_au unique;
@@ -544,7 +719,7 @@ authorization master ( global, instance )
 }
 ```
 
-Without this declaration, the framework rejects `PRIVILEGED` access to Travel from another BO's behavior pool.
+Without `with privileged mode disabling TravelPrivileged` and the context definition, the framework rejects `PRIVILEGED` access to Travel from another BO's behavior pool. Note: the blanket form `with privileged mode` (without `disabling <context>`) is deprecated — always use `with privileged mode disabling <context>`.
 
 **3b.2 The unrestricted projection, action parameter, and BDEF**
 
@@ -630,6 +805,8 @@ define behavior for Z<xx>_C_AGENCY_AU_UI alias Agency
 ```
 
 **3b.3 `Agency` behavior pool — `GET GLOBAL AUTHORIZATION`, then the `PRIVILEGED` cross-BO write**
+
+`lhc_Agency` implements two methods: a permissive global authorization handler (required the moment `authorization master ( global )` is declared — see [Pitfall 4](#4-get-global-authorization-is-mandatory-the-moment-its-declared)) and the `assignToTravel` action, which resolves the target Travel UUID and writes `AgencyUUID` using `MODIFY ENTITIES ... PRIVILEGED`:
 
 ```abap
 CLASS lhc_Agency DEFINITION INHERITING FROM cl_abap_behavior_handler.
@@ -724,19 +901,48 @@ Because the write uses `WITH PRIVILEGED ACCESS` / `PRIVILEGED`, an Intern can as
 
 ---
 
+## Verify Your Implementation
+
+The PFCG roles `/DMO/AGENT_AU` and `/DMO/INTERN_AU` are pre-configured on XT7 with value ranges already filled in for `/DMO/BFEE` (Booking Fee limit) and `/DMO/CNTRY` (authorized countries). No PFCG configuration is required. To inspect the current ranges, open transaction `PFCG`, display each role, and navigate to the **Authorizations** tab.
+
+### Sections 1–2: DCL, global authorization, fee validation
+
+| # | Log on with role | Action | Expected |
+| --- | --- | --- | --- |
+| 1 | `/DMO/INTERN_AU` | Open the Travel list | Only Travels within the authorized `TotalPrice` range appear |
+| 2 | `/DMO/INTERN_AU` | Attempt to create or edit a Travel | Create/Edit button absent or disabled — global auth denies `%create`/`%update` |
+| 3 | `/DMO/AGENT_AU` | Edit a Travel; set `BookingFeeForEdit` to a value within the PFCG `/DMO/BFEE` range | Save succeeds; `BookingFee` is updated |
+| 4 | `/DMO/AGENT_AU` | Set `BookingFeeForEdit` to a value above the PFCG range | Save blocked; field highlighted; message `002` shown |
+
+### Section 3a: Agency value-help restriction and instance authorization
+
+| # | Log on with role | Action | Expected |
+| --- | --- | --- | --- |
+| 5 | `/DMO/AGENT_AU` | Open the Agency value help on a Travel | Only agencies in PFCG-authorized countries appear |
+| 6 | `/DMO/AGENT_AU` | Assign an agency whose country is not in the PFCG range | Precheck blocks the update; message `001` shown |
+| 7 | `/DMO/AGENT_AU` | Open a Travel already assigned to an out-of-authorization agency | `AgencyUUID` field is read-only; message `001` shown |
+
+### Section 3b: Cross-BO action
+
+| # | Log on with role | Action | Expected |
+| --- | --- | --- | --- |
+| 8 | `/DMO/INTERN_AU` | Select an Agency; run "Assign to Travel" with a valid Travel ID | Assignment succeeds — `PRIVILEGED` mode bypasses Travel's own read and country restrictions |
+
+---
+
 ## Pitfalls & Lessons Learned
 
-The following issues were identified while implementing the reference scenario.
+Common pitfalls when implementing authorizations for a RAP BO — recorded from the reference implementation of this scenario.
 
-#### 1. Not every codeline supports `aspect pfcg_auth` in DCL
+#### 1. Not every ABAP release supports `aspect pfcg_auth` in DCL
 
 *(referenced from [section 1.2](#ref-pitfall-1))*
 
-Some systems' DCL parsers accept only `aspect user` and literal conditions. On those systems, `aspect pfcg_auth` fails to parse ("Unexpected token 'pfcg_auth'"). Confirm support with a syntax check before implementing the scenario. If unsupported, differentiate roles only on the modify side (global/instance authorization) and use literal conditions for read filtering.
+`aspect pfcg_auth` in CDS DCL requires ABAP 7.40 SP08 or later. On earlier releases the parser accepts only `aspect user` and literal conditions, and rejects `pfcg_auth` ("Unexpected token 'pfcg_auth'"). Confirm the release with a syntax check before implementing the scenario. If unsupported, differentiate roles only on the modify side (global/instance authorization) and use literal conditions for read filtering.
 
 #### 2. `pfcg_auth` DCL syntax: the field list is positional
 
-*(referenced from [section 1.2](#ref-pitfall-2))*
+*(referenced from [section 1.1](#ref-pitfall-2))*
 
 ```
 where (<cds_element_1>, <cds_element_2>)
@@ -745,7 +951,7 @@ where (<cds_element_1>, <cds_element_2>)
 
 The CDS elements on the left map **positionally** to the mapped auth fields inside the call. Only literal-valued auth fields (`ACTVT = '03'`) skip a slot on the left.
 
-Using an authorization field that is not defined for the specified object causes activation to fail with a "field not part of object" error. The error identifies the invalid field or authorization object.
+Using an authorization field that is not defined for the specified object causes activation to fail with an error identifying the invalid field or authorization object (exact message wording varies by release).
 
 #### 3. Cross-BO actions must not run `IN LOCAL MODE` — but `PRIVILEGED` is a valid, different thing
 
@@ -759,11 +965,15 @@ Using an authorization field that is not defined for the specified object causes
 
 *(referenced from [section 1.3](#ref-pitfall-4) and section 3b)*
 
-Declaring `authorization master ( global )` (or `( global, instance )`) in the BDEF, without implementing the corresponding handler method, compiles and activates without error. It only dumps at runtime, on the first request that needs it (`CX_SADL_DUMP_APPL_MODEL_ERROR: Handler not implemented`). Add the handler — even a permissive stub — the moment you add the BDEF clause, not after the first Fiori Elements dump.
+Declaring `authorization master ( global )` (or `( global, instance )`) in the BDEF, without implementing the corresponding handler method, compiles and activates without error. It only dumps at runtime, on the first request that needs it (`CX_RAP_HANDLER_NOT_IMPLEMENTED`, message `RAP_RUNTIME006`). Add the handler — even a permissive stub — the moment you add the BDEF clause, not after the first Fiori Elements dump.
+
+This applies equally to `GET INSTANCE AUTHORIZATION` when `( global, instance )` is declared: the instance handler is called on every request that touches a specific record, and its absence also triggers `CX_RAP_HANDLER_NOT_IMPLEMENTED`. Section 1.3 shows a permissive stub for exactly this reason.
 
 #### 5. Deduplicate lookup tables built from parent-side loops
 
 *(referenced from [section 3a](#ref-pitfall-5))*
+
+This is a general ABAP table key constraint that shows up acutely in authorization handlers because they typically process multiple instances in one call.
 
 When a helper method resolves related data, such as an agency country, for multiple instances and returns a `SORTED TABLE ... WITH UNIQUE KEY`, define the input as a `STANDARD TABLE` rather than the same unique-keyed type.
 
