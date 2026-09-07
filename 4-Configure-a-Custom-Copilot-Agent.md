@@ -81,12 +81,12 @@ Visual Studio Code opens automatically a new MD file (with the name you gave) fo
 
     ## Rules
     - Always use the ADT MCP tools (`abap_generators-*`, `abap_creation-create_object`, `abap_activate-objects`, etc.) for all ABAP backend operations —     never generate ABAP code manually when an MCP tool can do it.
-    My group ID suffix is `###`. Use this suffix in all artifact names (e.g., `ZDEVELOPER_AGENT_###`, `ZAGENT_TRAVEL###`, `ZAGENT_R_TRAVEL###`).`
+    My group ID suffix is `###`. Use this suffix in all artifact names (e.g., `ZDEVELOPER_AGENT_###`, `ZAG_TRAVEL###`, `ZAG_R_TRAVEL###`).`
     `- Package for all objects: `ZDEVELOPER_AGENT_###`.
 ```
 
  3. First Task for the Custom Agent:
-Replace `###` with your group ID in the Agent instructions above. You can do this via the Copilot chat, by giving the prompt: "Change my suffix from '###' to 'insert_your_suffix'". The Custom Agent knows exactly the file to change and asks for your permission to do these changes. After clicking "Allow Once", the change will take place and can be seen as below (in this example the suffix is 'Z00'). 
+Replace `###` with your participant number in the Agent instructions above. You can do this via the Copilot chat, by giving the prompt: "Change my suffix from '###' to 'your_participant_number'". The Custom Agent knows exactly the file to change and asks for your permission to do these changes. After clicking "Allow Once", the change will take place and can be seen as below (in this example the suffix is 'Z00'). 
 
  <img width="722" height="621" alt="image" src="https://github.tools.sap/user-attachments/assets/af098476-c2b3-4098-9277-99ef5c0a9f14" />
 
