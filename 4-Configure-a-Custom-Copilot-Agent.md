@@ -48,7 +48,7 @@ It tells Copilot things like:
  6. Press **Enter**. The connection is established.
  7. Open the Command Palette (Ctrl + Shift + P| Cmd + Shift + P).
  8. Type ```ABAP: Add Package as Package as Folder to Workspace...``` and select **"ABAP: Add Package as Package as Folder to Workspace..."**
- 9. Type your package name `ZDEVELOPER_###`. Press Enter.
+ 9. Type your package name `ZDEVELOPER_AGENT_###`. Press Enter.
 10. Press Enter zu confirm.
 11. If there is a warning next to your added package, then right-click on it and select **"Log On to Destination..."**.
 
@@ -81,8 +81,8 @@ Visual Studio Code opens automatically a new MD file (with the name you gave) fo
 
     ## Rules
     - Always use the ADT MCP tools (`abap_generators-*`, `abap_creation-create_object`, `abap_activate-objects`, etc.) for all ABAP backend operations —     never generate ABAP code manually when an MCP tool can do it.
-    My group ID suffix is `###`. Use this suffix in all artifact names (e.g., `ZRAP_AI_###`, `ZTRAVEL###`, `ZR_TRAVEL###`).`
-    `- Package for all objects: `ZRAP_AI_###`.
+    My group ID suffix is `###`. Use this suffix in all artifact names (e.g., `ZDEVELOPER_AGENT_###`, `ZAGENT_TRAVEL###`, `ZAGENT_R_TRAVEL###`).`
+    `- Package for all objects: `ZDEVELOPER_AGENT_###`.
 ```
 
  3. First Task for the Custom Agent:
