@@ -30,7 +30,7 @@ This guide provides the steps required to:
 
 - Make sure to have an up-to-date version of the _ABAP Development Tools in Eclipse_ (ADT).
 - Know your participant number, so you can identify your development package in the ABAP System.
-- Access to the AI5 ABAP System in a SAP BTP ABAP environment: [AI5 ABAP System](https://811b8f03-fcbb-4aef-84ea-be223d95c35d.abap-web.eu10.hana.ondemand.com/)
+- Access to the AI5 ABAP System in a SAP BTP ABAP environment: [AI3 ABAP System](https://b8443c56-ceb0-4a12-8f4b-d0a004bb2f72.abap.eu10.hana.ondemand.com/)
 
 ### Reference Scenario
 
@@ -48,7 +48,7 @@ Generate your UI Service using the OData UI Service wizard. The goal is to:
 The entities and data fields you want to use for your application are entirely up to you, but to experience the Recommendation feature, it would make sense to have one field as an input field (e.g. `Description`) for the AI to process and an output field (e.g. `Destination`) where you can add a value help to.
 
 Your prompt could look like this, where `###` is your assigned participant number:
-> Create a transactional application for a travel agency. Create a root entity for travels. Add some fields like description, destination and accommodation with meaningful names. Create all repository objects with the prefix '###' and the suffix '_RE'.
+> Create a transactional application for a travel agency. Create a root entity for travels. Add some fields like description, destination and accommodation with meaningful names. Create all repository objects with the prefix 'RE_' and the suffix '###'.
 
 After generating your BO, you should try to launch the Fiori Elements App Preview from the Service Binding artifact to verify that the UI Service works as expected end-to-end.
 
