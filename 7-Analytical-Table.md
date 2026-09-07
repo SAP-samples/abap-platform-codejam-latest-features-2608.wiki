@@ -38,22 +38,22 @@ This guide explains the steps required to...
 
 ### Prerequisites
 
-- Access to the [AI5 ABAP System](https://811b8f03-fcbb-4aef-84ea-be223d95c35d.abap-web.eu10.hana.ondemand.com/ui#Shell-home) in a SAP BTP ABAP environment
+- Access to the [AI3 ABAP System](https://b8443c56-ceb0-4a12-8f4b-d0a004bb2f72.abap.eu10.hana.ondemand.com) in a SAP BTP ABAP environment
 - Know your participant number, so you can identify your development package in the ABAP System
 - Make sure to have an up-to-date version of the _ABAP Development Tools in Eclipse_ (ADT)
 
 ### 1. Create a Read-only Business Object Based on an Existing Database Table
 
 > [!IMPORTANT]  
-> For organization purposes, please use the pre-generated feature-specific package for Analytical Table in AI5: `ZDEVELOPER_ANA_###`
+> For organization purposes, please use the pre-generated feature-specific package for Analytical Table in AI3: `ZDEVELOPER_ANA_###`
 
-1. In your development package ZDEVELOPER_### in the ABAP system, find the already existing subpackage ZDEVELOPER_ANA_### with the database table ZATRVL_ANA_### that was provided for you (### corresponds to your participant number).
+1. In your development package ZDEVELOPER_### in the ABAP system, find the already existing subpackage ZDEVELOPER_ANA_### with the database table ZATRVL_ANA### that was provided for you (### corresponds to your participant number).
 2. Based on this database table, create the following development objects for a read-only business object:
 
    2.1. An interface view
 
       Based on your database table, create a CDS view that publishes all fields (interface view) from the database table. You can adhere to the following naming convention
-      for this artifact: `Z###I_TRVL_AT`. Adapt your code similar to the following:
+      for this artifact: `ZAT_I_TRVL###`. Adapt your code similar to the following:
       <details>
       <summary>Click to expand code</summary>
 
@@ -85,7 +85,7 @@ This guide explains the steps required to...
    2.2. A projection view
 
       Based on your interface view, create a projection view. You can adhere to the following naming convention
-      for this artifact: `Z###C_TRVL_AT`. Adapt your code similar to the following:
+      for this artifact: `ZAT_C_TRVL###`. Adapt your code similar to the following:
       <details>
       <summary>Click to expand code</summary>
 
@@ -123,7 +123,7 @@ This guide explains the steps required to...
 
    2.3. A metadata extension
 
-      Based on your projection view, create a metadata extension. You can adhere to the following naming convention for this artifact: `Z###C_TRVL_AT`.
+      Based on your projection view, create a metadata extension. You can adhere to the following naming convention for this artifact: `ZAT_C_TRVL###`.
       Adapt your code similar to the following:
       <details>
       <summary>Click to expand code</summary>
