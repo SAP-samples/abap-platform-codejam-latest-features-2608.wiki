@@ -151,9 +151,12 @@ define role Z000_R_BOOKING_D_AU {
 > The role relies on the `_Travel` association declared in the active Booking entity:
 > - Active Booking `Z000_R_BOOKING_AU`: `_Travel : association to parent Z000_R_TRAVEL_AU on $projection.ParentUUID = _Travel.UUID`.
 >
-> The draft Booking role skips this entirely — it inherits from `Z000_R_BOOKING_AU`, which already contains the fully resolved restriction. Inheriting from the active Booking role also means the draft role is automatically kept in sync if the active Booking role's conditions ever change.
+> The draft Booking role does not need its own `replacing` clause or `pfcg_auth` condition — those are already in the active Booking role it inherits from. But the runtime resolution still needs a `_Travel` association on the draft Booking entity, because inheriting a condition does not copy the navigation step: DCL still has to *follow* `_Travel` at evaluation time to reach the Travel restriction. The draft Booking entity therefore declares its own `_Travel` association, pointing at the draft Travel table entity:
+> - Draft Booking `Z000_R_BOOKING_D_AU`: `_Travel : association to one Z000_R_TRAVEL_D_AU on $projection.ParentUUID = _Travel.UUID`.
 >
-> **If the `_Travel` association were missing or renamed in the active Booking entity,** that role would fail to activate, because `replacing { root with _Travel }` points at a navigation step that does not exist. Do not work around this by deleting the `replacing` clause from the active Booking role. The role would activate, but Bookings belonging to Travels the Intern is not allowed to see would become visible.
+> This is the one thing the draft side must provide: the navigation target. The DCL restriction itself is fully covered by inheriting from the active Booking role. Inheriting from the active role also means the draft role stays automatically in sync whenever the active Booking role's conditions change.
+>
+> **If the `_Travel` association were missing or renamed in the active Booking entity,** the active Booking role would fail to activate, because `replacing { root with _Travel }` points at a navigation step that does not exist. Do not work around this by deleting the `replacing` clause from the active Booking role. The role would activate, but Bookings belonging to Travels the Intern is not allowed to see would become visible. Equally, if the `_Travel` association were missing from the **draft** Booking entity, the draft Booking role would activate (it has no `replacing` clause to check), but DCL could not follow the navigation chain at runtime and the inherited restriction would not be evaluated for draft instances.
 
 **1.2 Activate the DCL check on every exposed entity**
 
