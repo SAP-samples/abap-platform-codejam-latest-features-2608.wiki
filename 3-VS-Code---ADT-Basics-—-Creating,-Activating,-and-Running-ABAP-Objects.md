@@ -47,7 +47,7 @@ Every ABAP object type (CDS data definition, service definition, service binding
 3. Pick the object type from the list (e.g. **Data Definition (Type: DDLS/DF)**)
 4. Fill in the dialog:
    - **Package**: your development package
-   - **Name**: object name (e.g. `ZC_TRAVEL_###`)
+   - **Name**: object name (e.g. `ZVS_C_TRAVEL###`)
    - **Description**: short description
    - **Referenced Object** *(optional)*: CDS entity or database table to pre-populate fields
 5. Assign a **transport request**
@@ -91,9 +91,9 @@ A **business service** = a **service definition** (what data to expose) + a **se
 
 ```
 @EndUserText.label: 'Travel Service'
-define service ZUI_TRAVEL_O4_### {
-  expose ZC_TRAVEL_###;
-  expose ZC_BOOKING_###;
+define service ZVS_UI_TRAVEL_O4### {
+  expose ZVS_C_TRAVEL###;
+  expose ZVS_C_BOOKING###;
 }
 ```
 
