@@ -42,7 +42,7 @@ This guide provides links to official documentation on the SAP Help Portal, that
 ### 1. Generate a Draft-Enabled OData V4 UI Service
 
 > [!IMPORTANT]  
-> For organization purposes, please use the pre-generated feature-specific package for Collaborative Draft in AI5: `ZDEVELOPER_COLLDRAFT_###`
+> For organization purposes, please use the pre-generated feature-specific package for Collaborative Draft in AI3: `ZDEVELOPER_COLLDRAFT_###`
 
 The goal is to...
 - generate a draft-enabled RAP BO,
@@ -51,7 +51,7 @@ The goal is to...
 The entities and data fields you want to use for your application are entirely up to you, but to experience the Collaborative Draft feature, you need some editable data fields.
 
 Your prompt could look like this, where `###` is your assigned participant number:
-> Create a transactional application for a travel agency. Create a root entity for travels and a child entity for bookings. Add some fields like end_date, start_date, total_price and description with meaningful names. Create all repository objects with the prefix '###' and the suffix '_CD'.
+> Create a transactional application for a travel agency. Create a root entity for travels and a child entity for bookings. Add some fields like end_date, start_date, total_price and description with meaningful names. Create all repository objects with the prefix 'CD_' and the suffix '###'.
 
 Generate your UI Service using the [OData UI Service from Scratch Wizard](https://help.sap.com/docs/abap-cloud/abap-rap/odata-ui-service-from-scratch?ai=true&locale=en-US&version=LATEST). Step-by-step instructions on how to use the wizard can be found on the SAP Help Portal [here](https://help.sap.com/docs/abap-cloud/abap-rap/using-odata-ui-service-from-scratch-wizard?ai=true&locale=en-US&version=LATEST).
 
