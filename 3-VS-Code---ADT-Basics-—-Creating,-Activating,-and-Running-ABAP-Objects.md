@@ -78,7 +78,8 @@ Objects must be **activated** before they are usable (visible in the ABAP Dictio
 | Command Palette | `Ctrl+Shift+P` → **ABAP: Activate All...** | `Cmd+Shift+P` → **ABAP: Activate All...** |
 | Toolbar | **Activate All** button at the bottom toolbar | same |
 
-> **Important:** ADT performs a **syntax check** before activation. Activation may succeed even with syntax errors — check the **Problems** panel afterward. Warnings don't block activation.
+>[!Note]
+>ADT performs a **syntax check** before activation. Activation may succeed even with syntax errors — check the **Problems** panel afterward. Warnings don't block activation.
 
 ### 3. Create and Test a Business Service
 
@@ -124,7 +125,8 @@ define service ZVS_UI_TRAVEL_O4### {
 <img width="602" height="438" alt="image" src="https://github.tools.sap/user-attachments/assets/2d572358-9f41-45a7-b9c2-4de3afbf19a5" />
 
 
-> **Tip:** You'll create and test business services multiple times in RAP 130. This is how you verify the generated app works before moving to the next exercise.
+>[!Note]
+>You'll create and test business services multiple times in RAP 130. This is how you verify the generated app works before moving to the next exercise.
 
 ### 4. Navigate the Project Explorer
 
