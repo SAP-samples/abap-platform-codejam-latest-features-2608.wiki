@@ -6,7 +6,7 @@ Cross-BO draft enablement allows to edit multiple related business objects and t
 
 This guide gives you instructions on how to create a Cross-BO Scenario with _Draft Scope_ enablement.
 
->#### :bulb:  Development Effort: **M**  :bulb:
+>#### 💡  Development Effort: **M**  💡
 
 ### Further Reading
 [Concept documentation for Cross-BO scenarios](https://help.sap.com/docs/abap-cloud/abap-rap/cross-bo-scenarios?locale=en-US) and [Draft Scope Definition in Cross-BO Scenarios](https://help.sap.com/docs/abap-cloud/abap-rap/cross-bo-draft-enablement?locale=en-US) on the SAP Help Portal in the _Learn_ section. 
