@@ -56,7 +56,8 @@ Every ABAP object type (CDS data definition, service definition, service binding
 
 The object is created as **inactive** in the ABAP Repository, appears under the package in the **Explorer** sidebar, and opens in the editor.
 
-> **Tip:** You'll use this exact same dialog to create every object in the rest of RAP 130 — CDS views, service definitions, service bindings, and more.
+>[!Note]
+>You'll use this exact same dialog to create every object in the rest of RAP 130 — CDS views, service definitions, service bindings, and more.
 
 ### 2. Activate ABAP Objects
 
