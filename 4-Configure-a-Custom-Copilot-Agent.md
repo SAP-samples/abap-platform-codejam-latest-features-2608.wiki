@@ -37,7 +37,7 @@ It tells Copilot things like:
 
 <img width="920" height="865" alt="image" src="https://github.tools.sap/user-attachments/assets/bfcd0654-22b5-4639-8b4d-5b8c104e7aa8" />
 
-### 2. Connect to the system via Visual Studio Code and add your ABAP Destination as Folder to your Workspace  
+## 2. Connect to the system via Visual Studio Code and add your ABAP Destination as Folder to your Workspace  
 >[!TIP]
 >If the system connection has been established already, then continue with step 7
 
