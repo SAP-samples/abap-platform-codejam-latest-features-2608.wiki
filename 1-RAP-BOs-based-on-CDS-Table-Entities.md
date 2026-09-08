@@ -23,7 +23,7 @@ The purpose of this guide is to provide you with the information needed to gener
 | **Analytics / cube/dimension** | Yes | Not supported |
 | **Extensibility** | Yes (append structures) | Not yet supported |
 
->#### :bulb:  Development Effort: **S**  :bulb:
+>#### 💡 Development Effort: **S**  💡
 
 ### Further Reading
 
