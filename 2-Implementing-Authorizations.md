@@ -13,7 +13,7 @@ This guide walks through a concrete authorization scenario on the Flight Referen
 - an **"Agent"** role that may read and change all Travels and Bookings
 - an **"Intern"** role that may read Travels and Bookings but never change them
 - a **Booking Fee limit**, driven by the PFCG value range rather than a hardcoded limit:
-  - the editable shadow field `BookingFeeForEdit` holds the user input; persisted `BookingFee` remains protected
+  - the editable **shadow field** `BookingFeeForEdit` (a transient input field that holds user-entered data but is never persisted directly) holds the user input; persisted `BookingFee` remains protected
   - a determination copies an authorized shadow-field value to `BookingFee`
   - a validation rejects an unauthorized value and reports an error to the user
 - an **Agency value-help restriction**: users can view all Agencies, but when editing a Travel they can select only Agencies in PFCG-authorized countries
@@ -59,7 +59,7 @@ sequenceDiagram
 
 ### Reference Scenario
 
-For reference, consult the completed implementation in package `/DMO/FLIGHT_AUTH` on system XT7 (open in ADT: **System Library → BASIS → (DMO)FLIGHT → (DMO)FLIGHT_AUTH**). Do not modify this package; copy the pattern into your own package.
+For reference, consult the completed implementation in package `/DMO/FLGHT_11_AUTH` on system AI3. Open it in ADT with **Navigate → Open ABAP Development Object** (Ctrl+Shift+A) and search for the object name, or use the direct URL: `adt://AI3/sap/bc/adt/packages/%2FDMO%2FFLGHT_11_AUTH`. Use it for reference only; do not modify it.
 
 ---
 
@@ -67,13 +67,13 @@ For reference, consult the completed implementation in package `/DMO/FLIGHT_AUTH
 
 ### Prerequisites
 
-- Access to the XT7 ABAP system, logged on in ADT
-- Your own package to work in: per-participant packages `TEST_ZMO_6550_<nn>` (where `<nn>` is your assigned participant number, e.g. `TEST_ZMO_6550_042`) are **pre-provisioned on XT7 by the organizer**. Open your package in ADT and work inside it. Do not attempt to copy `TEST_ZMO_6550` yourself; a plain package copy creates an empty shell without the contained development objects. `TEST_ZMO_6550` is the shared, read-only template; do not modify it. (The `6550` suffix is an internal Jira reference number, not something you need to interpret.)
+- Access to the AI3 ABAP system, logged on in ADT
+- Your own package to work in: per-participant packages `ZDEVELOPER_000_AUTH` (where `000` is your assigned participant number, e.g. `ZDEVELOPER_042_AUTH`) are **pre-provisioned on AI3 by the organizer**. Open your package in ADT and work inside it. Do not attempt to copy `ZDEVELOPER_000_AUTH` yourself; a plain package copy creates an empty shell without the contained development objects. `ZDEVELOPER_000_AUTH` is the shared, read-only template; do not modify it.
 
 > [!IMPORTANT]
-> `TEST_ZMO_6550` already contains the generated RAP BO for `Travel` (root, draft-enabled) with a composition child `Booking` and a standalone `Agency` reference entity, exposed as an OData V4 UI service. No BO generation is required.
+> `ZDEVELOPER_000_AUTH` already contains the generated RAP BO for `Travel` (root, draft-enabled) with a composition child `Booking` and a standalone `Agency` reference entity, exposed as an OData V4 UI service. No BO generation is required.
 >
-> It also contains the `BookingFeeForEdit` shadow field, the `copyBookingFeeForEdit` determination, the `bookBooking`/`cancelBooking` actions, the unrestricted `Z000_I_AGENCYVH_AU` value help, and the message class `/DMO/CM_FLIGHT_AU` (messages `001`, `002`) used by the handlers you add. Sections 2 and 3.1 identify the pre-built components and the required additions.
+> It also contains the `BookingFeeForEdit` shadow field, the `copyBookingFeeForEdit` determination, the `bookBooking`/`cancelBooking` actions, the unrestricted `ZAU_I_AGENCYVH000` value help, and the message class `/DMO/CM_FLIGHT_AU` (messages `001`, `002`) used by the handlers you add. Sections 2 and 3.1 identify the pre-built components and the required additions.
 
 > [!IMPORTANT]
 > Sections 1, 2, 3.1, and 3.2 below build on the same data model. Do sections 1–3.1 in order; section 3.2 needs a second, standalone root entity (`Agency`) and touches Travel from the outside, so build it last.
@@ -91,6 +91,8 @@ PFCG roles `/DMO/AGENT_AU` (Agent read/write) and `/DMO/INTERN_AU` (Intern read-
 > [!TIP]
 > You can display the roles in SAP GUI transaction `PFCG` and inspect their authorization objects in `SU21`; no role configuration is required.
 
+Create six DCL roles — one per exposed entity. In ADT, right-click your package and choose **New → Other ABAP Repository Object → Core Data Services → Access Control**. Name it after the entity it protects (e.g. `ZAU_R_TRAVEL000`); ADT fills in the `define role` skeleton automatically.
+
 The working syntax for `aspect pfcg_auth` in CDS DCL is:
 
 ```
@@ -99,25 +101,25 @@ where (<cds_element>) = aspect pfcg_auth( <authorization_object>, <auth_field>, 
 
 <a id="ref-pitfall-2"></a>The element list on the left maps positionally to the auth-field list inside `pfcg_auth(...)`: the first auth field named corresponds to the first CDS element, and so on. An auth field written as `FIELD = 'literal'` (like `ACTVT` here) is a fixed check, not a mapped one. See [Pitfall 2](#2-pfcg_auth-dcl-syntax-the-field-list-is-positional) if activation rejects a field with a "not part of object" error.
 
-`Z000_R_TRAVEL_AU` (DCL role for the `Travel` table entity):
+`ZAU_R_TRAVEL000` (DCL role for the `Travel` table entity):
 
 ```
 @EndUserText.label: 'Read access Travel'
 @MappingRole: true
-define role Z000_R_TRAVEL_AU {
-  grant select on Z000_R_TRAVEL_AU
+define role ZAU_R_TRAVEL000 {
+  grant select on ZAU_R_TRAVEL000
     where (TotalPrice) = aspect pfcg_auth( /DMO/R_AU, /DMO/TPRC, ACTVT = '03' );
 }
 ```
 
-`Z000_R_BOOKING_AU` (DCL role for the `Booking` table entity) combines its own `pfcg_auth` condition with `inheriting conditions from entity`. Because Booking's association back to its parent is named `_Travel` (not `root`), the inherited condition needs `replacing { root with _Travel }` to remap it:
+`ZAU_R_BOOKING000` (DCL role for the `Booking` table entity) combines its own `pfcg_auth` condition with `inheriting conditions from entity`. Because Booking's association back to its parent is named `_Travel` (not `root`), the inherited condition needs `replacing { root with _Travel }` to remap it:
 
 ```
 @EndUserText.label: 'Read access Booking'
 @MappingRole: true
-define role Z000_R_BOOKING_AU {
-  grant select on Z000_R_BOOKING_AU
-    where inheriting conditions from entity Z000_R_TRAVEL_AU
+define role ZAU_R_BOOKING000 {
+  grant select on ZAU_R_BOOKING000
+    where inheriting conditions from entity ZAU_R_TRAVEL000
             replacing { root with _Travel }
           and (BookingStatus) = aspect pfcg_auth( /DMO/R_AU, /DMO/BSTTS, ACTVT = '03' );
 }
@@ -125,21 +127,52 @@ define role Z000_R_BOOKING_AU {
 
 Create one matching DCL role per exposed entity:
 
-- The projection views `C_TRAVEL_AU` and `C_BOOKING_AU` each use `inheriting conditions from entity <base>`. They require neither `replacing` nor a second `pfcg_auth` condition because the base role already defines the restrictions.
-- The draft Travel role (`Z000_R_TRAVEL_D_AU`) uses the same plain `inheriting conditions from entity Z000_R_TRAVEL_AU`, no `replacing`.
-- The draft Booking role is the simple case: it inherits directly from the *active* Booking role (`Z000_R_BOOKING_AU`) and needs neither a `replacing` clause nor a second `pfcg_auth` condition. The active Booking role already carries both; the draft role just delegates to it:
+- The projection views `ZAU_C_TRAVEL000` and `ZAU_C_BOOKING000` each use `inheriting conditions from entity <base>`. They require neither `replacing` nor a second `pfcg_auth` condition because the base role already defines the restrictions.
+- The draft Travel role (`ZAU_R_TRAVEL_D000`) uses the same plain `inheriting conditions from entity ZAU_R_TRAVEL000`, no `replacing`.
+- The draft Booking role is the simple case: it inherits directly from the *active* Booking role (`ZAU_R_BOOKING000`) and needs neither a `replacing` clause nor a second `pfcg_auth` condition. The active Booking role already carries both; the draft role just delegates to it.
+
+All six DCL roles to create:
+
+```
+@EndUserText.label: 'Read access Travel projection'
+@MappingRole: true
+define role ZAU_C_TRAVEL000 {
+  grant select on ZAU_C_TRAVEL000
+    where inheriting conditions from entity ZAU_R_TRAVEL000;
+}
+```
+
+```
+@EndUserText.label: 'Read access Booking projection'
+@MappingRole: true
+define role ZAU_C_BOOKING000 {
+  grant select on ZAU_C_BOOKING000
+    where inheriting conditions from entity ZAU_R_BOOKING000;
+}
+```
+
+```
+@EndUserText.label: 'Read access Travel (draft)'
+@MappingRole: true
+define role ZAU_R_TRAVEL_D000 {
+  grant select on ZAU_R_TRAVEL_D000
+    where inheriting conditions from entity ZAU_R_TRAVEL000;
+}
+```
 
 ```
 @EndUserText.label: 'Read access Booking draft'
 @MappingRole: true
-define role Z000_R_BOOKING_D_AU {
-  grant select on Z000_R_BOOKING_D_AU
-    where inheriting conditions from entity Z000_R_BOOKING_AU;
+define role ZAU_R_BOOKING_D000 {
+  grant select on ZAU_R_BOOKING_D000
+    where inheriting conditions from entity ZAU_R_BOOKING000;
 }
 ```
 
-> [!IMPORTANT]
-> **What `replacing { root with _Travel }` is doing, and the `_Travel` association it needs.**
+<details>
+<summary><strong>🔵 Click to expand: What <code>replacing { root with _Travel }</code> is doing, and why the draft Booking role does not need it</strong></summary>
+
+> [!TIP]
 > The Booking role does not repeat the Travel restriction; it reuses it with `inheriting conditions from entity`. But the Travel restriction is written from the Travel's point of view. To apply it to a Booking, DCL first has to navigate from the Booking up to its Travel, then check the Travel condition there:
 >
 > ```
@@ -149,28 +182,53 @@ define role Z000_R_BOOKING_D_AU {
 > `replacing { root with _Travel }` is how you name that navigation step in the *active* Booking role: "wherever the inherited condition refers to the root Travel, reach it by following the association `_Travel`."
 >
 > The role relies on the `_Travel` association declared in the active Booking entity:
-> - Active Booking `Z000_R_BOOKING_AU`: `_Travel : association to parent Z000_R_TRAVEL_AU on $projection.ParentUUID = _Travel.UUID`.
+> - Active Booking `ZAU_R_BOOKING000`: `_Travel : association to parent ZAU_R_TRAVEL000 on $projection.ParentUUID = _Travel.UUID`.
 >
 > The draft Booking role does not need its own `replacing` clause or `pfcg_auth` condition — those are already in the active Booking role it inherits from. But the runtime resolution still needs a `_Travel` association on the draft Booking entity, because inheriting a condition does not copy the navigation step: DCL still has to *follow* `_Travel` at evaluation time to reach the Travel restriction. The draft Booking entity therefore declares its own `_Travel` association, pointing at the draft Travel table entity:
-> - Draft Booking `Z000_R_BOOKING_D_AU`: `_Travel : association to one Z000_R_TRAVEL_D_AU on $projection.ParentUUID = _Travel.UUID`.
+> - Draft Booking `ZAU_R_BOOKING_D000`: `_Travel : association to one ZAU_R_TRAVEL_D000 on $projection.ParentUUID = _Travel.UUID`.
 >
 > This is the one thing the draft side must provide: the navigation target. The DCL restriction itself is fully covered by inheriting from the active Booking role. Inheriting from the active role also means the draft role stays automatically in sync whenever the active Booking role's conditions change.
 >
 > **If the `_Travel` association were missing or renamed in the active Booking entity,** the active Booking role would fail to activate, because `replacing { root with _Travel }` points at a navigation step that does not exist. Do not work around this by deleting the `replacing` clause from the active Booking role. The role would activate, but Bookings belonging to Travels the Intern is not allowed to see would become visible. Equally, if the `_Travel` association were missing from the **draft** Booking entity, the draft Booking role would activate (it has no `replacing` clause to check), but DCL could not follow the navigation chain at runtime and the inherited restriction would not be evaluated for draft instances.
 
+</details>
+
+<br>
+
 **1.2 Activate the DCL check on every exposed entity**
 
-All six entities (`Z000_R_TRAVEL_AU`, `Z000_R_BOOKING_AU`, `Z000_R_TRAVEL_D_AU`, `Z000_R_BOOKING_D_AU`, `Z000_C_TRAVEL_AU`, and `Z000_C_BOOKING_AU`) start out with `@AccessControl.authorizationCheck: #NOT_REQUIRED` in `TEST_ZMO_6550`. Switch every one of them to `#CHECK`. A DCL role is evaluated by the framework regardless of this setting; `#NOT_REQUIRED` instead suppresses the activation-time warning that a CDS view has no assigned DCL role. Leaving an entity on `#NOT_REQUIRED` after adding a DCL role suppresses the warning but does not affect runtime evaluation; the role is still applied.
+All six entities (`ZAU_R_TRAVEL000`, `ZAU_R_BOOKING000`, `ZAU_R_TRAVEL_D000`, `ZAU_R_BOOKING_D000`, `ZAU_C_TRAVEL000`, and `ZAU_C_BOOKING000`) start out with `@AccessControl.authorizationCheck: #NOT_REQUIRED` in `ZDEVELOPER_000_AUTH`. Switch every one of them to `#CHECK`. A DCL role is evaluated by the framework regardless of this setting; `#NOT_REQUIRED` instead suppresses the activation-time warning that a CDS view has no assigned DCL role. Leaving an entity on `#NOT_REQUIRED` after adding a DCL role suppresses the warning but does not affect runtime evaluation; the role is still applied.
 
 > [!TIP]
 > <a id="ref-pitfall-1"></a>If the parser rejects `aspect pfcg_auth` ("Unexpected token", expects only `aspect user`), your system runs an ABAP release older than 7.40 SP08, the minimum required for `aspect pfcg_auth` in CDS DCL. Use a literal condition (`where TotalPrice <= 10000;`) and differentiate Agent and Intern only on the modify side (section 2); see [Pitfall 1](#1-not-every-abap-release-supports-aspect-pfcg_auth-in-dcl).
 
 **1.3 Wire the global authorization in the `Travel` behavior pool**
 
-The starting BDEF already has `with draft` but no `strict ( 2 )` and no `authorization` clause yet; add both `strict ( 2 )` and `authorization master ( global, instance )` — `strict ( 2 )` right after the opening `managed` line, and `authorization master` right after the `lock`/`etag` lines of `Z000_R_TRAVEL_AU`'s behavior definition (the `instance` part is used later, in section 3.1). `GET GLOBAL AUTHORIZATION` decides whether the user may use create, update, delete, or actions on the BO at all. This is what actually stops Intern from writing, independent of the DCL read filter above.
+The starting BDEF already has `with draft` but no `strict ( 2 )` and no `authorization` clause yet; add both `strict ( 2 )` and `authorization master ( global, instance )` — `strict ( 2 )` right after the opening `managed` line, and `authorization master` right after the `lock`/`etag` lines of `ZAU_R_TRAVEL000`'s behavior definition (the `instance` part is used later, in section 3.1). `GET GLOBAL AUTHORIZATION` decides whether the user may use create, update, delete, or actions on the BO at all. This is what actually stops Intern from writing, independent of the DCL read filter above.
+
+Also add `authorization dependent by _Travel` to the Booking entity block (immediately after `lock dependent by _Travel`). Without it, the Booking entity has no authorization relationship to Travel and the framework cannot propagate instance authorization decisions from the parent. Add this single line:
+
+```
+authorization dependent by _Travel
+```
+
+The Booking entity header should then read:
+
+```
+define behavior for ZAU_R_BOOKING000 alias Booking
+draft table ZAU_R_BOOKING_D000
+etag dependent by _Travel
+lock dependent by _Travel
+authorization dependent by _Travel
+```
+
+> [!TIP]
+> After adding the `authorization master` and `authorization dependent` clauses to the BDEF and saving, ADT will show activation errors for the missing handler methods (`get_global_authorizations`, `get_instance_authorizations`). Use the ADT quick-fix (**Ctrl+1** on the error marker) to generate the handler stubs directly into the behavior pool — this is the standard developer workflow and saves writing the method signatures by hand.
+>
+> The handler code lives in the behavior pool class's **CCIMP include** (the *Local Types* tab in the class editor). This is the standard location for all local handler classes in a RAP behavior pool.
 
 <details>
-<summary>Travel pool: <code>get_global_authorizations</code> + <code>has_change_authorization</code></summary>
+<summary><strong>🔵 Click to expand: Travel pool: <code>get_global_authorizations</code> + <code>has_change_authorization</code></strong></summary>
 
 ```abap
 CLASS lhc_Travel DEFINITION INHERITING FROM cl_abap_behavior_handler.
@@ -243,74 +301,136 @@ This uses one method with one parameter (`activity`) for create and update/Edit 
 
 ### 2. Implement Booking Fee limitation using the `ForEdit` field
 
-Do not validate directly against a client-editable persisted field. If `BookingFee` were editable, an unauthorized value could remain there until the save fails, and consumers outside the behavior layer could not determine whether it passed authorization. Use the **shadow field** `BookingFeeForEdit` for UI input. The determination copies it to the protected `BookingFee` only after its authorization check, and the validation repeats the check on save to report an unauthorized value. Consequently, rejected values do not reach `BookingFee`.
+Do not validate directly against a client-editable persisted field. If `BookingFee` were editable, an unauthorized value could remain there until the save fails, and consumers outside the behavior layer could not determine whether it passed authorization. Use the shadow field `BookingFeeForEdit` for UI input instead — a transient field that accepts user input but is never written to the database directly; the determination copies it to `BookingFee` only after an authorization check, and the validation repeats the check on save to report an unauthorized value. Consequently, rejected values do not reach `BookingFee`.
 
 <a id="ref-pitfall-6"></a>The fee limit itself is **not** a hardcoded ABAP constant. Both the determination and validation call one shared helper, `is_booking_fee_authorized`, which converts the fee to the authorization key used by `/DMO/U_AU` and checks the PFCG value range for `/DMO/BFEE`. The business limit (e.g. 10,000 EUR) lives entirely in the PFCG role, not in code. See [Pitfall 6](#6-authorize-a-value-range-not-a-hardcoded-limit) for why this matters.
 
-No data-model changes are required for `BookingFeeForEdit`: `Z000_R_TRAVEL_AU` and its draft counterpart `Z000_R_TRAVEL_D_AU` already declare it alongside `BookingFee`, both with `@Semantics.amount.currencyCode: 'CurrencyCode'`. The required work is to control when its value may be copied to `BookingFee`.
+No data-model changes are required for `BookingFeeForEdit`: `ZAU_R_TRAVEL000` and its draft counterpart `ZAU_R_TRAVEL_D000` already declare it alongside `BookingFee`, both with `@Semantics.amount.currencyCode: 'CurrencyCode'`. The required work is to control when its value may be copied to `BookingFee`.
 
 **2.1 BDEF: existing and required declarations**
 
-The starting BDEF already makes `BookingFee` readonly and triggers `copyBookingFeeForEdit`. Section 1.3 adds `authorization master ( global, instance )`. Add the `precheck` declaration for `create`/`update`, `field(features: instance)` for `AgencyUUID` (required by section 3.1), and the `validateBookingFeeForEdit` validation.
+The starting BDEF already makes `BookingFee` readonly and triggers `copyBookingFeeForEdit`. Section 1.3 adds `authorization master ( global, instance )` and `strict ( 2 )`. Add the `precheck` declaration for `create`/`update`, `field(features: instance)` for `AgencyUUID` (required by section 3.1), and the `validateBookingFeeForEdit` validation.
 
-```diff
- field ( readonly )
-  UUID, TravelID, BookingFee, CountryCode, ... ;
+Replace the entire content of `ZAU_R_TRAVEL000.bdef` with the following. The Travel entity gains `strict ( 2 )`, the privileged-mode declarations, `authorization master`, `field ( features : instance )`, `create/update ( precheck )`, and `draft action Resume with additional implementation`. The Booking entity gains `authorization dependent by _Travel`.
 
- field ( mandatory ) AgencyUUID, CurrencyCode;
-
-+field ( features : instance ) AgencyUUID;
-+
- authorization master ( global, instance )
-
--create;
--update;
-+create ( precheck );
-+update ( precheck );
- delete;
-
- determination copyBookingFeeForEdit on modify { create; field BookingFeeForEdit; }
-+validation validateBookingFeeForEdit on save { create; field BookingFeeForEdit; }
 ```
+managed implementation in class ZAU_BP_R_TRAVEL000 unique;
+strict ( 2 );
+with draft;
+
+with privileged mode disabling TravelPrivileged;
+define authorization context TravelPrivileged
+  { '/DMO/R_AU'; '/DMO/U_AU'; '/DMO/TRVL'; }
+define own authorization context by privileged mode;
+
+define behavior for ZAU_R_TRAVEL000 alias Travel
+draft table ZAU_R_TRAVEL_D000
+etag master LocalLastChangedAt
+lock master total etag LastChangedAt
+authorization master ( global, instance )
+{
+  field ( readonly )
+   UUID,
+   TravelID,
+   BookingFee,
+   CountryCode,
+   LocalCreatedBy,
+   LocalCreatedAt,
+   LocalLastChangedBy,
+   LocalLastChangedAt,
+   LastChangedAt;
+
+  field ( numbering : managed ) UUID;
+
+  field ( mandatory ) AgencyUUID, CurrencyCode;
+
+  field ( features : instance ) AgencyUUID;
+
+  create ( precheck );
+  update ( precheck );
+  delete;
+
+  determination setTravelNumber on modify { create; }
+  determination deriveCountryCode on modify { create; field AgencyUUID; }
+  determination copyBookingFeeForEdit on modify { create; field BookingFeeForEdit; }
+
+  validation validateBookingFeeForEdit on save { create; field BookingFeeForEdit; }
+
+  draft action Activate optimized;
+  draft action Discard;
+  draft action Edit;
+  draft action Resume with additional implementation;
+  draft determine action Prepare;
+
+  association _Booking { create; with draft; }
+}
+
+define behavior for ZAU_R_BOOKING000 alias Booking
+draft table ZAU_R_BOOKING_D000
+etag dependent by _Travel
+lock dependent by _Travel
+authorization dependent by _Travel
+{
+  field ( readonly ) UUID, ParentUUID, BookingStatus;
+
+  field ( numbering : managed ) UUID;
+
+  update;
+  delete;
+
+  action bookBooking result [1] $self;
+  action cancelBooking result [1] $self;
+
+  determination setInitialBookingStatus on modify { create; }
+
+  association _Travel { with draft; }
+}
+```
+
+> [!NOTE]
+> The `with privileged mode disabling TravelPrivileged` block is needed for section 3.2 (the `assignToTravel` cross-BO action). You can add it now along with the other changes, or add it when you reach section 3.2.1.
 
 Note that `TotalPrice` is deliberately **not** in the readonly list: end users can set it directly; only `BookingFee` is derived and protected.
 
+> [!TIP]
+> After saving the BDEF changes, use the ADT quick-fix (**Ctrl+1**) on any "handler not implemented" error markers in the behavior pool to generate stubs for `precheck_create`, `precheck_update`, and `get_instance_features`. Add stub bodies (returning no failures) before activating, so the pool compiles cleanly while you work through the full implementations in section 3.1.2.
+
 **2.2 `Travel` behavior pool: extend the existing determination, add the validation and the authorization check**
 
-`copyBookingFeeForEdit` already exists in the template but copies unconditionally. Add the authorization gate:
+`copyBookingFeeForEdit` already exists in the template but copies unconditionally. Replace the method body with the version below, which adds the authorization gate before the `MODIFY`:
 
-```diff
- METHOD copyBookingFeeForEdit.
-   READ ENTITIES OF /dmo/r_travel_au IN LOCAL MODE
-     ENTITY Travel FIELDS ( BookingFeeForEdit ) WITH CORRESPONDING #( keys )
-     RESULT DATA(travels).
+```abap
+METHOD copyBookingFeeForEdit.
+  READ ENTITIES OF ZAU_R_TRAVEL000 IN LOCAL MODE
+    ENTITY Travel FIELDS ( BookingFeeForEdit ) WITH CORRESPONDING #( keys )
+    RESULT DATA(travels).
 
-   DELETE travels WHERE BookingFeeForEdit IS INITIAL.
-+  LOOP AT travels ASSIGNING FIELD-SYMBOL(<travel>).
-+    IF is_booking_fee_authorized( <travel>-BookingFeeForEdit ) = abap_false.
-+      DELETE travels.  " deletes the current loop entry (the line bound to <travel>)
-+    ENDIF.
-+  ENDLOOP.
-   IF travels IS INITIAL.
-     RETURN.
-   ENDIF.
+  DELETE travels WHERE BookingFeeForEdit IS INITIAL.
+  LOOP AT travels ASSIGNING FIELD-SYMBOL(<travel>).
+    IF is_booking_fee_authorized( <travel>-BookingFeeForEdit ) = abap_false.
+      DELETE travels.  " deletes the current loop entry (the line bound to <travel>)
+    ENDIF.
+  ENDLOOP.
+  IF travels IS INITIAL.
+    RETURN.
+  ENDIF.
 
-   MODIFY ENTITIES OF /dmo/r_travel_au IN LOCAL MODE
-     ENTITY Travel UPDATE FIELDS ( BookingFee )
-     WITH VALUE #( FOR travel IN travels
-                   ( %tky = travel-%tky BookingFee = travel-BookingFeeForEdit ) )
-     REPORTED DATA(update_reported).
- ENDMETHOD.
+  MODIFY ENTITIES OF ZAU_R_TRAVEL000 IN LOCAL MODE
+    ENTITY Travel UPDATE FIELDS ( BookingFee )
+    WITH VALUE #( FOR travel IN travels
+                  ( %tky = travel-%tky BookingFee = travel-BookingFeeForEdit ) )
+    REPORTED DATA(update_reported).
+ENDMETHOD.
 ```
 
 `validateBookingFeeForEdit` is a genuinely new method; declare it in the BDEF (section 2.1) and implement it from scratch.
 
-Also add the declaration and implementation for the two precheck handlers (required because section 2.1 adds `create ( precheck )` and `update ( precheck )`) and for `get_instance_features` (required because section 2.1 adds `field ( features : instance ) AgencyUUID`). These three handlers are not in the starting template. All share the same method signatures and use `read_agencies` / `is_country_authorized` from section 3.1.2; add stub implementations now and complete them when you reach section 3.1.2, or copy the finished versions from `/DMO/FLIGHT_AUTH` directly.
+Also add the declaration and implementation for the two precheck handlers (required because section 2.1 adds `create ( precheck )` and `update ( precheck )`) and for `get_instance_features` (required because section 2.1 adds `field ( features : instance ) AgencyUUID`). These three handlers are not in the starting template. All share the same method signatures and use `read_agencies` / `is_country_authorized` from section 3.1.2; add stub implementations now and complete them when you reach section 3.1.2, or copy the finished versions from `/DMO/FLGHT_11_AUTH` directly.
 
 Signatures:
 
 <details>
-<summary>Travel pool: <code>validateBookingFeeForEdit</code> signatures + implementation</summary>
+<summary><strong>🔵 Click to expand: Travel pool: <code>validateBookingFeeForEdit</code> signatures + implementation</strong></summary>
 
 ```abap
 CLASS lhc_Travel DEFINITION INHERITING FROM cl_abap_behavior_handler.
@@ -331,7 +451,7 @@ CLASS lhc_Travel IMPLEMENTATION.
   [...]
 
   METHOD validateBookingFeeForEdit.
-    READ ENTITIES OF /dmo/r_travel_au IN LOCAL MODE
+    READ ENTITIES OF ZAU_R_TRAVEL000 IN LOCAL MODE
       ENTITY Travel FIELDS ( BookingFeeForEdit ) WITH CORRESPONDING #( keys )
       RESULT DATA(travels).
 
@@ -364,27 +484,37 @@ ENDCLASS.
 
 The `%state_area` on both appended entries matters: it lets a later, passing validation run clear the earlier error for the same row instead of leaving a stale message behind.
 
-`is_booking_fee_authorized` converts the fee into the 16-digit key used by the authorization object, then lets `AUTHORITY-CHECK` evaluate the user's PFCG value range for activity `02`:
+Declare `is_booking_fee_authorized` in `lhc_Travel` and implement it. It converts the fee into the 16-digit key used by the authorization object, then lets `AUTHORITY-CHECK` evaluate the user's PFCG value range for activity `02`:
 
 ```abap
-METHOD is_booking_fee_authorized.
-  IF fee < 0.
-    RETURN.
-  ENDIF.
+CLASS lhc_Travel DEFINITION INHERITING FROM cl_abap_behavior_handler.
+  PRIVATE SECTION.
+    [...]
+    METHODS is_booking_fee_authorized
+      IMPORTING fee             TYPE /dmo/booking_fee
+      RETURNING VALUE(is_allowed) TYPE abap_bool.
+ENDCLASS.
 
-  DATA(fee_auth_key) = lcl_booking_fee_auth=>to_auth_key( fee ).
+CLASS lhc_Travel IMPLEMENTATION.
+  [...]
+  METHOD is_booking_fee_authorized.
+    IF fee < 0.
+      RETURN.
+    ENDIF.
 
-  AUTHORITY-CHECK OBJECT '/DMO/U_AU'
-    ID '/DMO/BFEE' FIELD fee_auth_key
-    ID 'ACTVT'     FIELD '02'.
-  is_allowed = xsdbool( sy-subrc = 0 ).
-ENDMETHOD.
+    DATA(fee_auth_key) = lcl_booking_fee_auth=>to_auth_key( fee ).
+
+    AUTHORITY-CHECK OBJECT '/DMO/U_AU'
+      ID '/DMO/BFEE' FIELD fee_auth_key
+      ID 'ACTVT'     FIELD '02'.
+    is_allowed = xsdbool( sy-subrc = 0 ).
+  ENDMETHOD.
 ```
 
-Add the local conversion helper from the reference implementation so the fee is formatted as the `/DMO/BFEE` authorization key expects:
+`lcl_booking_fee_auth` is a local helper class that must be declared **before** `lhc_Travel` in the pool source (local classes are resolved top-to-bottom at compile time). Add it at the top of the **CCIMP include** (the *Local Types* tab in the class editor), ahead of `lhc_Travel`:
 
 <details>
-<summary>Local helper: <code>lcl_booking_fee_auth</code> fee-to-authorization-key converter</summary>
+<summary><strong>🔵 Click to expand: Local helper: <code>lcl_booking_fee_auth</code> fee-to-authorization-key converter (declare before <code>lhc_Travel</code>)</strong></summary>
 
 ```abap
 CLASS lcl_booking_fee_auth DEFINITION FINAL.
@@ -420,7 +550,7 @@ Do not hardcode an excluded country. Reuse the existing `/DMO/TRVL` authorizatio
 
 **3.1.1 The restricted value-help view**
 
-`Z000_I_AGENCYVH_AU` already exists in your copy of `TEST_ZMO_6550`, with the same fields and annotations shown below, except `@AccessControl.authorizationCheck` currently reads `#NOT_REQUIRED`. Flip it to `#CHECK`, then add the DCL role, which is genuinely new. The value help enforces the restriction with `aspect pfcg_auth` against `/DMO/TRVL`/`/DMO/CNTRY`, using the same mechanism as section 1, not a literal `<> 'DE'`:
+`ZAU_I_AGENCYVH000` already exists in your copy of `ZDEVELOPER_000_AUTH`, with the same fields and annotations shown below, except `@AccessControl.authorizationCheck` currently reads `#NOT_REQUIRED`. Flip it to `#CHECK`, then add the DCL role, which is genuinely new. The value help enforces the restriction with `aspect pfcg_auth` against `/DMO/TRVL`/`/DMO/CNTRY`, using the same mechanism as section 1, not a literal `<> 'DE'`:
 
 ```
 @AccessControl.authorizationCheck: #CHECK
@@ -428,7 +558,7 @@ Do not hardcode an excluded country. Reuse the existing `/DMO/TRVL` authorizatio
 @Metadata.ignorePropagatedAnnotations: true
 @ObjectModel.resultSet.sizeCategory: #XS
 @Search.searchable: true
-define view entity Z<xx>_I_AGENCYVH_AU as select from Z<xx>_R_AGENCY_AU
+define view entity ZAU_I_AGENCYVH000 as select from ZAU_R_AGENCY000
 {
   @UI.hidden: true
   key AgencyUUID,
@@ -443,8 +573,8 @@ define view entity Z<xx>_I_AGENCYVH_AU as select from Z<xx>_R_AGENCY_AU
 ```
 @EndUserText.label: 'Read access Agency value help'
 @MappingRole: true
-define role Z<xx>_I_AGENCYVH_AU {
-  grant select on Z<xx>_I_AGENCYVH_AU
+define role ZAU_I_AGENCYVH000 {
+  grant select on ZAU_I_AGENCYVH000
     where (CountryCode) = aspect pfcg_auth( /DMO/TRVL, /DMO/CNTRY, ACTVT = '03' );
 }
 ```
@@ -474,7 +604,20 @@ CLASS lhc_Travel IMPLEMENTATION.
 ENDCLASS.
 ```
 
-Bind the value help `Z<xx>_I_AGENCYVH_AU` to `AgencyUUID` in the Travel projection. To determine an agency's country independently of value-help restrictions, `read_agencies` in the starting class selects directly from `Z<xx>_R_AGENCY_AU`. Add `WITH PRIVILEGED ACCESS` so that it can resolve all agency countries if a restriction is introduced on that entity or an upstream entity. Pass the result to `is_country_authorized`:
+Bind the value help `ZAU_I_AGENCYVH000` to `AgencyUUID` in the Travel projection view (`ZAU_C_TRAVEL000`) by adding `@Consumption.valueHelpDefinition` on the `AgencyUUID` field — this is a metadata annotation change only; the field is already projected. Open `ZAU_C_TRAVEL000` in ADT and replace the plain `AgencyUUID,` field projection with:
+
+```
+@Consumption.valueHelpDefinition: [ {
+  entity.name: 'ZAU_I_AGENCYVH000',
+  entity.element: 'AgencyUUID',
+  useForValidation: true
+} ]
+@ObjectModel.text.element: [ 'AgencyID' ]
+@UI.textArrangement: #TEXT_ONLY
+AgencyUUID,
+```
+
+To determine an agency's country independently of value-help restrictions, `read_agencies` in the starting class selects directly from `ZAU_R_AGENCY000`. Add `WITH PRIVILEGED ACCESS` so that it can resolve all agency countries if a restriction is introduced on that entity or an upstream entity. Pass the result to `is_country_authorized`:
 
 ```abap
 CLASS lhc_Travel DEFINITION INHERITING FROM cl_abap_behavior_handler.
@@ -490,26 +633,19 @@ CLASS lhc_Travel IMPLEMENTATION.
   [...]
 ```
 
-The declaration and the logic that removes duplicate Agency UUIDs already exist in the **`TEST_ZMO_6550` template pool** (your starting point). Only the `SELECT` statement requires `WITH PRIVILEGED ACCESS` — add that change to your copy; do not copy the whole method from the reference:
+Add `is_country_authorized` and `read_agencies` to the **CCIMP include** of `ZAU_BP_R_TRAVEL000` (the *Local Types* tab in the class editor). The `read_agencies` declaration and its deduplication logic already exist in the template; only the `SELECT` change below is needed.
 
-```diff
- METHOD read_agencies.
-   DATA(requested_agencies) = agency_uuids.
-   DELETE requested_agencies WHERE agencyuuid IS INITIAL.
-   SORT requested_agencies BY agencyuuid.
-   DELETE ADJACENT DUPLICATES FROM requested_agencies COMPARING agencyuuid.
-   IF requested_agencies IS INITIAL.
-     RETURN.
-   ENDIF.
+The declaration and the logic that removes duplicate Agency UUIDs already exist in the **`ZDEVELOPER_000_AUTH` starter package pool** (your starting point). Only the `SELECT` statement requires one change — add `WITH PRIVILEGED ACCESS`:
 
--  SELECT FROM /dmo/r_agency_au
-+  SELECT FROM /dmo/r_agency_au WITH PRIVILEGED ACCESS
-     FIELDS AgencyUUID, CountryCode
-     FOR ALL ENTRIES IN @requested_agencies
-     WHERE AgencyUUID = @requested_agencies-agencyuuid
-     INTO TABLE @agencies.
- ENDMETHOD.
+```abap
+  SELECT FROM ZAU_R_AGENCY000 WITH PRIVILEGED ACCESS
+    FIELDS AgencyUUID, CountryCode
+    FOR ALL ENTRIES IN @requested_agencies
+    WHERE AgencyUUID = @requested_agencies-agencyuuid
+    INTO TABLE @agencies.
 ```
+
+Replace the existing `SELECT FROM ZAU_R_AGENCY000` line in your pool with the line above.
 
 `ty_agency_lookups` is a `STANDARD TABLE WITH EMPTY KEY` for input, where duplicates are allowed. `ty_agencies` is a `SORTED TABLE WITH UNIQUE KEY agencyuuid` for output. See [Pitfall 5](#5-deduplicate-lookup-tables-built-from-parent-side-loops) for the reason for this distinction. Four call sites in the reference implementation use `read_agencies` and `is_country_authorized` together:
 
@@ -521,7 +657,7 @@ The declaration and the logic that removes duplicate Agency UUIDs already exist 
 `get_instance_authorizations` is shown in full because it also reports message `001`, which the prechecks use when the country authorization check fails:
 
 <details>
-<summary>Travel pool: <code>get_instance_authorizations</code> full implementation (country + delete gate)</summary>
+<summary><strong>🔵 Click to expand: Travel pool: <code>get_instance_authorizations</code> full implementation (country + delete gate)</strong></summary>
 
 ```abap
 CLASS lhc_Travel DEFINITION INHERITING FROM cl_abap_behavior_handler.
@@ -536,7 +672,7 @@ CLASS lhc_Travel IMPLEMENTATION.
   [...]
 
   METHOD get_instance_authorizations.
-    READ ENTITIES OF /dmo/r_travel_au IN LOCAL MODE
+    READ ENTITIES OF ZAU_R_TRAVEL000 IN LOCAL MODE
       ENTITY Travel FIELDS ( AgencyUUID ) WITH CORRESPONDING #( keys )
       RESULT DATA(travels).
 
@@ -593,7 +729,7 @@ Note `delete_authorization` layers a *second* check (`has_change_authorization( 
 `precheck_create` and `precheck_update` (the second call site) reject an agency from an unauthorized country before the record reaches the determination or persistence. A precheck appends directly to `failed` and `reported`; for the create case there is no key yet, so `%cid` (client-defined ID) is used instead of `%tky`:
 
 <details>
-<summary>Travel pool: <code>precheck_create</code> + <code>precheck_update</code> implementations</summary>
+<summary><strong>🔵 Click to expand: Travel pool: <code>precheck_create</code> + <code>precheck_update</code> implementations</strong></summary>
 
 ```abap
 CLASS lhc_Travel DEFINITION INHERITING FROM cl_abap_behavior_handler.
@@ -674,12 +810,12 @@ ENDCLASS.
 </details>
 
 > [!IMPORTANT]
-> The `create ( precheck )` and `update ( precheck )` declarations in section 2.1 **require** these handlers to be implemented. Omitting either one causes a runtime dump on the first create or update request, following the same pattern as [Pitfall 4](#4-get-global-authorization-is-mandatory-the-moment-its-declared). Note the signature: `FOR PRECHECK IMPORTING entities FOR CREATE Travel` (not `keys`; no `~operation` form).
+> The `create ( precheck )` and `update ( precheck )` declarations in section 2.1 **require** these handlers to be implemented. Omitting either one causes a runtime dump on the first create or update request, following the same pattern as [Pitfall 4](#4-get-global-authorization-is-mandatory-the-moment-its-declared).
 
 `get_instance_features` (the third call site) makes `AgencyUUID` read-only when the currently assigned agency is already from an unauthorized country. This prevents a user from swapping an out-of-authorization assignment for another one while still in the same edit session:
 
 <details>
-<summary>Travel pool: <code>get_instance_features</code> implementation (AgencyUUID read-only gate)</summary>
+<summary><strong>🔵 Click to expand: Travel pool: <code>get_instance_features</code> implementation (AgencyUUID read-only gate)</strong></summary>
 
 ```abap
 CLASS lhc_Travel DEFINITION INHERITING FROM cl_abap_behavior_handler.
@@ -694,7 +830,7 @@ CLASS lhc_Travel IMPLEMENTATION.
   [...]
 
   METHOD get_instance_features.
-    READ ENTITIES OF /dmo/r_travel_au IN LOCAL MODE
+    READ ENTITIES OF ZAU_R_TRAVEL000 IN LOCAL MODE
       ENTITY Travel FIELDS ( AgencyUUID ) WITH CORRESPONDING #( keys )
       RESULT DATA(travels).
 
@@ -729,7 +865,7 @@ Add `draft action Resume` to the Travel BDEF's behavior definition block (alongs
 ```
 
 <details>
-<summary>Travel pool: <code>resume</code> draft-action override (country re-check on resume)</summary>
+<summary><strong>🔵 Click to expand: Travel pool: <code>resume</code> draft-action override (country re-check on resume)</strong></summary>
 
 ```abap
 CLASS lhc_Travel DEFINITION INHERITING FROM cl_abap_behavior_handler.
@@ -744,7 +880,7 @@ CLASS lhc_Travel IMPLEMENTATION.
   [...]
 
   METHOD resume.
-    READ ENTITIES OF /dmo/r_travel_au IN LOCAL MODE
+    READ ENTITIES OF ZAU_R_TRAVEL000 IN LOCAL MODE
       ENTITY Travel FIELDS ( AgencyUUID ) WITH CORRESPONDING #( keys )
       RESULT DATA(travels).
 
@@ -785,10 +921,10 @@ ENDCLASS.
 
 **3.2.1 Opt Travel into privileged access**
 
-`Z<xx>_R_TRAVEL_AU`'s own BDEF needs three coordinated declarations: `define authorization context TravelPrivileged` names the authorization objects a privileged caller is allowed to bypass; `with privileged mode disabling TravelPrivileged` activates the mechanism, binding it to that named context; and `define own authorization context by privileged mode` is a security-governance declaration that enumerates the complete set of authorization objects this BO owns, so the framework can reason about what a privileged call actually bypasses:
+`ZAU_R_TRAVEL000`'s own BDEF needs three coordinated declarations: `define authorization context TravelPrivileged` names the authorization objects a privileged caller is allowed to bypass; `with privileged mode disabling TravelPrivileged` activates the mechanism, binding it to that named context; and `define own authorization context by privileged mode` is a security-governance declaration that enumerates the complete set of authorization objects this BO owns, so the framework can reason about what a privileged call actually bypasses:
 
 ```
-managed implementation in class z<xx>_bp_r_travel_au unique;
+managed implementation in class ZAU_BP_R_TRAVEL000 unique;
 strict ( 2 );
 with draft;
 
@@ -797,8 +933,8 @@ define authorization context TravelPrivileged
   { '/DMO/R_AU'; '/DMO/U_AU'; '/DMO/TRVL'; }
 define own authorization context by privileged mode;
 
-define behavior for Z<xx>_R_TRAVEL_AU alias Travel
-draft table Z<xx>_R_TRAVEL_D_AU
+define behavior for ZAU_R_TRAVEL000 alias Travel
+draft table ZAU_R_TRAVEL_D000
 ...
 authorization master ( global, instance )
 {
@@ -810,10 +946,10 @@ Without `with privileged mode disabling TravelPrivileged` and the context defini
 
 **3.2.2 The unrestricted projection, action parameter, and BDEF**
 
-`Z<xx>_C_AGENCY_AU_UI` is the root UI projection for `Agency`. It stays `#NOT_REQUIRED`, as Agency has no read restriction of its own (only the value help in section 3.1 filters by country). Neither it nor its base table entity `Z<xx>_R_AGENCY_AU` gets a DCL role.
+`ZAU_C_AGENCY_UI000` is the root UI projection for `Agency`. It stays `#NOT_REQUIRED`, as Agency has no read restriction of its own (only the value help in section 3.1 filters by country). Neither it nor its base table entity `ZAU_R_AGENCY000` gets a DCL role. **Both views already exist in your template package unchanged — no modifications are needed to them for this section.** They are shown here for orientation only.
 
 <details>
-<summary>Agency UI projection view: <code>Z_C_AGENCY_AU_UI</code></summary>
+<summary><strong>🔵 Click to expand: Agency UI projection view: <code>ZAU_C_AGENCY_UI000</code> (pre-existing, no changes needed)</strong></summary>
 
 ```
 @Metadata.allowExtensions: true
@@ -821,9 +957,9 @@ Without `with privileged mode disabling TravelPrivileged` and the context defini
 @EndUserText.label: 'Agency projection (UI)'
 @ObjectModel.semanticKey: [ 'AgencyID' ]
 @AccessControl.authorizationCheck: #NOT_REQUIRED
-define root view entity Z<xx>_C_AGENCY_AU_UI
+define root view entity ZAU_C_AGENCY_UI000
   provider contract TRANSACTIONAL_QUERY
-  as projection on Z<xx>_R_AGENCY_AU
+  as projection on ZAU_R_AGENCY000
 {
   key AgencyUUID,
       AgencyID,
@@ -841,14 +977,14 @@ define root view entity Z<xx>_C_AGENCY_AU_UI
 
 </details>
 
-Use a small abstract entity to hold the action's non-key input (the target Travel), with a value help so the UI offers a search:
+Use a small abstract entity to hold the action's non-key input (the target Travel), with a value help so the UI offers a search. Create it in ADT via **New → Other ABAP Repository Object → Core Data Services → Data Definition**, choose object type **Abstract Entity**, and name it `ZAU_A_ASSIGNAGENCY000`:
 
 ```
 @EndUserText.label: 'Assign agency action parameter'
-define abstract entity Z<xx>_A_ASSIGNAGENCY_AU
+define abstract entity ZAU_A_ASSIGNAGENCY000
 {
   @Consumption.valueHelpDefinition: [ {
-    entity.name: 'Z<xx>_C_TRAVEL_AU',
+    entity.name: 'ZAU_C_TRAVEL000',
     entity.element: 'TravelID',
     useForValidation: true
   } ]
@@ -856,14 +992,46 @@ define abstract entity Z<xx>_A_ASSIGNAGENCY_AU
 }
 ```
 
+The Agency base BDEF starts from a minimal template (only `lock master`, `etag`, and an empty behavior block — no `strict`, no `authorization master`, no CRUD operations). The following diff shows **everything** that must be added for section 3.2:
+
+```diff
+ managed implementation in class ZAU_BP_R_AGENCY000 unique;
++strict ( 2 );
+ 
+ define behavior for ZAU_R_AGENCY000 alias Agency
+ lock master
+ etag master LocalLastChangedAt
++authorization master ( global )
+ {
+   field ( readonly )
+    AgencyUUID,
+    LocalCreatedBy,
+    LocalCreatedAt,
+    LocalLastChangedBy,
+    LocalLastChangedAt;
+ 
++  field ( numbering : managed )
++   AgencyUUID;
++
++  create;
++  update;
++  delete;
++
++  action ( authorization : update ) assignToTravel parameter ZAU_A_ASSIGNAGENCY000 result [1] $self;
+ }
+```
+
+> [!TIP]
+> After adding `authorization master ( global )`, use **Ctrl+1** on the resulting error in the behavior pool to generate the `get_global_authorizations` stub.
+
 <details>
-<summary>Agency base BDEF: <code>Z_R_AGENCY_AU</code> with <code>assignToTravel</code> declaration</summary>
+<summary><strong>🔵 Click to expand: Agency base BDEF: <code>ZAU_R_AGENCY000</code> — full result after changes</strong></summary>
 
 ```
-managed implementation in class z<xx>_bp_r_agency_au unique;
+managed implementation in class ZAU_BP_R_AGENCY000 unique;
 strict ( 2 );
 
-define behavior for Z<xx>_R_AGENCY_AU alias Agency
+define behavior for ZAU_R_AGENCY000 alias Agency
 lock master
 etag master LocalLastChangedAt
 authorization master ( global )
@@ -882,7 +1050,7 @@ authorization master ( global )
   update;
   delete;
 
-  action ( authorization : update ) assignToTravel parameter Z<xx>_A_ASSIGNAGENCY_AU result [1] $self;
+  action ( authorization : update ) assignToTravel parameter ZAU_A_ASSIGNAGENCY000 result [1] $self;
 }
 ```
 
@@ -894,7 +1062,7 @@ The projection BDEF exposes the operations declared by the base BDEF. A pass-thr
 projection;
 strict ( 2 );
 
-define behavior for Z<xx>_C_AGENCY_AU_UI alias Agency
+define behavior for ZAU_C_AGENCY_UI000 alias Agency
 {
   use create; use update; use delete;
   use action assignToTravel;
@@ -906,7 +1074,7 @@ define behavior for Z<xx>_C_AGENCY_AU_UI alias Agency
 `lhc_Agency` implements two methods: a permissive `get_global_authorizations` handler (~6 lines, required the moment `authorization master ( global )` is declared (see [Pitfall 4](#4-get-global-authorization-is-mandatory-the-moment-its-declared))) and the `assignToTravel` action (~60 lines), which resolves the target Travel UUID, performs the privileged cross-BO write, forwards any error messages, and reads back the updated `Agency` record for the action result.
 
 <details>
-<summary>Full <code>lhc_Agency</code> class: <code>get_global_authorizations</code> + <code>assignToTravel</code></summary>
+<summary><strong>🔵 Click to expand: Full <code>lhc_Agency</code> class: <code>get_global_authorizations</code> + <code>assignToTravel</code></strong></summary>
 
 ```abap
 CLASS lhc_Agency DEFINITION INHERITING FROM cl_abap_behavior_handler.
@@ -933,14 +1101,14 @@ CLASS lhc_Agency IMPLEMENTATION.
   ENDMETHOD.
 
   METHOD assignToTravel.
-    READ ENTITIES OF Z<xx>_R_AGENCY_AU IN LOCAL MODE
+    READ ENTITIES OF ZAU_R_AGENCY000 IN LOCAL MODE
       ENTITY Agency FIELDS ( AgencyUUID ) WITH CORRESPONDING #( keys )
       RESULT DATA(agencies).
 
     LOOP AT keys INTO DATA(action_key).
-      DATA(agency_uuid) = VALUE #( agencies[ %tky = action_key-%tky ]-AgencyUUID OPTIONAL ).
+      DATA(agency_uuid) = VALUE #( agencies[ %tky = action_key-%tky ]-AgencyUUID OPTIONAL ). "#ATC: VALUE...OPTIONAL is intentional — handles not-found without exception
 
-      SELECT SINGLE FROM z<xx>_r_travel_au WITH PRIVILEGED ACCESS
+      SELECT SINGLE FROM ZAU_R_TRAVEL000 WITH PRIVILEGED ACCESS
         FIELDS UUID
         WHERE TravelID = @action_key-%param-TravelID
         INTO @DATA(target_uuid).
@@ -955,7 +1123,7 @@ CLASS lhc_Agency IMPLEMENTATION.
         CONTINUE.
       ENDIF.
 
-      MODIFY ENTITIES OF z<xx>_r_travel_au PRIVILEGED
+      MODIFY ENTITIES OF ZAU_R_TRAVEL000 PRIVILEGED
         ENTITY Travel
           UPDATE FIELDS ( AgencyUUID )
           WITH VALUE #( ( %tky-UUID = target_uuid
@@ -983,7 +1151,7 @@ CLASS lhc_Agency IMPLEMENTATION.
       ENDIF.
     ENDLOOP.
 
-    READ ENTITIES OF Z<xx>_R_AGENCY_AU IN LOCAL MODE
+    READ ENTITIES OF ZAU_R_AGENCY000 IN LOCAL MODE
       ENTITY Agency ALL FIELDS WITH CORRESPONDING #( keys )
       RESULT DATA(agencies_after).
 
@@ -999,13 +1167,13 @@ ENDCLASS.
 Because the write uses `WITH PRIVILEGED ACCESS` / `PRIVILEGED`, an Intern can assign an agency to a high-value or otherwise restricted Travel through this action. Travel read and fee restrictions do not apply by design. To restrict this behavior for a role, control `assignToTravel` with its `authorization : update` declaration on the Agency side, or do not enable the `TravelPrivileged` context on Travel.
 
 > [!IMPORTANT]
-> `Agency` needs its own `GET GLOBAL AUTHORIZATION` handler the moment its BDEF declares `authorization master ( global )`; see the callout at the end of section 1.3. In the reference build, the action itself worked fine, but the very first Agency list request crashed before it, because that handler was missing.
+> `Agency` needs its own `GET GLOBAL AUTHORIZATION` handler the moment its BDEF declares `authorization master ( global )`; see [Pitfall 4](#4-get-global-authorization-is-mandatory-the-moment-its-declared). In the reference build, the action itself worked fine, but the very first Agency list request crashed before it, because that handler was missing.
 
 ---
 
 ## Verify Your Implementation
 
-The PFCG roles `/DMO/AGENT_AU` and `/DMO/INTERN_AU` are pre-configured on XT7 with value ranges already filled in for `/DMO/BFEE` (Booking Fee limit) and `/DMO/CNTRY` (authorized countries). No PFCG configuration is required. To inspect the current ranges, open transaction `PFCG`, display each role, and navigate to the **Authorizations** tab.
+The PFCG roles `/DMO/AGENT_AU` and `/DMO/INTERN_AU` are pre-configured on AI3 with value ranges already filled in for `/DMO/BFEE` (Booking Fee limit) and `/DMO/CNTRY` (authorized countries). No PFCG configuration is required. To inspect the current ranges, open transaction `PFCG`, display each role, and navigate to the **Authorizations** tab.
 
 ### Sections 1–2: DCL, global authorization, fee validation
 
@@ -1068,15 +1236,15 @@ Using an authorization field that is not defined for the specified object causes
 
 #### 4. `GET GLOBAL AUTHORIZATION` is mandatory the moment it's declared
 
-*(referenced from [section 1.3](#ref-pitfall-4) and section 3.2)*
+*(referenced from [section 1.3](#ref-pitfall-4), [section 2.1](#21-bdef-existing-and-required-declarations), [section 3.1.2](#312-the-same-check-reused-in-the-travel-behavior-pool), and [section 3.2.3](#323-agency-behavior-pool-get-global-authorization-then-the-privileged-cross-bo-write))*
 
 Declaring `authorization master ( global )` (or `( global, instance )`) in the BDEF, without implementing the corresponding handler method, compiles and activates without error. It only dumps at runtime, on the first request that needs it (`CX_RAP_HANDLER_NOT_IMPLEMENTED`, message `RAP_RUNTIME006`). Add the handler (even a permissive stub) the moment you add the BDEF clause, not after the first Fiori Elements dump.
 
-This applies equally to `GET INSTANCE AUTHORIZATION` when `( global, instance )` is declared: the instance handler is called on every request that touches a specific record, and its absence also triggers `CX_RAP_HANDLER_NOT_IMPLEMENTED`. Section 1.3 shows a permissive stub for exactly this reason.
+This applies equally to `GET INSTANCE AUTHORIZATION` when `( global, instance )` is declared: the instance handler is called on every request that touches a specific record, and its absence also triggers `CX_RAP_HANDLER_NOT_IMPLEMENTED`. Section 1.3 shows a permissive stub for exactly this reason. The same applies to every other handler whose BDEF clause mandates an implementation: `GET INSTANCE FEATURES` (section 3.1.2), `PRECHECK` for create/update (section 3.1.2), and `GET GLOBAL AUTHORIZATION` for Agency (section 3.2.3).
 
 #### 5. Deduplicate lookup tables built from parent-side loops
 
-*(referenced from [section 3.1](#ref-pitfall-5))*
+*(referenced from [section 2.2](#22-travel-behavior-pool-extend-the-existing-determination-add-the-validation-and-the-authorization-check) and [section 3.1.2](#312-the-same-check-reused-in-the-travel-behavior-pool))*
 
 This is a general ABAP table key constraint that shows up acutely in authorization handlers because they typically process multiple instances in one call.
 
@@ -1089,3 +1257,13 @@ Building the input from `VALUE #( FOR row IN rows ( key = row-key ) )` produces 
 *(referenced from [section 2](#ref-pitfall-6))*
 
 `AUTHORITY-CHECK OBJECT ... ID 'FIELD' FIELD value` evaluates the value ranges assigned to that field in PFCG. For the Booking Fee limit, do not hardcode the amount in ABAP: convert the fee to the authorization-key format and let `AUTHORITY-CHECK` evaluate it with activity `02`. This makes the roles behave differently while the limit remains solely in PFCG.
+
+---
+
+## Feature Enhancement Ideas
+
+---
+
+## Feedback
+
+- We appreciate your feedback. See [Tell Us what You Think](https://github.tools.sap/ABAP-for-HANA-Programming-Model/CodeJam-2608/blob/main/README.md#tell-us-what-you-think).
