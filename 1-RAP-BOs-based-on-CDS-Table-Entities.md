@@ -28,7 +28,7 @@ The purpose of this guide is to provide you with the information needed to gener
 ### Further Reading
 
 - [Table Entities](https://help.sap.com/docs/abap-cloud/abap-rap/using-table-entities-as-active-persistence?locale=en-US&version=LATEST) — concept documentation on the SAP Help Portal in the _Learn_ section
-- [ABAP Data Models](https://help.sap.com/docs/abap-cloud/abap-data-models/table-entities?locale=en-US&version=LATEST) — overview of all CDS entity types and the data modeling framework
+- [ABAP Data Models](https://help.sap.com/docs/abap-cloud/abap-data-models/cds-objects?locale=en-US&version=LATEST) — overview of all CDS entity types and the data modeling framework
 - [CDS Access Control](https://help.sap.com/docs/ABAP_Cloud/aaae421481034feab3e71dd9e0f643bf/85cb9cf7c3eb442b82451a8294747785.html?locale=en-US&version=LATEST) — how to protect your data model with DCL roles
 - [CDS DDL — define table entity](https://help.sap.com/docs/abap-cloud/abap-keyword/abap-cds-table-entities?locale=en-US&version=latest) — full syntax reference in the ABAP Keyword Documentation
 ### Availability
