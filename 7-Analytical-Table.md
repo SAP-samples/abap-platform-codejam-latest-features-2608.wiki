@@ -53,7 +53,7 @@ This guide explains the steps required to...
    2.1. An interface view
 
       Based on your database table, create a CDS view that publishes all fields (interface view) from the database table. You can adhere to the following naming convention
-      for this artifact: `ZAT_I_TRVL###`. Adapt your code similar to the following:
+      for this artifact: `ZAN_I_TRVL###`. Adapt your code similar to the following:
       <details>
       <summary>Click to expand code</summary>
 
@@ -85,7 +85,7 @@ This guide explains the steps required to...
    2.2. A projection view
 
       Based on your interface view, create a projection view. You can adhere to the following naming convention
-      for this artifact: `ZAT_C_TRVL###`. Adapt your code similar to the following:
+      for this artifact: `ZAN_C_TRVL###`. Adapt your code similar to the following:
       <details>
       <summary>Click to expand code</summary>
 
@@ -123,7 +123,7 @@ This guide explains the steps required to...
 
    2.3. A metadata extension
 
-      Based on your projection view, create a metadata extension. You can adhere to the following naming convention for this artifact: `ZAT_C_TRVL###`.
+      Based on your projection view, create a metadata extension. You can adhere to the following naming convention for this artifact: `ZAN_C_TRVL###`.
       Adapt your code similar to the following:
       <details>
       <summary>Click to expand code</summary>
