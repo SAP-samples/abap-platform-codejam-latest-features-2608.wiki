@@ -3,7 +3,7 @@
 In the RAP world, the requirement to create a ABAP RAP Business Object is the very first step to start with. Among various existing helpers, now it is also possible to use an actual Custom Agent as your assistant for this step. The idea of this guide is to help you configure such an Agent through an iterative process: prompt the agent to perform a task, observe the result, and let the agent persist learned best practices in MD files. 
 Get your own experience and enjoy the development journey!
 
->#### :bulb:  Development Effort: **M**  :bulb:
+>#### 💡 Development Effort: **M**  💡
 
 
 ---
