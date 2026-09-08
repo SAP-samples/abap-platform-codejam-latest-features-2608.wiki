@@ -5,6 +5,7 @@ Get your own experience and enjoy the development journey!
 
 >#### :bulb:  Development Effort: **M**  :bulb:
 
+
 ---
 ##  Development Guide 
 
@@ -201,5 +202,3 @@ In general however, be aware that the performance with the Copilot in ADT Eclipe
 - We appreciate your feedback. See [Tell Us what You Think](./../blob/main/README.md#tell-us-what-you-think).
 
 ***
-
-
