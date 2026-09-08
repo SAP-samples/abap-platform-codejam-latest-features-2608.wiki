@@ -10,7 +10,7 @@ These Wiki pages provide you with walk-through tutorials for the latest RAP Feat
 | [Configure a Custom Copilot Agent](././4-Configure-a-Custom-Copilot-Agent) (2608) | First steps towards developing agentic workflows that support RAP development | M |
 | [Draft Scope](././5-Collaborative-Draft) (2508) | Implement a RAP BO that enables multiple users to work simultaneously on the same draft instance | S |
 | [Cross-BO with Draft Scope](././6-Draft-Scope) (2508) | Implement a cross-BO scenario ensuring draft consistency across multiple RAP BOs            | M |
-| [Analytical Table (Read-Only)](././wiki/7-Analytical-Table) (2511) | Implement a read-only BO with aggregated data visualization | M |
+| [Analytical Table (Read-Only)](././7-Analytical-Table) (2511) | Implement a read-only BO with aggregated data visualization | M |
 | [Recommendations](././8-Recommendations) (2602)  | Implement business AI in your RAP BO that suggests input values | L | 
 
 
