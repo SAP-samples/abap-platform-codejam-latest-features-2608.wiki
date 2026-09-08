@@ -4,7 +4,7 @@ This feature introduces **AI-driven enhancements to the RAP framework**, enablin
 
 ![image](images/rec_001_overview.gif)
 
->#### :bulb:  Development Effort: **L**  :bulb:
+>#### 💡  Development Effort: **L**  💡
 
 ### Further Reading
 
