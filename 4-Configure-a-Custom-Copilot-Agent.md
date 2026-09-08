@@ -42,10 +42,10 @@ It tells Copilot things like:
 >If the system connection has been established already, then continue with step 7
 
  1. In View Tab, open the Command Palette (Ctrl + Shift + P| Cmd + Shift + P).
- 2. Type ```ABAP: New Destination``` and select **"ABAP:New Destination..."**.
+ 2. Type ``` ABAP: New Destination ``` and select **"ABAP:New Destination..."**.
  3. Select HTTP as the connection type.
- 4. Enter the **system URL** of your ABAP Cloud system: ```https://b8443c56-ceb0-4a12-8f4b-d0a004bb2f72.abap.eu10.hana.ondemand.com```
- 5. Press **Enter**, then enter a short ID for this destination: ```AI3```
+ 4. Enter the **system URL** of your ABAP Cloud system: ``` https://b8443c56-ceb0-4a12-8f4b-d0a004bb2f72.abap.eu10.hana.ondemand.com ```
+ 5. Press **Enter**, then enter a short ID for this destination: ``` AI3 ```
  6. Press **Enter**. The connection is established.
  7. Open the Command Palette (Ctrl + Shift + P| Cmd + Shift + P).
  8. Type ```ABAP: Add Package as Package as Folder to Workspace...``` and select **"ABAP: Add Package as Package as Folder to Workspace..."**
