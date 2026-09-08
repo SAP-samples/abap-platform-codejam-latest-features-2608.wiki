@@ -34,7 +34,7 @@ This guide provides the steps required to:
 
 ### Reference Scenario
 
-If you get stuck or need a reference point, you may refer to this simple Reference Scenario showcasing the Recommendations feature: [simple Reference Scenario](https://adt.only.sap/bridge.html#adt://AI3/sap/bc/adt/packages/%2fdmo%2fflght_11_rec) in the package `/DMO/FLGHT_11_REC`.
+If you get stuck or need a reference point, you may refer to this simple Reference Scenario showcasing the Recommendations feature: [simple Reference Scenario](https://adt.only.sap/bridge.html#adt://AI3/sap/bc/adt/packages/%2fdmo%2fflght_11_rec) in the package `/DMO/FLGHT_13_REC`.
 
 ### 1. Generate a Draft-Enabled OData V4 UI Service
 
@@ -64,7 +64,7 @@ To add a value help definition for the "Destination" and "Accommodation" fields,
 **Field `Destination`**
 
 ```
-@Consumption.valueHelpDefinition: [{ entity: { name: '/dmo/c_dest_rec_h_11',
+@Consumption.valueHelpDefinition: [{ entity: { name: '/dmo/c_dest_rec_h_13',
                                                element: 'CountryName'
                                              }
                                   }]
@@ -74,7 +74,7 @@ To add a value help definition for the "Destination" and "Accommodation" fields,
 **Field `Accommodation`**
 
 ```
-@Consumption.valueHelpDefinition: [{ entity: { name: '/dmo/c_acc_rec_h_11',
+@Consumption.valueHelpDefinition: [{ entity: { name: '/dmo/c_acc_rec_h_13',
                                                element: 'AccName'
                                              }
                                   }]
