@@ -8,7 +8,7 @@ The purpose of this guide is to provide you with basic instructions on how to us
 
 For this task, you are provided with an already existing database table, since you will create a read-only business object and therefore can't create data on your own on the Fiori UI. Generally, the database table you want to use for your application is entirely up to you, but in order to experience the Analytical Table feature, it is necessary to have analytical data on which you can perform the analytical aggregations.
 
->#### :bulb:  Development Effort: **M**  :bulb:
+>#### 💡  Development Effort: **M**  💡
 
 ### Further Reading
 
