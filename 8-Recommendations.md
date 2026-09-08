@@ -30,7 +30,7 @@ This guide provides the steps required to:
 
 - Make sure to have an up-to-date version of the _ABAP Development Tools in Eclipse_ (ADT).
 - Know your participant number, so you can identify your development package in the ABAP System.
-- Access to the AI5 ABAP System in a SAP BTP ABAP environment: [AI3 ABAP System](https://b8443c56-ceb0-4a12-8f4b-d0a004bb2f72.abap.eu10.hana.ondemand.com/)
+- Access to the AI3 ABAP System in a SAP BTP ABAP environment: [AI3 ABAP System](https://adt.only.sap/bridge.html#adt://AI3?sap-adt-project-type=abap-http&sap-adt-project-instance-url=https://b8443c56-ceb0-4a12-8f4b-d0a004bb2f72.abap.eu10.hana.ondemand.com/&sap-adt-project-system-id=AI3)
 
 ### Reference Scenario
 
@@ -39,7 +39,7 @@ If you get stuck or need a reference point, you may refer to this simple Referen
 ### 1. Generate a Draft-Enabled OData V4 UI Service
 
 > [!IMPORTANT]  
-> For organization purposes, please use the pre-generated feature-specific package for Recommendations in AI5: `ZDEVELOPER_###_RECOMM`
+> For organization purposes, please use the pre-generated feature-specific package for Recommendations in AI3: `ZDEVELOPER_###_RECOMM`
 
 Generate your UI Service using the OData UI Service wizard. The goal is to:
 - generate a draft-enabled RAP BO,
