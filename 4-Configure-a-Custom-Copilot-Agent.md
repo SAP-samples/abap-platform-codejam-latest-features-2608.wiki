@@ -21,7 +21,7 @@ The goal is to:
 * Get familiar with the concept of configuring a Custom Agent in Copilot 
 * Use it continuously as your helping assistant when you need to build an ABAP RAP Business Object  
 
-### 1. Get familiar with Custom Agent in Copilot 
+## 1. Get familiar with Custom Agent in Copilot 
 A Custom Agent is a named Copilot Chat persona/workflow that you define in a markdown file, usually an .agent.md file.
 It tells Copilot things like:
 
@@ -52,7 +52,7 @@ It tells Copilot things like:
 10. Press Enter zu confirm.
 11. If there is a warning next to your added package, then right-click on it and select **"Log On to Destination..."**.
 
-### 3. Learn how to configure a Custom Copilot Agent 
+## 3. Learn how to configure a Custom Copilot Agent 
 The steps below show you how to configure a Custom Agent in Visual Studio Code. 
 
  1. Open GitHub Copilot Chat (Ctrl+Shift+I / Cmd+Shift+I).
@@ -68,7 +68,7 @@ Visual Studio Code opens automatically a new MD file (with the name you gave) fo
 >[!Note]
 >Once selected, Copilot will apply the Custom Agent instructions automatically to every prompt you give and the rules you gave in your MD file. 
 
-### 4. Initial adjustment of your Agent MD file
+## 4. Initial adjustment of your Agent MD file
  1. Enable the button Configure Tools by removing the '#' in front of tools. This allows you to always synchronize with Tools similarly as in the Copilot Chat. 
 
  <img width="1714" height="901" alt="ConfigureTools" src="https://github.tools.sap/user-attachments/assets/8812bd18-37a7-45ed-a5fb-c333fd76f99e" />
@@ -93,7 +93,7 @@ Replace `###` with your participant number in the Agent instructions above. You 
 
 You can certainly change your suffix also directly to the MD file. Save the MD file (Ctrl+S / Cmd+S).
 
-### 5. Create your RAP Business Object based on your initial instructions 
+## 5. Create your RAP Business Object based on your initial instructions 
 Now that you have some initial instructions to your Custom Agent, let us create our RAP Business Object. Here is a list of some prompts/rules you can start with: 
  
  1. Create your RAP Business Object
@@ -102,7 +102,8 @@ The Custom Agent will read your MD file and follow the current rules given. Name
  
  * Run ABAP Destinations-get list
 
-ℹ️ The following exercises screenshots show UIA as destination. Please keep in mind that your destination is AI3. 
+>[!Note]
+>The following exercises screenshots show UIA as destination. Please keep in mind that your destination is AI3. 
 
  <img width="1238" height="920" alt="1_ABAP_lisdestinations_allow" src="https://github.tools.sap/user-attachments/assets/2818e0fa-9bbf-480d-954d-b437b865c505" />
  
@@ -129,7 +130,7 @@ The Custom Agent will read your MD file and follow the current rules given. Name
 <img width="499" height="413" alt="image" src="https://github.tools.sap/user-attachments/assets/6c92e28c-7e5d-448b-853a-ed6de5097157" />
 
 
-### 6. Add a new field to your RAP Business Object
+## 6. Add a new field to your RAP Business Object
 
  1. In case you need to add a new field to your BO, this is easily achievable with the Custom Agent. Give the following prompt to the chat: `Add a new field named CustomAgent_Field of type char to my BO`. The Custom Agent will ask you for the allowance to add the field in the corresponding artifacts like below: 
 
@@ -148,7 +149,7 @@ The Custom Agent will read your MD file and follow the current rules given. Name
  <img width="1200" height="500" alt="PersistRuleAddedField" src="https://github.tools.sap/user-attachments/assets/e930fe9b-07f1-43d9-aacb-594b53104f56" />
 
 
-### 7. Add a determination to your Business Object. 
+## 7. Add a determination to your Business Object. 
 
  1. Continue to customize your Custom Agent by adding a determination for your Business Object. For instance, give the following prompt in the chat: 
 `Add a determination that sets the value of field CustomAgent_Field to 'SetByAgent' on modify.` Custom Agent will ask for your allowance and apply the change at your BDEF and Behavior Implementation Class as below: 
@@ -174,7 +175,7 @@ The Custom Agent will read your MD file and follow the current rules given. Name
  <img width="1000" height="600" alt="UI_DET" src="https://github.tools.sap/user-attachments/assets/3036d367-5f9a-41bd-abca-7e4badcd2888" />
 
 
-### 8. Be creative! 
+## 8. Be creative! 
 
 Your Agent should be your helping hand, so feel free to test exploratively, give various prompts and change the rules accordingly!
 Some other prompts/rules you can try: 
@@ -185,7 +186,7 @@ Some other prompts/rules you can try:
 
  * For each field add a validation that ensures that no field is initial
 
-### 9. OPTIONAL: Configure Custom Agent in ADT Eclipse 
+## 9. OPTIONAL: Configure Custom Agent in ADT Eclipse 
 
 The Custom Agent option is not enabled in SAP yet and therefore you cannot see Custom Agent in Copilot Chat in Eclipse. But, you can still create a Custom Agent via the Copilot in ADT. In order to ensure that Copilot follows the instruction that you want for your Agent, you need to click on Copilot Settings -> Custom Instructions and add your Instructions there. With this limitation you can have only one Agent for a project. Here are some helpful links for this: Copilot Instructions: [Copilot Instructions](https://docs.github.com/en/copilot/how-tos/copilot-on-github/customize-copilot/add-custom-instructions/add-repository-instructions?tool=eclipse) and [Eclipse Instructions](https://docs.github.com/en/copilot/how-tos/configure-custom-instructions-in-your-ide/add-repository-instructions-in-your-ide?tool=eclipse). 
 
@@ -193,8 +194,9 @@ In principle, the steps of giving prompts and persisting the rules should work. 
 
 In general however, be aware that the performance with the Copilot in ADT Eclipe is slower. Hence we highly recommend the Visual Studio Code Studio for Configuring a Custom Agent. 
 
+---
 
-### Feedback
+## Feedback
 
 - We appreciate your feedback. See [Tell Us what You Think](./../blob/main/README.md#tell-us-what-you-think).
 
