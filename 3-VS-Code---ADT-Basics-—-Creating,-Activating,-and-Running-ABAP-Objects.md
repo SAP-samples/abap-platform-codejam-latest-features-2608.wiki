@@ -38,7 +38,7 @@ This guide walks you through the four core ADT for VS Code mechanics you will us
 
 Every ABAP object type (CDS data definition, service definition, service binding, class, etc.) is created through the same VS Code dialog.
 
-> **Important:** All objects must be assigned to your development package (e.g. `ZDEVELOPER_VSC_###` — replace `###` with your participant number).
+> **Important:** All objects must be assigned to your development package (e.g. `ZDEVELOPER_###_VSC` — replace `###` with your participant number).
 
 1. Open the **Command Palette**:
    - Windows/Linux: `Ctrl+Shift+P` | macOS: `Cmd+Shift+P`

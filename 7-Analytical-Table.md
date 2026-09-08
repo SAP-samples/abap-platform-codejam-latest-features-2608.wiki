@@ -45,9 +45,9 @@ This guide explains the steps required to...
 ### 1. Create a Read-only Business Object Based on an Existing Database Table
 
 > [!IMPORTANT]  
-> For organization purposes, please use the pre-generated feature-specific package for Analytical Table in AI3: `ZDEVELOPER_ANA_###`
+> For organization purposes, please use the pre-generated feature-specific package for Analytical Table in AI3: `ZDEVELOPER_###_ANA`
 
-1. In your development package ZDEVELOPER_### in the ABAP system, find the already existing subpackage ZDEVELOPER_ANA_### with the database table ZATRVL_ANA### that was provided for you (### corresponds to your participant number).
+1. In your development package ZDEVELOPER_### in the ABAP system, find the already existing subpackage ZDEVELOPER_###_ANA with the database table ZATRVL_ANA### that was provided for you (### corresponds to your participant number).
 2. Based on this database table, create the following development objects for a read-only business object:
 
    2.1. An interface view

@@ -42,7 +42,7 @@ This guide provides links to official documentation on the SAP Help Portal, that
 ### 1. Generate a Draft-Enabled OData V4 UI Service
 
 > [!IMPORTANT]  
-> For organization purposes, please use the pre-generated feature-specific package for Collaborative Draft in AI3: `ZDEVELOPER_COLLDRAFT_###`
+> For organization purposes, please use the pre-generated feature-specific package for Collaborative Draft in AI3: `ZDEVELOPER_###_COLLDRAFT`
 
 The goal is to...
 - generate a draft-enabled RAP BO,
