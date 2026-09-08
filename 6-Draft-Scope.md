@@ -35,7 +35,7 @@ This guide provides links to official documentation on the SAP Help Portal, that
 
 ### Reference Scenario
 
-If you get stuck or need a reference point, you may always refer to this [simple Reference Scenario](https://811b8f03-fcbb-4aef-84ea-be223d95c35d.abap-web.eu10.hana.ondemand.com:443/sap/bc/adt/packages/%2fdmo%2fflight_xbo?version=active&sap-client=100) in the package `/DMO/FLIGHT_XBO`, showcasing the Draft Scope feature. Please do not modify these examples!
+If you get stuck or need a reference point, you may always refer to this [simple Reference Scenario](https://811b8f03-fcbb-4aef-84ea-be223d95c35d.abap-web.eu10.hana.ondemand.com:443/sap/bc/adt/packages/%2fdmo%2fflight_xbo?version=active&sap-client=100) in the package `/DMO/FLGHT_13_XBO`, showcasing the Draft Scope feature. Please do not modify these examples!
 
 ### 1. Generate two separate Business Objects
 
