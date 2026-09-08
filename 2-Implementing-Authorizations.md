@@ -59,7 +59,7 @@ sequenceDiagram
 
 ### Reference Scenario
 
-For reference, consult the completed implementation in package `/DMO/FLGHT_11_AUTH` on system AI3. Open it in ADT with **Navigate → Open ABAP Development Object** (Ctrl+Shift+A) and search for the object name, or use the direct URL: `adt://AI3/sap/bc/adt/packages/%2FDMO%2FFLGHT_11_AUTH`. Use it for reference only; do not modify it.
+For reference, consult the completed implementation in package `/DMO/FLGHT_13_AUTH` on system AI3. Open it in ADT with **Navigate → Open ABAP Development Object** (Ctrl+Shift+A) and search for the object name, or use the direct URL: `adt://AI3/sap/bc/adt/packages/%2FDMO%2FFLGHT_13_AUTH`. Use it for reference only; do not modify it.
 
 ---
 
@@ -425,7 +425,7 @@ ENDMETHOD.
 
 `validateBookingFeeForEdit` is a genuinely new method; declare it in the BDEF (section 2.1) and implement it from scratch.
 
-Also add the declaration and implementation for the two precheck handlers (required because section 2.1 adds `create ( precheck )` and `update ( precheck )`) and for `get_instance_features` (required because section 2.1 adds `field ( features : instance ) AgencyUUID`). These three handlers are not in the starting template. All share the same method signatures and use `read_agencies` / `is_country_authorized` from section 3.1.2; add stub implementations now and complete them when you reach section 3.1.2, or copy the finished versions from `/DMO/FLGHT_11_AUTH` directly.
+Also add the declaration and implementation for the two precheck handlers (required because section 2.1 adds `create ( precheck )` and `update ( precheck )`) and for `get_instance_features` (required because section 2.1 adds `field ( features : instance ) AgencyUUID`). These three handlers are not in the starting template. All share the same method signatures and use `read_agencies` / `is_country_authorized` from section 3.1.2; add stub implementations now and complete them when you reach section 3.1.2, or copy the finished versions from `/DMO/FLGHT_13_AUTH` directly.
 
 Signatures:
 
