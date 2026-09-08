@@ -19,7 +19,7 @@ This guide walks through a concrete authorization scenario on the Flight Referen
 - an **Agency value-help restriction**: users can view all Agencies, but when editing a Travel they can select only Agencies in PFCG-authorized countries
 - a cross-BO **"Assign to Travel"** action on `Agency` that deliberately runs in `PRIVILEGED` mode, bypassing Travel's own read/fee/country checks for this one administrative operation
 
->#### Development Effort: **L**
+>#### :bulb:  Development Effort: **L**  :bulb:
 
 ### Request Flow
 
