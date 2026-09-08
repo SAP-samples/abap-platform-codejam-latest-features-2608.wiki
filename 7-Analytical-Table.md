@@ -27,7 +27,7 @@ This feature is available for the following products:
 
 ### Reference Scenario
 
-If you get stuck or need a reference point, you may always refer to this [simple Reference Scenario](https://811b8f03-fcbb-4aef-84ea-be223d95c35d.abap-web.eu10.hana.ondemand.com:443/sap/bc/adt/packages/%2fdmo%2fflight_ana?version=active&sap-client=100) in the package `/DMO/FLIGHT_ANA`, showcasing the RAP Analytical Table feature.
+If you get stuck or need a reference point, you may always refer to this [simple Reference Scenario](https://811b8f03-fcbb-4aef-84ea-be223d95c35d.abap-web.eu10.hana.ondemand.com:443/sap/bc/adt/packages/%2fdmo%2fflight_ana?version=active&sap-client=100) in the package `/DMO/FLIGHT_13_ANA`, showcasing the RAP Analytical Table feature.
 
 ---
 ## Development Guide
