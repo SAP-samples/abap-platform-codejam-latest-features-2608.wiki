@@ -8,7 +8,7 @@ The purpose of the guide is provide you with basic information on how to include
 
 You will also be provided with some pointers and ideas on how to expand your BO and enhance it with additional functionality, while having the opportunity to raise questions and address feedback directly. 
 
->#### :bulb:  Development Effort: **S**  :bulb:
+>#### 💡  Development Effort: **S**  💡
 
 ### Further Reading
 
