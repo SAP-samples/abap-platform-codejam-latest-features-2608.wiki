@@ -35,7 +35,7 @@ This guide provides links to official documentation on the SAP Help Portal, that
 
 ### Prerequisites
 
-- Access to the [AI5 ABAP System](https://811b8f03-fcbb-4aef-84ea-be223d95c35d.abap-web.eu10.hana.ondemand.com/ui#Shell-home) in a SAP BTP ABAP environment
+- Access to the [AI3 ABAP System](https://adt.only.sap/bridge.html#adt://AI3?sap-adt-project-type=abap-http&sap-adt-project-instance-url=https://b8443c56-ceb0-4a12-8f4b-d0a004bb2f72.abap.eu10.hana.ondemand.com/&sap-adt-project-system-id=AI3) in a SAP BTP ABAP environment
 - Know your participant number, so you can identify your development package in the ABAP System
 - Make sure to have an up-to-date version of the _ABAP Development Tools in Eclipse_ (ADT)
 
