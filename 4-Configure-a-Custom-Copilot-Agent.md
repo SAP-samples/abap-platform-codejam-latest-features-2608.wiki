@@ -5,8 +5,7 @@ Get your own experience and enjoy the development journey!
 
 >#### :bulb:  Development Effort: **M**  :bulb:
 
-***
-
+---
 ##  Development Guide 
 
 ###  Prerequisites
