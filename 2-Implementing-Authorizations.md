@@ -84,7 +84,7 @@ The "Agent" role may read and change all Travels and Bookings. The "Intern" role
 
 **1.1 Wire the read side in DCL**
 
-PFCG roles `/DMO/AGENT_AU` (Agent read/write) and `/DMO/INTERN_AU` (Intern read-only) are pre-created for you. Both map to authorization objects that the DCL roles reference.
+PFCG roles `/DMO/AGENT_13` (Agent read/write) and `/DMO/INTERN_13` (Intern read-only) are pre-created for you. Both map to authorization objects that the DCL roles reference.
 
 > [!TIP]
 > You can display the roles in SAP GUI transaction `PFCG` and inspect their authorization objects in `SU21`; no role configuration is required.
@@ -106,7 +106,7 @@ where (<cds_element>) = aspect pfcg_auth( <authorization_object>, <auth_field>, 
 @MappingRole: true
 define role ZAU_R_TRAVEL000 {
   grant select on ZAU_R_TRAVEL000
-    where (TotalPrice) = aspect pfcg_auth( /DMO/R_AU, /DMO/TPRC, ACTVT = '03' );
+    where (TotalPrice) = aspect pfcg_auth( /DMO/R__13, /DMO/TP_13, ACTVT = '03' );
 }
 ```
 
@@ -119,7 +119,7 @@ define role ZAU_R_BOOKING000 {
   grant select on ZAU_R_BOOKING000
     where inheriting conditions from entity ZAU_R_TRAVEL000
             replacing { root with _Travel }
-          and (BookingStatus) = aspect pfcg_auth( /DMO/R_AU, /DMO/BSTTS, ACTVT = '03' );
+          and (BookingStatus) = aspect pfcg_auth( /DMO/R__13, /DMO/BS_13, ACTVT = '03' );
 }
 ```
 
@@ -266,8 +266,8 @@ CLASS lhc_Travel IMPLEMENTATION.
   ENDMETHOD.
 
   METHOD has_change_authorization.
-    AUTHORITY-CHECK OBJECT '/DMO/U_AU'
-      ID '/DMO/BFEE' DUMMY
+    AUTHORITY-CHECK OBJECT '/DMO/U__13'
+      ID '/DMO/BF_13' DUMMY
       ID 'ACTVT'      FIELD activity.
     is_allowed = xsdbool( sy-subrc = 0 ).
   ENDMETHOD.
@@ -301,7 +301,7 @@ This uses one method with one parameter (`activity`) for create and update/Edit 
 
 Do not validate directly against a client-editable persisted field. If `BookingFee` were editable, an unauthorized value could remain there until the save fails, and consumers outside the behavior layer could not determine whether it passed authorization. Use the shadow field `BookingFeeForEdit` for UI input instead — a transient field that accepts user input but is never written to the database directly; the determination copies it to `BookingFee` only after an authorization check, and the validation repeats the check on save to report an unauthorized value. Consequently, rejected values do not reach `BookingFee`.
 
-<a id="ref-pitfall-6"></a>The fee limit itself is **not** a hardcoded ABAP constant. Both the determination and validation call one shared helper, `is_booking_fee_authorized`, which converts the fee to the authorization key used by `/DMO/U_AU` and checks the PFCG value range for `/DMO/BFEE`. The business limit (e.g. 10,000 EUR) lives entirely in the PFCG role, not in code. See [Pitfall 6](#6-authorize-a-value-range-not-a-hardcoded-limit) for why this matters.
+<a id="ref-pitfall-6"></a>The fee limit itself is **not** a hardcoded ABAP constant. Both the determination and validation call one shared helper, `is_booking_fee_authorized`, which converts the fee to the authorization key used by `/DMO/U__13` and checks the PFCG value range for `/DMO/BF_13`. The business limit (e.g. 10,000 EUR) lives entirely in the PFCG role, not in code. See [Pitfall 6](#6-authorize-a-value-range-not-a-hardcoded-limit) for why this matters.
 
 No data-model changes are required for `BookingFeeForEdit`: `ZAU_R_TRAVEL000` and its draft counterpart `ZAU_R_TRAVEL_D000` already declare it alongside `BookingFee`, both with `@Semantics.amount.currencyCode: 'CurrencyCode'`. The required work is to control when its value may be copied to `BookingFee`.
 
@@ -318,7 +318,7 @@ with draft;
 
 with privileged mode disabling TravelPrivileged;
 define authorization context TravelPrivileged
-  { '/DMO/R_AU'; '/DMO/U_AU'; '/DMO/TRVL'; }
+  { '/DMO/R__13'; '/DMO/U__13'; '/DMO/TRVL'; }
 define own authorization context by privileged mode;
 
 define behavior for ZAU_R_TRAVEL000 alias Travel
@@ -502,8 +502,8 @@ CLASS lhc_Travel IMPLEMENTATION.
 
     DATA(fee_auth_key) = lcl_booking_fee_auth=>to_auth_key( fee ).
 
-    AUTHORITY-CHECK OBJECT '/DMO/U_AU'
-      ID '/DMO/BFEE' FIELD fee_auth_key
+    AUTHORITY-CHECK OBJECT '/DMO/U__13'
+      ID '/DMO/BF_13' FIELD fee_auth_key
       ID 'ACTVT'     FIELD '02'.
     is_allowed = xsdbool( sy-subrc = 0 ).
   ENDMETHOD.
@@ -538,7 +538,7 @@ ENDCLASS.
 </details>
 
 > [!TIP]
-> Do not hardcode the numeric limit (for example, 10,000) in ABAP. Define it as the value range of `/DMO/BFEE` in the PFCG role. This differentiates Agent and Intern without role-specific `IF`/`ELSE` logic.
+> Do not hardcode the numeric limit (for example, 10,000) in ABAP. Define it as the value range of `/DMO/BF_13` in the PFCG role. This differentiates Agent and Intern without role-specific `IF`/`ELSE` logic.
 
 ---
 
@@ -915,7 +915,7 @@ ENDCLASS.
 
 `Agency` is its own root entity, not a Travel child. Assigning one to a Travel is therefore a **cross-BO action**: an action on `Agency` that writes a field on `Travel`.
 
-<a id="ref-pitfall-3"></a>The reference implementation executes this cross-BO write in **`PRIVILEGED` mode**. Assigning an agency is an administrative operation that bypasses Travel read access (`/DMO/R_AU`), fee authorization (`/DMO/U_AU`), and country authorization (`/DMO/TRVL`) for this action. `IN LOCAL MODE` is restricted to a BO's own behavior pool and is not valid for cross-BO EML. `PRIVILEGED` is valid across BO boundaries only when the target entity explicitly enables it. See [Pitfall 3](#3-cross-bo-actions-must-not-run-in-local-mode-but-privileged-is-a-valid-alternative) for the distinction.
+<a id="ref-pitfall-3"></a>The reference implementation executes this cross-BO write in **`PRIVILEGED` mode**. Assigning an agency is an administrative operation that bypasses Travel read access (`/DMO/R__13`), fee authorization (`/DMO/U__13`), and country authorization (`/DMO/TRVL`) for this action. `IN LOCAL MODE` is restricted to a BO's own behavior pool and is not valid for cross-BO EML. `PRIVILEGED` is valid across BO boundaries only when the target entity explicitly enables it. See [Pitfall 3](#3-cross-bo-actions-must-not-run-in-local-mode-but-privileged-is-a-valid-alternative) for the distinction.
 
 **3.2.1 Opt Travel into privileged access**
 
@@ -928,7 +928,7 @@ with draft;
 
 with privileged mode disabling TravelPrivileged;
 define authorization context TravelPrivileged
-  { '/DMO/R_AU'; '/DMO/U_AU'; '/DMO/TRVL'; }
+  { '/DMO/R__13'; '/DMO/U__13'; '/DMO/TRVL'; }
 define own authorization context by privileged mode;
 
 define behavior for ZAU_R_TRAVEL000 alias Travel
@@ -1171,30 +1171,30 @@ Because the write uses `WITH PRIVILEGED ACCESS` / `PRIVILEGED`, an Intern can as
 
 ## Verify Your Implementation
 
-The PFCG roles `/DMO/AGENT_AU` and `/DMO/INTERN_AU` are pre-configured on AI3 with value ranges already filled in for `/DMO/BFEE` (Booking Fee limit) and `/DMO/CNTRY` (authorized countries). No PFCG configuration is required. To inspect the current ranges, open transaction `PFCG`, display each role, and navigate to the **Authorizations** tab.
+The PFCG roles `/DMO/AGENT_13` and `/DMO/INTERN_13` are pre-configured on AI3 with value ranges already filled in for `/DMO/BF_13` (Booking Fee limit) and `/DMO/CNTRY` (authorized countries). No PFCG configuration is required. To inspect the current ranges, open transaction `PFCG`, display each role, and navigate to the **Authorizations** tab.
 
 ### Sections 1–2: DCL, global authorization, fee validation
 
 | # | Log on with role | Action | Expected |
 | --- | --- | --- | --- |
-| 1 | `/DMO/INTERN_AU` | Open the Travel list | Only Travels within the authorized `TotalPrice` range appear |
-| 2 | `/DMO/INTERN_AU` | Attempt to create or edit a Travel | Create/Edit button absent or disabled; global auth denies `%create`/`%update` |
-| 3 | `/DMO/AGENT_AU` | Edit a Travel; set `BookingFeeForEdit` to a value within the PFCG `/DMO/BFEE` range | Save succeeds; `BookingFee` is updated |
-| 4 | `/DMO/AGENT_AU` | Set `BookingFeeForEdit` to a value above the PFCG range | Save blocked; field highlighted; message `002` shown |
+| 1 | `/DMO/INTERN_13` | Open the Travel list | Only Travels within the authorized `TotalPrice` range appear |
+| 2 | `/DMO/INTERN_13` | Attempt to create or edit a Travel | Create/Edit button absent or disabled; global auth denies `%create`/`%update` |
+| 3 | `/DMO/AGENT_13` | Edit a Travel; set `BookingFeeForEdit` to a value within the PFCG `/DMO/BF_13` range | Save succeeds; `BookingFee` is updated |
+| 4 | `/DMO/AGENT_13` | Set `BookingFeeForEdit` to a value above the PFCG range | Save blocked; field highlighted; message `002` shown |
 
 ### Section 3.1: Agency value-help restriction and instance authorization
 
 | # | Log on with role | Action | Expected |
 | --- | --- | --- | --- |
-| 5 | `/DMO/AGENT_AU` | Open the Agency value help on a Travel | Only agencies in PFCG-authorized countries appear |
-| 6 | `/DMO/AGENT_AU` | Assign an agency whose country is not in the PFCG range | Precheck blocks the update; message `001` shown |
-| 7 | `/DMO/AGENT_AU` | Open a Travel already assigned to an out-of-authorization agency | `AgencyUUID` field is read-only; message `001` shown |
+| 5 | `/DMO/AGENT_13` | Open the Agency value help on a Travel | Only agencies in PFCG-authorized countries appear |
+| 6 | `/DMO/AGENT_13` | Assign an agency whose country is not in the PFCG range | Precheck blocks the update; message `001` shown |
+| 7 | `/DMO/AGENT_13` | Open a Travel already assigned to an out-of-authorization agency | `AgencyUUID` field is read-only; message `001` shown |
 
 ### Section 3.2: Cross-BO action
 
 | # | Log on with role | Action | Expected |
 | --- | --- | --- | --- |
-| 8 | `/DMO/INTERN_AU` | Select an Agency; run "Assign to Travel" with a valid Travel ID | Assignment succeeds; `PRIVILEGED` mode bypasses Travel's own read and country restrictions |
+| 8 | `/DMO/INTERN_13` | Select an Agency; run "Assign to Travel" with a valid Travel ID | Assignment succeeds; `PRIVILEGED` mode bypasses Travel's own read and country restrictions |
 
 > [!NOTE]
 > **Why can an Intern call `assignToTravel`?** The action is declared with `authorization : update` on `Agency`. That check is answered by `lhc_Agency.get_global_authorizations`, which unconditionally returns `auth-allowed` for `%update` — so *any* logged-on user passes the gate. The Intern's lack of Travel write authorization is irrelevant here because the write goes via `PRIVILEGED` EML, which bypasses Travel's own authorization. If you want to restrict this action to Agents only, replace the permissive `get_global_authorizations` on Agency with a real authority check, or remove the `TravelPrivileged` context opt-in on the Travel side.
