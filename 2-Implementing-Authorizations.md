@@ -301,8 +301,6 @@ Because the BDEF now declares `authorization master ( global, instance )`, the f
 
 Section 3.1.2 replaces this stub with the full country-authorization logic.
 
----
-
 `get_global_authorizations` uses one shared helper method (`has_change_authorization`) with one parameter (`activity`) for create and update/Edit instead of near-duplicate checks. Delete is allowed globally here and is gated later by the instance-level country and activity `06` checks. Note `%action-Edit` is set alongside `%update`: entering edit mode on a draft-enabled BO is itself gated by the update check. This matters for UX: without the `%action-Edit` line, an Intern could click **Edit**, enter an edit session, and create a draft — only to have the save blocked later. Gating `%action-Edit` prevents that dead-end by hiding or disabling the Edit button for unauthorized users before they begin.
 
 > [!IMPORTANT]
