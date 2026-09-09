@@ -117,7 +117,7 @@ You need one access control for each draft table entity, for example:
 1. Open the generated draft table entity in ADT in Eclipse.
 2. Open the context menu on the draft table entity and choose **New Access Control**.
 3. Fill in the required fields:
-   - **Name**: use a meaningful DCL name for the draft entity, for example `ZI_TRAVEL_D_###`
+   - **Name**: use a meaningful DCL name for the draft entity, for example `ZTE_R_TRAVEL_D###`
    - **Description**: describe that the role protects the draft table entity
    - **Package**: use your feature package `ZDEVELOPER_###_TABENT`
    - **Transport Request**: select or create your transport request
@@ -131,9 +131,9 @@ The generated access control should follow this structure:
 ```dcl
 @EndUserText.label: 'Access control for draft travel'
 @MappingRole: true
-define role ZR_TRAVEL_D_### {
-  grant select on ZR_TRAVEL_D_###
-    where inheriting conditions from entity ZR_TRAVEL_### default true;
+define role ZTE_R_TRAVEL_D### {
+  grant select on ZTE_R_TRAVEL_D###
+    where inheriting conditions from entity ZTE_R_TRAVEL### default true;
 }
 ```
 
@@ -142,9 +142,9 @@ For a draft booking entity, use the same pattern:
 ```dcl
 @EndUserText.label: 'Access control for draft booking'
 @MappingRole: true
-define role ZR_BOOKING_D_### {
-  grant select on ZR_BOOKING_D_###
-    where inheriting conditions from entity ZI_BOOKING_### default true;
+define role ZTE_R_BOOKING_D### {
+  grant select on ZTE_R_BOOKING_D###
+    where inheriting conditions from entity ZTE_R_BOOKING### default true;
 }
 ```
 
@@ -158,7 +158,7 @@ You can also create the draft DCL artifacts directly in VS Code with your ABAP p
 2. Run **ABAP: Create ABAP Repository Object**.
 3. Select **Access Control** as the repository object type.
 4. Select the package `ZDEVELOPER_###_TABENT`.
-5. Enter the DCL object name for the draft table entity, for example `ZR_TRAVEL_D_###`.
+5. Enter the DCL object name for the draft table entity, for example `ZTE_R_TRAVEL_D###`.
 6. Enter a meaningful description. 
 7. Choose the CDS entity for which you want to create the access control. 
 
@@ -167,9 +167,9 @@ If the a template is generated adapt the syntax accordingly. If not implement th
 ```dcl
 @EndUserText.label: 'Access control for draft travel'
 @MappingRole: true
-define role ZR_TRAVEL_D_### {
-  grant select on ZR_TRAVEL_D_###
-    where inheriting conditions from entity ZR_TRAVEL_### default true;
+define role ZTE_R_TRAVEL_D### {
+  grant select on ZTE_R_TRAVEL_D###
+    where inheriting conditions from entity ZTE_R_TRAVEL### default true;
 }
 ```
 
@@ -178,9 +178,9 @@ Then create a second access control for the draft booking entity:
 ```dcl
 @EndUserText.label: 'Access control for draft booking'
 @MappingRole: true
-define role ZR_BOOKING_D_### {
-  grant select on ZR_BOOKING_D_###
-    where inheriting conditions from entity ZR_BOOKING_### default true;
+define role ZTE_R_BOOKING_D### {
+  grant select on ZTE_R_BOOKING_D###
+    where inheriting conditions from entity ZTE_R_BOOKING### default true;
 }
 ```
 
@@ -191,16 +191,16 @@ You can also let GitHub Copilot generate the DCL source for you.
 Open the draft table entity or an empty access control source in VS Code, then use a prompt like this:
 
 ```text
-Create a CDS access control role for the draft table entity ZR_TRAVEL_D_###.
-The role should grant select access on the draft table entity and inherit the access conditions from the active table entity ZR_TRAVEL_###.
+Create a CDS access control role for the draft table entity ZTE_R_TRAVEL_D###.
+The role should grant select access on the draft table entity and inherit the access conditions from the active table entity ZTE_R_TRAVEL###.
 Use @MappingRole: true and include a meaningful @EndUserText.label.
 ```
 
 For the booking draft entity, adapt the prompt:
 
 ```text
-Create a CDS access control role for the draft table entity ZR_BOOKING_D_###.
-The role should grant select access on the draft table entity and inherit the access conditions from the active table entity ZR_BOOKING_###.
+Create a CDS access control role for the draft table entity ZTE_R_BOOKING_D###.
+The role should grant select access on the draft table entity and inherit the access conditions from the active table entity ZTE_R_BOOKING###.
 Use @MappingRole: true and include a meaningful @EndUserText.label.
 ```
 
