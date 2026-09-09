@@ -85,9 +85,6 @@ The "Agent" role may read and change all Travels and Bookings. The "Intern" role
 
 PFCG roles `/DMO/AGENT_13` (Agent read/write) and `/DMO/INTERN_13` (Intern read-only) are pre-created for you. Both map to authorization objects that the DCL roles reference.
 
-> [!TIP]
-> You can display the roles in SAP GUI transaction `PFCG` and inspect their authorization objects in `SU21`; no role configuration is required.
-
 Create six DCL roles — one per exposed entity. In ADT, right-click your package and choose **New → Other ABAP Repository Object → Core Data Services → Access Control**. Name it after the entity it protects (e.g. `ZAU_R_TRAVEL000`); ADT fills in the `define role` skeleton automatically.
 
 The working syntax for `aspect pfcg_auth` in CDS DCL is:
