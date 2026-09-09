@@ -53,7 +53,7 @@ sequenceDiagram
 ### Further Reading
 
 - [Authorization Control](https://help.sap.com/docs/abap-cloud/abap-rap/authorization-control) on the SAP Help Portal: covers global, instance, and precheck authorization, and PFCG-based CDS read restrictions
-- [Instance Feature Control](https://help.sap.com/docs/abap-cloud/abap-rap/instance-feature-control) on the SAP Help Portal: read-only fields and dynamic field/operation control
+- [Feature Control](https://help.sap.com/docs/abap-cloud/abap-rap/feature-control) on the SAP Help Portal: static and dynamic control of fields and operations, including read-only fields and instance-based feature control
 - ABAP Keyword Documentation: `AUTHORITY-CHECK`, `GET GLOBAL AUTHORIZATION`, `GET INSTANCE AUTHORIZATION`, `PRECHECK`
 
 ### Reference Scenario
