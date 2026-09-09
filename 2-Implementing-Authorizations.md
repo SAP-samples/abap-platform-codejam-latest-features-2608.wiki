@@ -1,4 +1,4 @@
-## Feature Overview
+﻿## Feature Overview
 
 RAP Business Objects are unprotected by default. Every user who can reach the OData service can read and change every instance. Authorization closes that gap on three independent levels:
 
@@ -172,7 +172,7 @@ define role ZAU_R_BOOKING_D000 {
 ```
 
 <details>
-<summary><strong>?? Click to expand: What <code>replacing { root with _Travel }</code> is doing, and why the draft Booking role does not need it</strong></summary>
+<summary><strong>🔵 Click to expand: What <code>replacing { root with _Travel }</code> is doing, and why the draft Booking role does not need it</strong></summary>
 
 > [!TIP]
 > The Booking role does not repeat the Travel restriction; it reuses it with `inheriting conditions from entity`. But the Travel restriction is written from the Travel's point of view. To apply it to a Booking, DCL first has to navigate from the Booking up to its Travel, then check the Travel condition there:
@@ -230,7 +230,7 @@ authorization dependent by _Travel
 > The handler code lives in the behavior pool class's **CCIMP include** (the *Local Types* tab in the class editor). This is the standard location for all local handler classes in a RAP behavior pool.
 
 <details>
-<summary><strong>?? Click to expand: Travel pool: <code>get_global_authorizations</code> + <code>has_change_authorization</code></strong></summary>
+<summary><strong>🔵 Click to expand: Travel pool: <code>get_global_authorizations</code> + <code>has_change_authorization</code></strong></summary>
 
 ```abap
 CLASS lhc_Travel DEFINITION INHERITING FROM cl_abap_behavior_handler.
@@ -404,7 +404,7 @@ Both `copyBookingFeeForEdit` and `validateBookingFeeForEdit` call a shared helpe
 `lcl_booking_fee_auth` is a local helper class that must be declared **before** `lhc_Travel` in the pool source (local classes are resolved top-to-bottom at compile time). Add it at the top of the **CCIMP include** (the *Local Types* tab in the class editor), ahead of `lhc_Travel`:
 
 <details>
-<summary><strong>?? Click to expand: Local helper: <code>lcl_booking_fee_auth</code> fee-to-authorization-key converter (declare before <code>lhc_Travel</code>)</strong></summary>
+<summary><strong>🔵 Click to expand: Local helper: <code>lcl_booking_fee_auth</code> fee-to-authorization-key converter (declare before <code>lhc_Travel</code>)</strong></summary>
 
 ```abap
 CLASS lcl_booking_fee_auth DEFINITION FINAL.
@@ -494,7 +494,7 @@ Also add the declaration and implementation for the two precheck handlers (requi
 Signatures:
 
 <details>
-<summary><strong>?? Click to expand: Travel pool: <code>validateBookingFeeForEdit</code> signatures + implementation</strong></summary>
+<summary><strong>🔵 Click to expand: Travel pool: <code>validateBookingFeeForEdit</code> signatures + implementation</strong></summary>
 
 ```abap
 CLASS lhc_Travel DEFINITION INHERITING FROM cl_abap_behavior_handler.
@@ -663,7 +663,7 @@ Replace the existing `SELECT FROM ZAU_R_AGENCY000` line in your pool with the li
 `get_instance_authorizations` is shown in full because it also reports message `001`, which the prechecks use when the country authorization check fails:
 
 <details>
-<summary><strong>?? Click to expand: Travel pool: <code>get_instance_authorizations</code> full implementation (country + delete gate)</strong></summary>
+<summary><strong>🔵 Click to expand: Travel pool: <code>get_instance_authorizations</code> full implementation (country + delete gate)</strong></summary>
 
 ```abap
 CLASS lhc_Travel DEFINITION INHERITING FROM cl_abap_behavior_handler.
@@ -735,7 +735,7 @@ Note `delete_authorization` layers a *second* check (`has_change_authorization( 
 `precheck_create` and `precheck_update` (the second call site) reject an agency from an unauthorized country before the record reaches the determination or persistence. A precheck appends directly to `failed` and `reported`; for the create case there is no key yet, so `%cid` (client-defined ID) is used instead of `%tky`:
 
 <details>
-<summary><strong>?? Click to expand: Travel pool: <code>precheck_create</code> + <code>precheck_update</code> implementations</strong></summary>
+<summary><strong>🔵 Click to expand: Travel pool: <code>precheck_create</code> + <code>precheck_update</code> implementations</strong></summary>
 
 ```abap
 CLASS lhc_Travel DEFINITION INHERITING FROM cl_abap_behavior_handler.
@@ -821,7 +821,7 @@ ENDCLASS.
 `get_instance_features` (the third call site) makes `AgencyUUID` read-only when the currently assigned agency is already from an unauthorized country. This prevents a user from swapping an out-of-authorization assignment for another one while still in the same edit session:
 
 <details>
-<summary><strong>?? Click to expand: Travel pool: <code>get_instance_features</code> implementation (AgencyUUID read-only gate)</strong></summary>
+<summary><strong>🔵 Click to expand: Travel pool: <code>get_instance_features</code> implementation (AgencyUUID read-only gate)</strong></summary>
 
 ```abap
 CLASS lhc_Travel DEFINITION INHERITING FROM cl_abap_behavior_handler.
@@ -871,7 +871,7 @@ Add `draft action Resume` to the Travel BDEF's behavior definition block (alongs
 ```
 
 <details>
-<summary><strong>?? Click to expand: Travel pool: <code>resume</code> draft-action override (country re-check on resume)</strong></summary>
+<summary><strong>🔵 Click to expand: Travel pool: <code>resume</code> draft-action override (country re-check on resume)</strong></summary>
 
 ```abap
 CLASS lhc_Travel DEFINITION INHERITING FROM cl_abap_behavior_handler.
@@ -952,10 +952,10 @@ Without `with privileged mode disabling TravelPrivileged` and the context defini
 
 **3.2.2 The unrestricted projection, action parameter, and BDEF**
 
-`ZAU_C_AGENCY_UI000` is the root UI projection for `Agency`. It stays `#NOT_REQUIRED`, as Agency has no read restriction of its own (only the value help in section 3.1 filters by country). Neither it nor its base table entity `ZAU_R_AGENCY000` gets a DCL role. **Both views already exist in your template package unchanged � no modifications are needed to them for this section.** They are shown here for orientation only.
+`ZAU_C_AGENCY_UI000` is the root UI projection for `Agency`. It stays `#NOT_REQUIRED`, as Agency has no read restriction of its own (only the value help in section 3.1 filters by country). Neither it nor its base table entity `ZAU_R_AGENCY000` gets a DCL role. **Both views already exist in your template package unchanged — no modifications are needed to them for this section.** They are shown here for orientation only.
 
 <details>
-<summary><strong>?? Click to expand: Agency UI projection view: <code>ZAU_C_AGENCY_UI000</code> (pre-existing, no changes needed)</strong></summary>
+<summary><strong>🔵 Click to expand: Agency UI projection view: <code>ZAU_C_AGENCY_UI000</code> (pre-existing, no changes needed)</strong></summary>
 
 ```
 @Metadata.allowExtensions: true
@@ -1031,7 +1031,7 @@ The Agency base BDEF starts from a minimal template (only `lock master`, `etag`,
 > After adding `authorization master ( global )`, use **Ctrl+1** on the resulting error in the behavior pool to generate the `get_global_authorizations` stub.
 
 <details>
-<summary><strong>?? Click to expand: Agency base BDEF: <code>ZAU_R_AGENCY000</code> � full result after changes</strong></summary>
+<summary><strong>🔵 Click to expand: Agency base BDEF: <code>ZAU_R_AGENCY000</code> — full result after changes</strong></summary>
 
 ```
 managed implementation in class ZAU_BP_R_AGENCY000 unique;
@@ -1080,7 +1080,7 @@ define behavior for ZAU_C_AGENCY_UI000 alias Agency
 `lhc_Agency` implements two methods: a permissive `get_global_authorizations` handler (~6 lines, required the moment `authorization master ( global )` is declared (see [Pitfall 4](#4-get-global-authorization-is-mandatory-the-moment-its-declared))) and the `assignToTravel` action (~60 lines), which resolves the target Travel UUID, performs the privileged cross-BO write, forwards any error messages, and reads back the updated `Agency` record for the action result.
 
 <details>
-<summary><strong>?? Click to expand: Full <code>lhc_Agency</code> class: <code>get_global_authorizations</code> + <code>assignToTravel</code></strong></summary>
+<summary><strong>🔵 Click to expand: Full <code>lhc_Agency</code> class: <code>get_global_authorizations</code> + <code>assignToTravel</code></strong></summary>
 
 ```abap
 CLASS lhc_Agency DEFINITION INHERITING FROM cl_abap_behavior_handler.
