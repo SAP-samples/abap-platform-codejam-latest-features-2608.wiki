@@ -2,7 +2,7 @@
 
 RAP Business Objects are unprotected by default. Every user who can reach the OData service can read and change every instance. Authorization closes that gap on three independent levels:
 
-- **Global**: is this user allowed to use the BO at all (create/update/delete, via activity `01`/`02`/`06`)?
+ **Global**: is this user allowed to use the BO at all (create/update/delete, via activity `01`/`02`/`06`)?
 - **Instance**: is this user allowed to change *this particular* instance, based on a value in one of its fields (via activities `02` for update, `06` for delete)?
 - **Read**: which rows is this user even allowed to see (via activity `03`)? Enforced via DCL/CDS access control.
 
@@ -19,7 +19,7 @@ This guide walks through a concrete authorization scenario on the Flight Referen
 - an **Agency value-help restriction**: users can view all Agencies, but when editing a Travel they can select only Agencies in PFCG-authorized countries
 - a cross-BO **"Assign to Travel"** action on `Agency` that deliberately runs in `PRIVILEGED` mode, bypassing Travel's own read/fee/country checks for this one administrative operation
 
->#### 💡  Development Effort: **L**  💡
+>#### 💡  Development Effort: **XL**  💡
 
 ### Request Flow
 
@@ -52,9 +52,9 @@ sequenceDiagram
 
 ### Further Reading
 
-- [PFCG Authorizations for CDS-Based Access Control](https://help.sap.com/docs/abap-cloud/abap-rap/pfcg-authorizations-for-access-control?locale=en-US&version=LATEST) on the SAP Help Portal
-- [Authorization Concept for the RAP Business Object](https://help.sap.com/docs/abap-cloud/abap-rap/authorization-concept-for-business-object?locale=en-US&version=LATEST): covers global, instance, and precheck authorization
-- [Field Control](https://help.sap.com/docs/abap-cloud/abap-rap/field-control?locale=en-US&version=LATEST): covers read-only fields and instance feature control
+- [PFCG Authorizations for CDS-Based Access Control](https://help.sap.com/docs/abap-cloud/abap-rap/pfcg-authorizations-for-access-control) on the SAP Help Portal
+- [Authorization Concept for the RAP Business Object](https://help.sap.com/docs/abap-cloud/abap-rap/authorization-concept-for-business-object): covers global, instance, and precheck authorization
+- [Field Control](https://help.sap.com/docs/abap-cloud/abap-rap/field-control): covers read-only fields and instance feature control
 - ABAP Keyword Documentation: `AUTHORITY-CHECK`, `GET GLOBAL AUTHORIZATION`, `GET INSTANCE AUTHORIZATION`, `PRECHECK`
 
 ### Reference Scenario
