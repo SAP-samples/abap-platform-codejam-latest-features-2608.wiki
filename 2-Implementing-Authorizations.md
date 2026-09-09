@@ -55,7 +55,7 @@ sequenceDiagram
 - [Authorization Control](https://help.sap.com/docs/abap-cloud/abap-rap/authorization-control) on the SAP Help Portal: covers global, instance, and precheck authorization, and PFCG-based CDS read restrictions
 - [Feature Control](https://help.sap.com/docs/abap-cloud/abap-rap/feature-control) on the SAP Help Portal: static and dynamic control of fields and operations, including read-only fields and instance-based feature control
 - ABAP Keyword Documentation:
-  - [ABAP Authorizations](https://help.sap.com/docs/abap-cloud/abap-keyword/abap-authorizations): authorization fields, objects, profiles, and the `AUTHORITY-CHECK` statement
+  - [ABAP Authorizations](https://help.sap.com/docs/abap-cloud/abap-keyword/abap-authorizations): authorization fields, objects, and profiles.
   - [FOR GLOBAL AUTHORIZATION — RAP Handler Method](https://help.sap.com/docs/abap-cloud/abap-keyword/for-global-authorization-rap-handler-method): syntax and parameters for the `GET GLOBAL AUTHORIZATION` handler
   - [FOR INSTANCE AUTHORIZATION — RAP Handler Method](https://help.sap.com/docs/abap-cloud/abap-keyword/for-instance-authorization-authorization-rap-handler-method): syntax and parameters for the `GET INSTANCE AUTHORIZATION` handler
   - [RAP precheck](https://help.sap.com/docs/abap-cloud/abap-keyword/rap-precheck): BDEF notation and handler method for rejecting operations before they reach the transactional buffer
