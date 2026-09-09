@@ -214,7 +214,7 @@ Also add `authorization dependent by _Travel` to the Booking entity block (immed
 authorization dependent by _Travel
 ```
 
-The Booking entity header **inside the same `ZAU_R_TRAVEL000.bdef` file** should then read:
+The Booking entity header inside the BDEF `ZAU_R_TRAVEL000` should then read:
 
 ```
 define behavior for ZAU_R_BOOKING000 alias Booking
