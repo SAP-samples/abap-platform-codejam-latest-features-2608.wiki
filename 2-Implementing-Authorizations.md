@@ -52,7 +52,7 @@ sequenceDiagram
 
 ### Further Reading
 
-- [Authorization for RAP Business Objects](https://help.sap.com/docs/abap-cloud/abap-rap) on the SAP Help Portal (search "Authorization for RAP Business Objects"): covers global, instance, and precheck authorization, and PFCG-based CDS read restrictions
+- [ABAP RESTful Application Programming Model](https://help.sap.com/docs/abap-cloud/abap-rap) on the SAP Help Portal — use the left-hand navigation tree to find **Security → Authorization for RAP Business Objects** (covers global, instance, precheck authorization, and PFCG-based CDS read restrictions)
 - [Instance Feature Control](https://help.sap.com/docs/abap-cloud/abap-rap/instance-feature-control) on the SAP Help Portal: read-only fields and dynamic field/operation control
 - ABAP Keyword Documentation: `AUTHORITY-CHECK`, `GET GLOBAL AUTHORIZATION`, `GET INSTANCE AUTHORIZATION`, `PRECHECK`
 
