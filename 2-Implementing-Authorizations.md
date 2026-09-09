@@ -52,9 +52,8 @@ sequenceDiagram
 
 ### Further Reading
 
-- [PFCG Authorizations for CDS-Based Access Control](https://help.sap.com/docs/abap-cloud/abap-rap/pfcg-authorizations-for-access-control) on the SAP Help Portal
-- [Authorization Concept for the RAP Business Object](https://help.sap.com/docs/abap-cloud/abap-rap/authorization-concept-for-business-object): covers global, instance, and precheck authorization
-- [Field Control](https://help.sap.com/docs/abap-cloud/abap-rap/field-control): covers read-only fields and instance feature control
+- [Authorization for RAP Business Objects](https://help.sap.com/docs/abap-cloud/abap-rap) on the SAP Help Portal (search "Authorization for RAP Business Objects"): covers global, instance, and precheck authorization, and PFCG-based CDS read restrictions
+- [Instance Feature Control](https://help.sap.com/docs/abap-cloud/abap-rap/instance-feature-control) on the SAP Help Portal: read-only fields and dynamic field/operation control
 - ABAP Keyword Documentation: `AUTHORITY-CHECK`, `GET GLOBAL AUTHORIZATION`, `GET INSTANCE AUTHORIZATION`, `PRECHECK`
 
 ### Reference Scenario
