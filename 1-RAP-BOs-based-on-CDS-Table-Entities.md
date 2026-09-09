@@ -47,7 +47,7 @@ This guide provides links to official documentation on the SAP Help Portal, that
 
 ### Prerequisites
 
-- Access to the [TBD ABAP System](#) in a SAP BTP ABAP environment
+- Access to the [AI3 event system](https://b8443c56-ceb0-4a12-8f4b-d0a004bb2f72.abap.eu10.hana.ondemand.com/ui#Shell-home) in a SAP BTP ABAP environment
 - Know your participant number, so you can identify your development package in the ABAP system
 - Make sure to have an up-to-date version of the _ABAP Development Tools in Eclipse_ (ADT) **or** the _ABAP Development Tools in VS Code_ with a GitHub Copilot license
 
