@@ -281,6 +281,13 @@ ENDCLASS.
 
 </details>
 
+> [!NOTE]
+> **Two different authorization objects are in play here — this is intentional.**
+> - **`/DMO/R__13`** is the *read* authorization object. It is used in the DCL roles (section 1.1) to filter which rows the user can see (activity `03`).
+> - **`/DMO/U__13`** is the *change* authorization object. It is used in `has_change_authorization` to decide whether the user may create, update, or delete (activities `01`, `02`, `06`). `/DMO/BF_13` is passed as `DUMMY` here — the field value is irrelevant for a plain yes/no change check; only `ACTVT` matters.
+>
+> Using `/DMO/R__13` in `has_change_authorization` would be wrong: it would grant write access to anyone with read authorization.
+
 Because the BDEF now declares `authorization master ( global, instance )`, the framework also expects a `GET INSTANCE AUTHORIZATION` handler. The real implementation (country-based) arrives in section 3.1. Add this permissive stub now so sections 2 and 3.1 can be tested without a runtime dump:
 
 ```abap
