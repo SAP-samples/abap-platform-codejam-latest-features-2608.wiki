@@ -75,8 +75,6 @@ For reference, consult the completed implementation in package `/DMO/FLGHT_13_AU
 >
 > It also contains the `BookingFeeForEdit` shadow field, the `copyBookingFeeForEdit` determination, the `bookBooking`/`cancelBooking` actions, the unrestricted `ZAU_I_AGENCYVH000` value help, and the message class `/DMO/CM_FLIGHT_AU` (messages `001`, `002`) used by the handlers you add. Sections 2 and 3.1 identify the pre-built components and the required additions.
 
-> [!IMPORTANT]
-> Sections 1, 2, 3.1, and 3.2 below build on the same data model. Do sections 1–3.1 in order; section 3.2 needs a second, standalone root entity (`Agency`) and touches Travel from the outside, so build it last.
 
 ---
 
