@@ -8,7 +8,7 @@ RAP Business Objects are unprotected by default. Every user who can reach the OD
 
 A **precheck** adds a fourth, earlier gate: it can reject a create or update before the record ever reaches persistence.
 
-This guide walks through a concrete authorization scenario on the Flight Reference Scenario data model (`Travel` ? `Booking`, plus a standalone `Agency` reference entity). It covers:
+This guide walks through a concrete authorization scenario on the Flight Reference Scenario data model (`Travel` → `Booking`, plus a standalone `Agency` reference entity). It covers:
 
 - an **"Agent"** role that may read and change all Travels and Bookings
 - an **"Intern"** role that may read Travels and Bookings but never change them
@@ -66,7 +66,7 @@ sequenceDiagram
 
 ### Reference Scenario
 
-For reference, consult the completed implementation in package `/DMO/FLGHT_13_AUTH` on system AI3. Open it in ADT with **Navigate ? Open ABAP Development Object** (Ctrl+Shift+A) and search for the object name, or use the direct URL: `adt://AI3/sap/bc/adt/packages/%2FDMO%2FFLGHT_13_AUTH`. Use it for reference only; do not modify it.
+For reference, consult the completed implementation in package `/DMO/FLGHT_13_AUTH` on system AI3. Open it in ADT with **Navigate → Open ABAP Development Object** (Ctrl+Shift+A) and search for the object name, or use the direct URL: `adt://AI3/sap/bc/adt/packages/%2FDMO%2FFLGHT_13_AUTH`. Use it for reference only; do not modify it.
 
 ---
 
@@ -93,7 +93,7 @@ The "Agent" role may read and change all Travels and Bookings. The "Intern" role
 
 PFCG roles `/DMO/AGENT_13` (Agent read/write) and `/DMO/INTERN_13` (Intern read-only) are pre-created for you. Both map to authorization objects that the DCL roles reference.
 
-Create six DCL roles — one per exposed entity. In ADT, right-click your package and choose **New ? Other ABAP Repository Object ? Core Data Services ? Access Control**. Name it after the entity it protects (e.g. `ZAU_R_TRAVEL000`); ADT fills in the `define role` skeleton automatically.
+Create six DCL roles — one per exposed entity. In ADT, right-click your package and choose **New → Other ABAP Repository Object → Core Data Services → Access Control**. Name it after the entity it protects (e.g. `ZAU_R_TRAVEL000`); ADT fills in the `define role` skeleton automatically.
 
 The working syntax for `aspect pfcg_auth` in CDS DCL is:
 
@@ -983,7 +983,7 @@ define root view entity ZAU_C_AGENCY_UI000
 
 </details>
 
-Use a small abstract entity to hold the action's non-key input (the target Travel), with a value help so the UI offers a search. Create it in ADT via **New ? Other ABAP Repository Object ? Core Data Services ? Data Definition**, choose object type **Abstract Entity**, and name it `ZAU_A_ASSIGNAGENCY000`:
+Use a small abstract entity to hold the action's non-key input (the target Travel), with a value help so the UI offers a search. Create it in ADT via **New → Other ABAP Repository Object → Core Data Services → Data Definition**, choose object type **Abstract Entity**, and name it `ZAU_A_ASSIGNAGENCY000`:
 
 ```
 @EndUserText.label: 'Assign agency action parameter'
