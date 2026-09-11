@@ -96,10 +96,8 @@ You can certainly change your suffix also directly to the MD file. Save the MD f
 
 ## 5. Create your RAP Business Object based on your initial instructions 
 Now that you have some initial instructions to your Custom Agent, let us create our RAP Business Object. Here is a list of some prompts/rules you can start with: 
- 
- 1. Create your RAP Business Object
-Give the following prompt in your Copilot Chat: `Create a RAP managed Business Object with Table Entities.`
-The Custom Agent will read your MD file and follow the current rules given. Namely, it should create the artifacts at the package you specified and use the naming convention you defined. Before doing any change, it will show the steps and always inform and ask you for your allowance, like below:
+ 1. Give the following prompt in your Copilot Chat: `Create a RAP managed Business Object with Table Entities.`
+ The Custom Agent will read your MD file and follow the current rules given. Namely, it should create the artifacts at the package you specified and use   the naming convention you defined. Before doing any change, it will show the steps and always inform and ask you for your allowance, like below:
  
  * Run ABAP Destinations-get list
 
