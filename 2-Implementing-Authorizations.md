@@ -1196,15 +1196,18 @@ The PFCG roles `/DMO/AGENT_13` and `/DMO/INTERN_13` are pre-configured on AI3. N
 | `/DMO/AGENT_13` | `/DMO/R__13` | `/DMO/TP_13` | `*` (all values) | No TotalPrice filter |
 | `/DMO/AGENT_13` | `/DMO/R__13` | `/DMO/BS_13` | All values | No BookingStatus filter |
 | `/DMO/AGENT_13` | `/DMO/TRVL` | `ACTVT` | Display | May read agencies |
-| `/DMO/AGENT_13` | `/DMO/TRVL` | `/DMO/CNTRY` | All countries | No country filter on agency VH |
-| `/DMO/INTERN_13` | `/DMO/R__13` | `ACTVT` | `03` (read) | May read only |
-| `/DMO/INTERN_13` | `/DMO/R__13` | `/DMO/TP_13` | *organizer-defined price range* | Filtered Travel list |
+| `/DMO/AGENT_13` | `/DMO/TRVL` | `/DMO/CNTRY` | All countries except `DE` | Agency VH excludes Germany |
+| `/DMO/INTERN_13` | `/DMO/R__13` | `ACTVT` | Display | May read only |
+| `/DMO/INTERN_13` | `/DMO/R__13` | `/DMO/TP_13` | `0` – `10,000` | TotalPrice up to 10,000 |
+| `/DMO/INTERN_13` | `/DMO/R__13` | `/DMO/BS_13` | Booked, New | BookingStatus filter |
+| `/DMO/INTERN_13` | `/DMO/TRVL` | `ACTVT` | Display | May read agencies |
+| `/DMO/INTERN_13` | `/DMO/TRVL` | `/DMO/CNTRY` | All countries except `DE` | Agency VH excludes Germany |
 
 ### Sections 1—2: DCL, global authorization, fee validation
 
 | # | Log on with role | Action | Expected |
 | --- | --- | --- | --- |
-| 1 | `/DMO/INTERN_13` | Open the Travel list | Only Travels within the authorized `TotalPrice` range appear |
+| 1 | `/DMO/INTERN_13` | Open the Travel list | Only Travels with `TotalPrice` ≤ 10,000 appear |
 | 2 | `/DMO/INTERN_13` | Attempt to create or edit a Travel | Create/Edit button absent or disabled; global auth denies `%create`/`%update` |
 | 3 | `/DMO/AGENT_13` | Edit a Travel; set `BookingFeeForEdit` to a value ≤ 10,000 | Save succeeds; `BookingFee` is updated |
 | 4 | `/DMO/AGENT_13` | Set `BookingFeeForEdit` to a value > 10,000 | Save blocked; field highlighted; message `002` shown |
