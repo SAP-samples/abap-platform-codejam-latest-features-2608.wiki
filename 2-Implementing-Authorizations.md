@@ -1186,10 +1186,7 @@ Because the write uses `WITH PRIVILEGED ACCESS` / `PRIVILEGED`, an Intern can as
 
 ## Verify Your Implementation
 
-The PFCG roles `/DMO/AGENT_13` and `/DMO/INTERN_13` are pre-configured on AI3 with value ranges already filled in for `/DMO/BF_13` (Booking Fee limit), `/DMO/TP_13` (TotalPrice), and `/DMO/CNTRY` (authorized countries). No PFCG configuration is required — the organizer has set up the roles. The exact ranges are listed in the table below.
-
-> [!NOTE]
-> Participants on AI3 do not have access to transaction `PFCG` or `SU21`. The role contents are documented here for reference.
+The PFCG roles `/DMO/AGENT_13` and `/DMO/INTERN_13` are pre-configured on AI3. No PFCG configuration is required. The exact ranges are listed in the table below.
 
 | Role | Object | Field | Value | Meaning |
 | --- | --- | --- | --- | --- |
@@ -1202,9 +1199,6 @@ The PFCG roles `/DMO/AGENT_13` and `/DMO/INTERN_13` are pre-configured on AI3 wi
 | `/DMO/AGENT_13` | `/DMO/TRVL` | `/DMO/CNTRY` | All countries | No country filter on agency VH |
 | `/DMO/INTERN_13` | `/DMO/R__13` | `ACTVT` | `03` (read) | May read only |
 | `/DMO/INTERN_13` | `/DMO/R__13` | `/DMO/TP_13` | *organizer-defined price range* | Filtered Travel list |
-
-> [!TIP]
-> Ask your organizer for the exact TotalPrice range configured for `/DMO/INTERN_13`, or check the welcome handout.
 
 ### Sections 1—2: DCL, global authorization, fee validation
 
