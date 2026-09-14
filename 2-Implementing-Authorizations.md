@@ -1191,18 +1191,20 @@ The PFCG roles `/DMO/AGENT_13` and `/DMO/INTERN_13` are pre-configured on AI3 wi
 > [!NOTE]
 > Participants on AI3 do not have access to transaction `PFCG` or `SU21`. The role contents are documented here for reference.
 
-| Role | Object | Field | Value |
-| --- | --- | --- | --- |
-| `/DMO/AGENT_13` | `/DMO/U__13` | `ACTVT` | `01`, `02`, `06` (create, update, delete) |
-| `/DMO/AGENT_13` | `/DMO/U__13` | `/DMO/BF_13` | *organizer-defined fee limit* |
-| `/DMO/AGENT_13` | `/DMO/R__13` | `ACTVT` | `03` (read) |
-| `/DMO/AGENT_13` | `/DMO/R__13` | `/DMO/TP_13` | full range |
-| `/DMO/AGENT_13` | `/DMO/TRVL` | `/DMO/CNTRY` | *organizer-defined country list* |
-| `/DMO/INTERN_13` | `/DMO/R__13` | `ACTVT` | `03` (read) |
-| `/DMO/INTERN_13` | `/DMO/R__13` | `/DMO/TP_13` | *organizer-defined price range* |
+| Role | Object | Field | Value | Meaning |
+| --- | --- | --- | --- | --- |
+| `/DMO/AGENT_13` | `/DMO/U__13` | `ACTVT` | Create, Change, Display, Delete | May write |
+| `/DMO/AGENT_13` | `/DMO/U__13` | `/DMO/BF_13` | `0` – `10,000.00` | Max Booking Fee |
+| `/DMO/AGENT_13` | `/DMO/R__13` | `ACTVT` | Display | May read |
+| `/DMO/AGENT_13` | `/DMO/R__13` | `/DMO/TP_13` | `*` (all values) | No TotalPrice filter |
+| `/DMO/AGENT_13` | `/DMO/R__13` | `/DMO/BS_13` | All values | No BookingStatus filter |
+| `/DMO/AGENT_13` | `/DMO/TRVL` | `ACTVT` | Display | May read agencies |
+| `/DMO/AGENT_13` | `/DMO/TRVL` | `/DMO/CNTRY` | All countries | No country filter on agency VH |
+| `/DMO/INTERN_13` | `/DMO/R__13` | `ACTVT` | `03` (read) | May read only |
+| `/DMO/INTERN_13` | `/DMO/R__13` | `/DMO/TP_13` | *organizer-defined price range* | Filtered Travel list |
 
 > [!TIP]
-> Ask your organizer for the exact values, or check the welcome slide/handout provided at the start of the session.
+> Ask your organizer for the exact TotalPrice range configured for `/DMO/INTERN_13`, or check the welcome handout.
 
 ### Sections 1—2: DCL, global authorization, fee validation
 
@@ -1210,8 +1212,8 @@ The PFCG roles `/DMO/AGENT_13` and `/DMO/INTERN_13` are pre-configured on AI3 wi
 | --- | --- | --- | --- |
 | 1 | `/DMO/INTERN_13` | Open the Travel list | Only Travels within the authorized `TotalPrice` range appear |
 | 2 | `/DMO/INTERN_13` | Attempt to create or edit a Travel | Create/Edit button absent or disabled; global auth denies `%create`/`%update` |
-| 3 | `/DMO/AGENT_13` | Edit a Travel; set `BookingFeeForEdit` to a value within the PFCG `/DMO/BF_13` range | Save succeeds; `BookingFee` is updated |
-| 4 | `/DMO/AGENT_13` | Set `BookingFeeForEdit` to a value above the PFCG range | Save blocked; field highlighted; message `002` shown |
+| 3 | `/DMO/AGENT_13` | Edit a Travel; set `BookingFeeForEdit` to a value ≤ 10,000 | Save succeeds; `BookingFee` is updated |
+| 4 | `/DMO/AGENT_13` | Set `BookingFeeForEdit` to a value > 10,000 | Save blocked; field highlighted; message `002` shown |
 
 ### Section 3.1: Agency value-help restriction and instance authorization
 
