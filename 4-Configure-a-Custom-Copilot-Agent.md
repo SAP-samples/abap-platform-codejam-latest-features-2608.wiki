@@ -44,8 +44,8 @@ It tells Copilot things like:
  1. In View Tab, open the Command Palette (Ctrl + Shift + P| Cmd + Shift + P).
  2. Type ``` ABAP: New Destination ``` and select **"ABAP:New Destination..."**.
  3. Select HTTP as the connection type.
- 4. Enter the **system URL** of your ABAP Cloud system: ``` https://b8443c56-ceb0-4a12-8f4b-d0a004bb2f72.abap.eu10.hana.ondemand.com ```
- 5. Press **Enter**, then enter a short ID for this destination: ``` AI3 ```
+ 4. Enter the **system URL** of your ABAP Cloud system: ``` https://95dd9c04-b618-4e5c-beb1-be3d70277ded.abap.eu10.hana.ondemand.com ```
+ 5. Press **Enter**, then enter a short ID for this destination: ``` AI6 ```
  6. Press **Enter**. The connection is established.
  7. Open the Command Palette (Ctrl + Shift + P| Cmd + Shift + P).
  8. Type ```ABAP: Add Package as Package as Folder to Workspace...``` and select **"ABAP: Add Package as Package as Folder to Workspace..."**
@@ -102,7 +102,7 @@ Now that you have some initial instructions to your Custom Agent, let us create 
  * Run ABAP Destinations-get list
 
 >[!Note]
->The following exercises screenshots show UIA as destination. Please keep in mind that your destination is AI3. 
+>The following exercises screenshots show UIA as destination. Please keep in mind that your destination is AI6. 
 
  <img width="1238" height="920" alt="1_ABAP_lisdestinations_allow" src="https://github.tools.sap/user-attachments/assets/2818e0fa-9bbf-480d-954d-b437b865c505" />
  
@@ -120,7 +120,7 @@ Now that you have some initial instructions to your Custom Agent, let us create 
 
  <img width="997" height="834" alt="4_Allow_abap_generators" src="https://github.tools.sap/user-attachments/assets/2fb351d4-0bb2-492b-a983-a70c1b6b8258" />
 
- * Activation of objects: The generation of the RAP Business Object will take some seconds. After you allow the changes, as a result you should see a RAP managed Business Object created for you in your package in AI3. All your RAP Business Objects artifacts should be active. You just need to publish your Service Binding and activate it as the Copilot Chat suggests you. 
+ * Activation of objects: The generation of the RAP Business Object will take some seconds. After you allow the changes, as a result you should see a RAP managed Business Object created for you in your package in AI6. All your RAP Business Objects artifacts should be active. You just need to publish your Service Binding and activate it as the Copilot Chat suggests you. 
 
  <img width="982" height="457" alt="ActivationSuccessful" src="https://github.tools.sap/user-attachments/assets/54a8fa21-ba87-4056-ae01-e45f60e65737" />
 
