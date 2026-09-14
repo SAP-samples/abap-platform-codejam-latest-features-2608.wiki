@@ -89,6 +89,9 @@ For reference, consult the completed implementation in package `/DMO/FLGHT_13_AU
 
 The PFCG roles `/DMO/AGENT_13` and `/DMO/INTERN_13` are pre-configured on AI3. No PFCG configuration is required. These values drive the behavior you will implement and verify throughout the guide.
 
+<details>
+<summary><strong>🔵 Click to expand: Role contents — /DMO/AGENT_13 and /DMO/INTERN_13</strong></summary>
+
 | Role | Object | Field | Value | Meaning |
 | --- | --- | --- | --- | --- |
 | `/DMO/AGENT_13` | `/DMO/U__13` | `ACTVT` | Create, Change, Display, Delete | May write |
@@ -103,6 +106,8 @@ The PFCG roles `/DMO/AGENT_13` and `/DMO/INTERN_13` are pre-configured on AI3. N
 | `/DMO/INTERN_13` | `/DMO/R__13` | `/DMO/BS_13` | Booked, New | BookingStatus filter |
 | `/DMO/INTERN_13` | `/DMO/TRVL` | `ACTVT` | Display | May read agencies |
 | `/DMO/INTERN_13` | `/DMO/TRVL` | `/DMO/CNTRY` | All countries except `DE` | Agency VH excludes Germany |
+
+</details>
 
 ---
 
