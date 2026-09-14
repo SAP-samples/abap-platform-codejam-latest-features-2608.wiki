@@ -277,7 +277,8 @@ This guide explains the steps required to...
 
 As soon as you have created all your development objects, follow the steps in the following documentation in order to implement the RAP Analytical Table: [Developing Read-Only RAP Analytical Tables](https://help.sap.com/docs/abap-cloud/abap-rap/developing-read-only-rap-analytical-tables).
 
-
+> [!IMPORTANT]  
+> Please note that you can also use the available generator: /DMO/CL_DATA_GEN_TRAVEL_ANA for generating data for your BO.  
 
 
 ---
