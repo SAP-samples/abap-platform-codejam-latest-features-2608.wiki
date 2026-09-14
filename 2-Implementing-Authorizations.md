@@ -85,6 +85,27 @@ For reference, consult the completed implementation in package `/DMO/FLGHT_13_AU
 
 ---
 
+### PFCG Roles — Pre-configured Values
+
+The PFCG roles `/DMO/AGENT_13` and `/DMO/INTERN_13` are pre-configured on AI3. No PFCG configuration is required. These values drive the behavior you will implement and verify throughout the guide.
+
+| Role | Object | Field | Value | Meaning |
+| --- | --- | --- | --- | --- |
+| `/DMO/AGENT_13` | `/DMO/U__13` | `ACTVT` | Create, Change, Display, Delete | May write |
+| `/DMO/AGENT_13` | `/DMO/U__13` | `/DMO/BF_13` | `0` – `10,000.00` | Max Booking Fee |
+| `/DMO/AGENT_13` | `/DMO/R__13` | `ACTVT` | Display | May read |
+| `/DMO/AGENT_13` | `/DMO/R__13` | `/DMO/TP_13` | `*` (all values) | No TotalPrice filter |
+| `/DMO/AGENT_13` | `/DMO/R__13` | `/DMO/BS_13` | All values | No BookingStatus filter |
+| `/DMO/AGENT_13` | `/DMO/TRVL` | `ACTVT` | Display | May read agencies |
+| `/DMO/AGENT_13` | `/DMO/TRVL` | `/DMO/CNTRY` | All countries except `DE` | Agency VH excludes Germany |
+| `/DMO/INTERN_13` | `/DMO/R__13` | `ACTVT` | Display | May read only |
+| `/DMO/INTERN_13` | `/DMO/R__13` | `/DMO/TP_13` | `0` – `10,000` | TotalPrice up to 10,000 |
+| `/DMO/INTERN_13` | `/DMO/R__13` | `/DMO/BS_13` | Booked, New | BookingStatus filter |
+| `/DMO/INTERN_13` | `/DMO/TRVL` | `ACTVT` | Display | May read agencies |
+| `/DMO/INTERN_13` | `/DMO/TRVL` | `/DMO/CNTRY` | All countries except `DE` | Agency VH excludes Germany |
+
+---
+
 ### 1. Implement the "Intern" role with DCL using Travel and Booking
 
 The "Agent" role may read and change all Travels and Bookings. The "Intern" role may only **read** them, and only within a subset that the business decides via PFCG, not via hardcoded ABAP. Two authorization objects drive this contrast. DCL is what actually filters the OData query.
@@ -1186,22 +1207,7 @@ Because the write uses `WITH PRIVILEGED ACCESS` / `PRIVILEGED`, an Intern can as
 
 ## Verify Your Implementation
 
-The PFCG roles `/DMO/AGENT_13` and `/DMO/INTERN_13` are pre-configured on AI3. No PFCG configuration is required. The exact ranges are listed in the table below.
-
-| Role | Object | Field | Value | Meaning |
-| --- | --- | --- | --- | --- |
-| `/DMO/AGENT_13` | `/DMO/U__13` | `ACTVT` | Create, Change, Display, Delete | May write |
-| `/DMO/AGENT_13` | `/DMO/U__13` | `/DMO/BF_13` | `0` – `10,000.00` | Max Booking Fee |
-| `/DMO/AGENT_13` | `/DMO/R__13` | `ACTVT` | Display | May read |
-| `/DMO/AGENT_13` | `/DMO/R__13` | `/DMO/TP_13` | `*` (all values) | No TotalPrice filter |
-| `/DMO/AGENT_13` | `/DMO/R__13` | `/DMO/BS_13` | All values | No BookingStatus filter |
-| `/DMO/AGENT_13` | `/DMO/TRVL` | `ACTVT` | Display | May read agencies |
-| `/DMO/AGENT_13` | `/DMO/TRVL` | `/DMO/CNTRY` | All countries except `DE` | Agency VH excludes Germany |
-| `/DMO/INTERN_13` | `/DMO/R__13` | `ACTVT` | Display | May read only |
-| `/DMO/INTERN_13` | `/DMO/R__13` | `/DMO/TP_13` | `0` – `10,000` | TotalPrice up to 10,000 |
-| `/DMO/INTERN_13` | `/DMO/R__13` | `/DMO/BS_13` | Booked, New | BookingStatus filter |
-| `/DMO/INTERN_13` | `/DMO/TRVL` | `ACTVT` | Display | May read agencies |
-| `/DMO/INTERN_13` | `/DMO/TRVL` | `/DMO/CNTRY` | All countries except `DE` | Agency VH excludes Germany |
+The roles and value ranges are listed in the **PFCG Roles** table at the top of the Development Guide above.
 
 ### Sections 1—2: DCL, global authorization, fee validation
 
