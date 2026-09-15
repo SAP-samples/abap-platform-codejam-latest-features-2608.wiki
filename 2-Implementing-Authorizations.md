@@ -139,7 +139,7 @@ The working syntax for `aspect pfcg_auth` in CDS DCL is:
 where (<cds_element>) = aspect pfcg_auth( <authorization_object>, <auth_field>, ACTVT = '<activity>' );
 ```
 
-<a id="ref-pitfall-2"></a>The element list on the left maps positionally to the auth-field list inside `pfcg_auth(...)`: the first auth field named corresponds to the first CDS element, and so on. An auth field written as `FIELD = 'literal'` (like `ACTVT` here) is a fixed check, not a mapped one. See [Pitfall 2](#2-pfcg_auth-dcl-syntax-the-field-list-is-positional) if activation rejects a field with a "not part of object" error.
+<a id="ref-pitfall-2"></a>The `pfcg_auth(...)` call has a fixed structure: the **first argument is always the authorization object** (here `/DMO/R__13`) — it identifies which PFCG object to check, and is not counted in the positional mapping. What follows are **authorization fields**: these map left-to-right onto the CDS element list on the left of `=`. In this example `TotalPrice` maps to `/DMO/TP_13`. An auth field written as `FIELD = 'literal'` (like `ACTVT = '03'` here) is a fixed check, not a mapped one — it is also excluded from the positional count. See [Pitfall 2](#2-pfcg_auth-dcl-syntax-the-field-list-is-positional) if activation rejects a field with a "not part of object" error.
 
 `ZAU_R_TRAVEL###` (DCL role for the `Travel` table entity):
 
@@ -164,6 +164,30 @@ define role ZAU_R_BOOKING### {
           and (BookingStatus) = aspect pfcg_auth( /DMO/R__13, /DMO/BS_13, ACTVT = '03' );
 }
 ```
+
+<details>
+<summary><strong>🔵 Click to expand: What <code>replacing { root with _Travel }</code> is doing, and why the draft Booking role does not need it</strong></summary>
+
+> [!TIP]
+> The Booking role does not repeat the Travel restriction; it reuses it with `inheriting conditions from entity`. But the Travel restriction is written from the Travel's point of view. To apply it to a Booking, DCL first has to navigate from the Booking up to its Travel, then check the Travel condition there:
+>
+> ```
+> Booking  --(follow _Travel)-->  its Travel  --(apply the Travel restriction here)
+> ```
+>
+> `replacing { root with _Travel }` is how you name that navigation step in the *active* Booking role: "wherever the inherited condition refers to the root Travel, reach it by following the association `_Travel`."
+>
+> The role relies on the `_Travel` association declared in the active Booking entity:
+> - Active Booking `ZAU_R_BOOKING###`: `_Travel : association to parent ZAU_R_TRAVEL### on $projection.ParentUUID = _Travel.UUID`.
+>
+> The draft Booking role does not need its own `replacing` clause or `pfcg_auth` condition — those are already in the active Booking role it inherits from. But the runtime resolution still needs a `_Travel` association on the draft Booking entity, because inheriting a condition does not copy the navigation step: DCL still has to *follow* `_Travel` at evaluation time to reach the Travel restriction. The draft Booking entity therefore declares its own `_Travel` association, pointing at the draft Travel table entity:
+> - Draft Booking `ZAU_R_BOOKING_D###`: `_Travel : association to one ZAU_R_TRAVEL_D### on $projection.ParentUUID = _Travel.UUID`.
+>
+> This is the one thing the draft side must provide: the navigation target. The DCL restriction itself is fully covered by inheriting from the active Booking role. Inheriting from the active role also means the draft role stays automatically in sync whenever the active Booking role's conditions change.
+>
+> **If the `_Travel` association were missing or renamed in the active Booking entity,** the active Booking role would fail to activate, because `replacing { root with _Travel }` points at a navigation step that does not exist. Do not work around this by deleting the `replacing` clause from the active Booking role. The role would activate, but Bookings belonging to Travels the Intern is not allowed to see would become visible. Equally, if the `_Travel` association were missing from the **draft** Booking entity, the draft Booking role would activate (it has no `replacing` clause to check), but DCL could not follow the navigation chain at runtime and the inherited restriction would not be evaluated for draft instances.
+
+</details>
 
 Create one matching DCL role per exposed entity:
 
@@ -208,32 +232,6 @@ define role ZAU_R_BOOKING_D### {
     where inheriting conditions from entity ZAU_R_BOOKING###;
 }
 ```
-
-<details>
-<summary><strong>🔵 Click to expand: What <code>replacing { root with _Travel }</code> is doing, and why the draft Booking role does not need it</strong></summary>
-
-> [!TIP]
-> The Booking role does not repeat the Travel restriction; it reuses it with `inheriting conditions from entity`. But the Travel restriction is written from the Travel's point of view. To apply it to a Booking, DCL first has to navigate from the Booking up to its Travel, then check the Travel condition there:
->
-> ```
-> Booking  --(follow _Travel)-->  its Travel  --(apply the Travel restriction here)
-> ```
->
-> `replacing { root with _Travel }` is how you name that navigation step in the *active* Booking role: "wherever the inherited condition refers to the root Travel, reach it by following the association `_Travel`."
->
-> The role relies on the `_Travel` association declared in the active Booking entity:
-> - Active Booking `ZAU_R_BOOKING###`: `_Travel : association to parent ZAU_R_TRAVEL### on $projection.ParentUUID = _Travel.UUID`.
->
-> The draft Booking role does not need its own `replacing` clause or `pfcg_auth` condition — those are already in the active Booking role it inherits from. But the runtime resolution still needs a `_Travel` association on the draft Booking entity, because inheriting a condition does not copy the navigation step: DCL still has to *follow* `_Travel` at evaluation time to reach the Travel restriction. The draft Booking entity therefore declares its own `_Travel` association, pointing at the draft Travel table entity:
-> - Draft Booking `ZAU_R_BOOKING_D###`: `_Travel : association to one ZAU_R_TRAVEL_D### on $projection.ParentUUID = _Travel.UUID`.
->
-> This is the one thing the draft side must provide: the navigation target. The DCL restriction itself is fully covered by inheriting from the active Booking role. Inheriting from the active role also means the draft role stays automatically in sync whenever the active Booking role's conditions change.
->
-> **If the `_Travel` association were missing or renamed in the active Booking entity,** the active Booking role would fail to activate, because `replacing { root with _Travel }` points at a navigation step that does not exist. Do not work around this by deleting the `replacing` clause from the active Booking role. The role would activate, but Bookings belonging to Travels the Intern is not allowed to see would become visible. Equally, if the `_Travel` association were missing from the **draft** Booking entity, the draft Booking role would activate (it has no `replacing` clause to check), but DCL could not follow the navigation chain at runtime and the inherited restriction would not be evaluated for draft instances.
-
-</details>
-
-<br>
 
 #### 1.2 Activate the DCL check on every exposed entity
 
