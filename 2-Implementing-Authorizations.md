@@ -1,21 +1,20 @@
 ## Feature Overview
 
-RAP Business Objects are unprotected by default. Every user who can reach the OData service can read and change every instance. Authorization closes that gap on three independent levels:
+RAP Business Objects are unprotected by default. Every user who can reach the OData service can read and change every instance. Authorization closes that gap on four levels:
 
- **Global**: is this user allowed to use the BO at all (create/update/delete, via activity `01`/`02`/`06`)?
+- **Global**: is this user allowed to use the BO at all (create/update/delete, via activity `01`/`02`/`06`)?
 - **Instance**: is this user allowed to change *this particular* instance, based on a value in one of its fields (via activities `02` for update, `06` for delete)?
 - **Read**: which rows is this user even allowed to see (via activity `03`)? Enforced via DCL/CDS access control.
-
-A **precheck** adds a fourth, earlier gate: it can reject a create or update before the record ever reaches persistence.
+- **Precheck**: can reject a create or update before the record ever reaches persistence — an earlier, behavioral gate separate from the three authorization checks above.
 
 This guide walks through a concrete authorization scenario on the Flight Reference Scenario data model (`Travel` → `Booking`, plus a standalone `Agency` reference entity). It covers:
 
 - an **"Agent"** role that may read and change all Travels and Bookings
 - an **"Intern"** role that may read Travels and Bookings but never change them
-- a **Booking Fee limit**, driven by the PFCG value range rather than a hardcoded limit:
+- a **Booking Fee limit** — **Agent** may set any booking fee within their PFCG-authorized range (0–10,000); **Intern** is blocked from all writes by global authorization and never reaches this check. The limit is enforced through a shadow-field pattern rather than a hardcoded value, so the range can be adjusted in PFCG without touching the code:
   - the editable **shadow field** `BookingFeeForEdit` (a transient input field that holds user-entered data but is never persisted directly) holds the user input; persisted `BookingFee` remains protected
   - a determination copies an authorized shadow-field value to `BookingFee`
-  - a validation rejects an unauthorized value and reports an error to the user
+  - a validation rejects a value outside the Agent's PFCG range and reports an error to the user
 - an **Agency value-help restriction**: users can view all Agencies, but when editing a Travel they can select only Agencies in PFCG-authorized countries
 - a cross-BO **"Assign to Travel"** action on `Agency` that deliberately runs in `PRIVILEGED` mode, bypassing Travel's own read/fee/country checks for this one administrative operation
 
@@ -23,7 +22,7 @@ This guide walks through a concrete authorization scenario on the Flight Referen
 
 ### Request Flow
 
-Schematic overview of the request path; participant names are roles, not literal handler names (see the numbered sections below for the actual handler methods).
+Schematic overview of the request path.
 
 ```mermaid
 %%{init: {'theme': 'base', 'themeVariables': {'actorBkg': '#ffffff', 'actorBorder': '#202020', 'actorTextColor': '#202020', 'signalColor': '#303030', 'signalTextColor': '#202020', 'activationBkgColor': '#e5a11a', 'activationBorderColor': '#202020', 'labelBoxBkgColor': '#ffffff', 'labelBoxBorderColor': '#202020', 'labelTextColor': '#202020', 'loopTextColor': '#202020'}}}%%
