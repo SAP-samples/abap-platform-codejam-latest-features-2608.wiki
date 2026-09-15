@@ -278,7 +278,7 @@ This guide explains the steps required to...
 As soon as you have created all your development objects, follow the steps in the following documentation in order to implement the RAP Analytical Table: [Developing Read-Only RAP Analytical Tables](https://help.sap.com/docs/abap-cloud/abap-rap/developing-read-only-rap-analytical-tables).
 
 > [!IMPORTANT]  
-> Please note that you can use the available generator ZAN_CL_DATA_GEN### located in the corresponding package ZWORKSHOP_###_ANA for generating data to your Business Objects. Simply run the generator (F9). The console will show:
+> Please note that you can use the available generator ZAN_CL_DATA_GEN### located in the corresponding package ZWORKSHOP_###_ANA for generating data to your Business Object. Simply run the generator (F9). The console will show:
 _Generated 100 rows in zan_a_trvl###._
 
 ---
