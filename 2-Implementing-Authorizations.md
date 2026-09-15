@@ -7,7 +7,7 @@ RAP Business Objects are unprotected by default. Every user who can reach the OD
 - **Read**: which rows is this user even allowed to see (via activity `03`)? Enforced via DCL/CDS access control.
 - **Precheck**: can reject a create or update before the record ever reaches persistence — an earlier, behavioral gate separate from the three authorization checks above.
 
-**Implemented Restrictions**
+**Implementing Restrictions**
 
 This guide walks through a concrete authorization scenario on the Flight Reference Scenario data model (`Travel` → `Booking`, plus a standalone `Agency` reference entity). It covers:
 
