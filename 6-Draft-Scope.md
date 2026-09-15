@@ -29,13 +29,13 @@ This guide provides links to official documentation on the SAP Help Portal, that
 
 ### Prerequisites
 
-- Access to the [AI3 ABAP System](https://adt.only.sap/bridge.html#adt://AI3?sap-adt-project-type=abap-http&sap-adt-project-instance-url=https://b8443c56-ceb0-4a12-8f4b-d0a004bb2f72.abap.eu10.hana.ondemand.com/&sap-adt-project-system-id=AI3) in a SAP BTP ABAP environment
+- Access to the [AI6 ABAP System](https://adt.only.sap/bridge.html#adt://AI6?sap-adt-project-type=abap-http&sap-adt-project-instance-url=https://95dd9c04-b618-4e5c-beb1-be3d70277ded.abap-web.eu10.hana.ondemand.com/&sap-adt-project-system-id=AI6) in a SAP BTP ABAP environment
 - Know your participant number, so you can identify your development package in the ABAP System
 - Make sure to have an up-to-date version of the _ABAP Development Tools in Eclipse_ (ADT)
 
 ### Reference Scenario
 
-If you get stuck or need a reference point, you may always refer to this [simple Reference Scenario](https://811b8f03-fcbb-4aef-84ea-be223d95c35d.abap-web.eu10.hana.ondemand.com:443/sap/bc/adt/packages/%2fdmo%2fflight_xbo?version=active&sap-client=100) in the package `/DMO/FLGHT_13_XBO`, showcasing the Draft Scope feature. Please do not modify these examples!
+If you get stuck or need a reference point, you may always refer to this [simple Reference Scenario](https://95dd9c04-b618-4e5c-beb1-be3d70277ded.abap-web.eu10.hana.ondemand.com:443/sap/bc/adt/packages/%2fdmo%2fflight_xbo?version=active&sap-client=100) in the package `/DMO/FLIGHT_XBO`, showcasing the Draft Scope feature. Please do not modify these examples!
 
 ### 1. Generate two separate Business Objects
 

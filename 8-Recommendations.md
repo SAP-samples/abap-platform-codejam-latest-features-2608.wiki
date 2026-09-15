@@ -30,16 +30,16 @@ This guide provides the steps required to:
 
 - Make sure to have an up-to-date version of the _ABAP Development Tools in Eclipse_ (ADT).
 - Know your participant number, so you can identify your development package in the ABAP System.
-- Access to the AI3 ABAP System in a SAP BTP ABAP environment: [AI3 ABAP System](https://adt.only.sap/bridge.html#adt://AI3?sap-adt-project-type=abap-http&sap-adt-project-instance-url=https://b8443c56-ceb0-4a12-8f4b-d0a004bb2f72.abap.eu10.hana.ondemand.com/&sap-adt-project-system-id=AI3)
+- Access to the AI6 ABAP System in a SAP BTP ABAP environment: [AI6 ABAP System](https://adt.only.sap/bridge.html#adt://AI6?sap-adt-project-type=abap-http&sap-adt-project-instance-url=https://95dd9c04-b618-4e5c-beb1-be3d70277ded.abap-web.eu10.hana.ondemand.com/&sap-adt-project-system-id=AI6)
 
 ### Reference Scenario
 
-If you get stuck or need a reference point, you may refer to this simple Reference Scenario showcasing the Recommendations feature: [simple Reference Scenario](https://adt.only.sap/bridge.html#adt://AI3/sap/bc/adt/packages/%2fdmo%2fflght_11_rec) in the package `/DMO/FLGHT_13_REC`.
+If you get stuck or need a reference point, you may refer to this simple Reference Scenario showcasing the Recommendations feature: [simple Reference Scenario](https://95dd9c04-b618-4e5c-beb1-be3d70277ded.abap-web.eu10.hana.ondemand.com:443/sap/bc/adt/packages/%2fdmo%2fflight_rec?version=active&sap-client=100) in the package `/DMO/FLIGHT_REC`.
 
 ### 1. Generate a Draft-Enabled OData V4 UI Service
 
 > [!IMPORTANT]  
-> For organization purposes, please use the pre-generated feature-specific package for Recommendations in AI3: `ZDEVELOPER_###_RECOMM`
+> For organization purposes, please use the pre-generated feature-specific package for Recommendations in AI6: `ZDEVELOPER_###_RECOMM`
 
 Generate your UI Service using the OData UI Service wizard. The goal is to:
 - generate a draft-enabled RAP BO,

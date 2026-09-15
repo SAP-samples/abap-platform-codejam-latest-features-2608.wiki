@@ -27,7 +27,7 @@ This feature is available for the following products:
 
 ### Reference Scenario
 
-If you get stuck or need a reference point, you may always refer to this [simple Reference Scenario](https://811b8f03-fcbb-4aef-84ea-be223d95c35d.abap-web.eu10.hana.ondemand.com:443/sap/bc/adt/packages/%2fdmo%2fflight_ana?version=active&sap-client=100) in the package `/DMO/FLIGHT_13_ANA`, showcasing the RAP Analytical Table feature.
+If you get stuck or need a reference point, you may always refer to this [simple Reference Scenario](https://95dd9c04-b618-4e5c-beb1-be3d70277ded.abap-web.eu10.hana.ondemand.com:443/sap/bc/adt/packages/%2fdmo%2fflight_ana?version=active&sap-client=100) in the package `/DMO/FLIGHT_ANA`, showcasing the RAP Analytical Table feature.
 
 ---
 ## Development Guide
@@ -38,14 +38,14 @@ This guide explains the steps required to...
 
 ### Prerequisites
 
-- Access to the [AI3 ABAP System](https://b8443c56-ceb0-4a12-8f4b-d0a004bb2f72.abap.eu10.hana.ondemand.com) in a SAP BTP ABAP environment
+- Access to the [AI6 ABAP System](https://95dd9c04-b618-4e5c-beb1-be3d70277ded.abap-web.eu10.hana.ondemand.com) in a SAP BTP ABAP environment
 - Know your participant number, so you can identify your development package in the ABAP System
 - Make sure to have an up-to-date version of the _ABAP Development Tools in Eclipse_ (ADT)
 
 ### 1. Create a Read-only Business Object Based on an Existing Database Table
 
 > [!IMPORTANT]  
-> For organization purposes, please use the pre-generated feature-specific package for Analytical Table in AI3: `ZDEVELOPER_###_ANA`
+> For organization purposes, please use the pre-generated feature-specific package for Analytical Table in AI6: `ZDEVELOPER_###_ANA`
 
 1. In your development package ZDEVELOPER_### in the ABAP system, find the already existing subpackage ZDEVELOPER_###_ANA with the database table ZATRVL_ANA### that was provided for you (### corresponds to your participant number).
 2. Based on this database table, create the following development objects for a read-only business object:

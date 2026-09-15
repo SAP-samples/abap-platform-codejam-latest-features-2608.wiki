@@ -66,7 +66,7 @@ sequenceDiagram
 
 ### Reference Scenario
 
-For reference, consult the completed implementation in package `/DMO/FLGHT_13_AUTH` on system AI3. Open it in ADT with **Navigate → Open ABAP Development Object** (Ctrl+Shift+A) and search for the object name, or use the direct URL: `adt://AI3/sap/bc/adt/packages/%2FDMO%2FFLGHT_13_AUTH`. Use it for reference only; do not modify it.
+For reference, consult the completed implementation in package `/DMO/FLIGHT_AUTH` on system AI6. Open it in ADT with **Navigate → Open ABAP Development Object** (Ctrl+Shift+A) and search for the object name, or use the direct URL: `https://95dd9c04-b618-4e5c-beb1-be3d70277ded.abap-web.eu10.hana.ondemand.com:443/sap/bc/adt/packages/%2fdmo%2fflight_auth?version=active&sap-client=100`. Use it for reference only; do not modify it.
 
 ---
 
@@ -74,8 +74,8 @@ For reference, consult the completed implementation in package `/DMO/FLGHT_13_AU
 
 ### Prerequisites
 
-- Access to the AI3 ABAP system, logged on in ADT
-- Your own package to work in: per-participant packages `ZDEVELOPER_###_AUTH` (where `###` is your assigned participant number, e.g. `ZDEVELOPER_042_AUTH`) are **pre-provisioned on AI3 by the organizer**. Open your package in ADT and work inside it. Do not attempt to copy `ZDEVELOPER_###_AUTH` yourself; a plain package copy creates an empty shell without the contained development objects. `ZDEVELOPER_###_AUTH` is the shared, read-only template; do not modify it.
+- Access to the AI6 ABAP system, logged on in ADT
+- Your own package to work in: per-participant packages `ZDEVELOPER_###_AUTH` (where `###` is your assigned participant number, e.g. `ZDEVELOPER_042_AUTH`) are **pre-provisioned on AI6 by the organizer**. Open your package in ADT and work inside it. Do not attempt to copy `ZDEVELOPER_###_AUTH` yourself; a plain package copy creates an empty shell without the contained development objects. `ZDEVELOPER_###_AUTH` is the shared, read-only template; do not modify it.
 
 > [!IMPORTANT]
 > `ZDEVELOPER_###_AUTH` already contains the generated RAP BO for `Travel` (root, draft-enabled) with a composition child `Booking` and a standalone `Agency` reference entity, exposed as an OData V4 UI service. No BO generation is required.
@@ -87,7 +87,7 @@ For reference, consult the completed implementation in package `/DMO/FLGHT_13_AU
 
 ### PFCG Roles — Pre-configured Values
 
-The PFCG roles `/DMO/AGENT_13` and `/DMO/INTERN_13` are pre-configured on AI3. No PFCG configuration is required. These values drive the behavior you will implement and verify throughout the guide.
+The PFCG roles `/DMO/AGENT_13` and `/DMO/INTERN_13` are pre-configured on AI6. No PFCG configuration is required. These values drive the behavior you will implement and verify throughout the guide.
 
 <details>
 <summary><strong>🔵 Click to expand: Role contents — /DMO/AGENT_13 and /DMO/INTERN_13</strong></summary>
@@ -522,7 +522,7 @@ ENDMETHOD.
 
 `validateBookingFeeForEdit` is a genuinely new method; declare it in the BDEF (section 2.1) and implement it from scratch.
 
-Also add the declaration and implementation for the two precheck handlers (required because section 2.1 adds `create ( precheck )` and `update ( precheck )`) and for `get_instance_features` (required because section 2.1 adds `field ( features : instance ) AgencyUUID`). These three handlers are not in the starting template. All share the same method signatures and use `read_agencies` / `is_country_authorized` from section 3.1.2; add stub implementations now and complete them when you reach section 3.1.2, or copy the finished versions from `/DMO/FLGHT_13_AUTH` directly.
+Also add the declaration and implementation for the two precheck handlers (required because section 2.1 adds `create ( precheck )` and `update ( precheck )`) and for `get_instance_features` (required because section 2.1 adds `field ( features : instance ) AgencyUUID`). These three handlers are not in the starting template. All share the same method signatures and use `read_agencies` / `is_country_authorized` from section 3.1.2; add stub implementations now and complete them when you reach section 3.1.2, or copy the finished versions from `/DMO/FLIGHT_AUTH` directly.
 
 Signatures:
 

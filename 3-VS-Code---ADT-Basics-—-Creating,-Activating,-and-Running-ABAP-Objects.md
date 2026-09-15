@@ -165,7 +165,7 @@ The **Explorer** sidebar (left side of VS Code) shows your ABAP project structur
 
 ## Practice Ideas
 
-- Explore the package structure of the pre-built reference scenario `/DMO/FLIGHT_13` in the Explorer to get comfortable with object categories
+- Explore the package structure of the pre-built reference scenario `/DMO/FLIGHT` in the Explorer to get comfortable with object categories
 - Create a simple CDS view and activate it to build muscle memory for the workflow before Exercise 2 begins
 - Use batch activation (`Ctrl+Shift+F3` / `Cmd+Shift+F3`) to activate multiple objects at once and observe the **Problems** panel
 
