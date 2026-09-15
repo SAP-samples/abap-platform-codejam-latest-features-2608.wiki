@@ -217,15 +217,16 @@ Switch every entity from `#NOT_REQUIRED` to `#CHECK` in `ZWORKSHOP_###_AUTH` —
 
 #### 1.3 Wire the global authorization in the `Travel` behavior pool
 
-The starting BDEF already has `with draft` but no `strict ( 2 )` and no `authorization` clause yet; add both `strict ( 2 )` and `authorization master ( global, instance )` — `strict ( 2 )` right after the opening `managed` line, and `authorization master` right after the `lock`/`etag` lines of `ZAU_R_TRAVEL###`'s behavior definition (the `instance` part is used later, in section 3.1). `GET GLOBAL AUTHORIZATION` decides whether the user may use create, update, delete, or actions on the BO at all. This is what actually stops Intern from writing, independent of the DCL read filter above.
+The starting BDEF for `ZAU_R_TRAVEL###` has `with draft` but no `strict ( 2 )` and no `authorization` clause yet. Add both:
 
-Also add `authorization dependent by _Travel` to the Booking entity block (immediately after `lock dependent by _Travel`). Without it, the Booking entity has no authorization relationship to Travel and the framework cannot propagate instance authorization decisions from the parent. Add this single line:
+- `strict ( 2 )` — right after the opening `managed` line
+- `authorization master ( global, instance )` — right after the `lock`/`etag` lines
 
-```
-authorization dependent by _Travel
-```
+The `global` part takes effect now; the `instance` part is used later, in section 3.1.
 
-The Booking entity header inside the BDEF `ZAU_R_TRAVEL###` should then read:
+`GET GLOBAL AUTHORIZATION` decides whether a user may create, update, delete, or run actions on the BO at all. This is what actually stops Intern from writing — independent of the DCL read filter above.
+
+Then add `authorization dependent by _Travel` to the Booking entity block, immediately after `lock dependent by _Travel`. Without it, Booking has no authorization relationship to Travel, so the framework cannot propagate the parent's instance authorization decisions to the child. The Booking entity header inside the BDEF `ZAU_R_TRAVEL###` should then read:
 
 ```
 define behavior for ZAU_R_BOOKING### alias Booking
