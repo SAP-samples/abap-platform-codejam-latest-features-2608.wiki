@@ -181,6 +181,8 @@ Your Agent should be your helping hand, so feel free to test exploratively, give
 Some other prompts/rules you can try: 
 
  * Add a new entity to my BO.
+ 
+ * Rename the field X to field Y in my BO. 
   
  * Add side effects on field X. 
 
