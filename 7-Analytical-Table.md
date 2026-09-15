@@ -49,8 +49,8 @@ This guide explains the steps required to...
 
 1. In your development package ZWORKSHOP_### in the ABAP system, find the already existing subpackage ZWORKSHOP_###_ANA with the database table ZATRVL_ANA### that was provided for you (### corresponds to your participant number).
 
-> [!IMPORTANT]  
-> In case you are working in Visual Studio Code, then follow the steps defined in the  [VSCGuide](https://github.tools.sap/ABAP-for-HANA-Programming-Model/CodeJam-2608/wiki/3-VS-Code---ADT-Basics-%E2%80%94-Creating,-Activating,-and-Running-ABAP-Objects)in the for creating your artifacts. 
+>[!TIP]
+> In case you are working in Visual Studio Code, then follow the steps defined in the  [VSCGuide](https://github.tools.sap/ABAP-for-HANA-Programming-Model/CodeJam-2608/wiki/3-VS-Code---ADT-Basics-%E2%80%94-Creating,-Activating,-and-Running-ABAP-Objects) for creating your artifacts. 
 
 2. Based on this database table, create the following development objects for a read-only business object:
 
@@ -281,7 +281,7 @@ This guide explains the steps required to...
 
 As soon as you have created all your development objects, follow the steps in the following documentation in order to implement the RAP Analytical Table: [Developing Read-Only RAP Analytical Tables](https://help.sap.com/docs/abap-cloud/abap-rap/developing-read-only-rap-analytical-tables).
 
-> [!IMPORTANT]  
+>[!TIP]
 > Please note that you can use the available generator ZAN_CL_DATA_GEN### located in the corresponding package ZWORKSHOP_###_ANA for generating data to your Business Object. Run the generator (F9) and the console will show:
 _Generated 100 rows in zan_a_trvl###._
 
