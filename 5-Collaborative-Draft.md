@@ -78,7 +78,7 @@ Once again, launch the Fiori Elements App Preview from the Service Binding artif
 
 - Combine Collaborative Draft with other features showcased in this CodeJam, for example, add Recommendations to your BO
 - Add Event-driven Side Effects to your BO, another feature that makes use of a WebSocket-connection
-- Add authorizations to your BO — the [Implementing Authorizations](././2-Implementing-Authorizations) guide walks through a complete end-to-end example, such as restricting READ and EDIT based on an authorization-relevant field, or allowing EDIT only for users with a specific business role
+- Add authorizations to your BO: the [Implementing Authorizations](././2-Implementing-Authorizations) guide walks through a complete end-to-end example, such as restricting READ and EDIT based on an authorization-relevant field, or allowing EDIT only for users with a specific business role
 
 ## Feedback
 
