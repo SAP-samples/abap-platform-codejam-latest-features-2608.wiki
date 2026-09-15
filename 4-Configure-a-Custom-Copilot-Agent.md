@@ -48,7 +48,7 @@ It tells Copilot things like:
  5. Press **Enter**, then enter a short ID for this destination: ``` AI6 ```
  6. Press **Enter**. The connection is established.
  7. Open the Command Palette (Ctrl + Shift + P| Cmd + Shift + P).
- 8. Type ```ABAP: Add Package as Package as Folder to Workspace...``` and select **"ABAP: Add Package as Package as Folder to Workspace..."**
+ 8. Type ```ABAP: Add Package as Package as Folder to Workspace...``` and select it. 
  9. Type your package name `ZDEVELOPER_###_AGENT`. Press Enter.
 10. Press Enter to confirm.
 11. If there is a warning next to your added package, then right-click on it and select **"Log On to Destination..."**.
