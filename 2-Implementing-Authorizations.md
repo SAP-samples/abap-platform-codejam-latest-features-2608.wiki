@@ -18,6 +18,23 @@ This guide walks through a concrete authorization scenario on the Flight Referen
 - an **Agency value-help restriction**: users can view all Agencies, but when editing a Travel they can select only Agencies in PFCG-authorized countries
 - a cross-BO **"Assign to Travel"** action on `Agency` that deliberately runs in `PRIVILEGED` mode, bypassing Travel's own read/fee/country checks for this one administrative operation
 
+**Steps**
+
+1. [Intern read-only role via DCL](#1-implement-the-intern-role-with-dcl-using-travel-and-booking)
+   - [1.1 Write and activate six DCL roles](#11-wire-the-read-side-in-dcl)
+   - [1.2 Reference DCL roles in the BDEF](#12-activate-the-dcl-check-on-every-exposed-entity)
+   - [1.3 Global authorization in the `Travel` behavior pool](#13-wire-the-global-authorization-in-the-travel-behavior-pool)
+2. [Booking Fee limit](#2-implement-booking-fee-limitation-using-the-foredit-field)
+   - [2.1 Declare `BookingFeeForEdit` and required BDEF entries](#21-bdef-existing-and-required-declarations)
+   - [2.2 Determination, validation, and authorization check in `Travel` behavior pool](#22-travel-behavior-pool-extend-the-existing-determination-add-the-validation-and-the-authorization-check)
+3. [Agency value-help restriction](#31-implement-valuehelp-restriction-for-agency)
+   - [3.1.1 Restricted value-help view with `aspect pfcg_auth`](#311-the-restricted-value-help-view)
+   - [3.1.2 Instance authorization in `Travel` behavior pool](#312-the-same-check-reused-in-the-travel-behavior-pool)
+4. ["Assign to Travel" cross-BO action](#32-implement-action-assign-to-travel)
+   - [3.2.1 Opt `Travel` into privileged access](#321-opt-travel-into-privileged-access)
+   - [3.2.2 Projection, action parameter, and BDEF on `Agency`](#322-the-unrestricted-projection-action-parameter-and-bdef)
+   - [3.2.3 `Agency` behavior pool: global authorization + privileged cross-BO write](#323-agency-behavior-pool-get-global-authorization-then-the-privileged-cross-bo-write)
+
 >#### 💡  Development Effort: **XL**  💡
 
 ### Request Flow
@@ -110,7 +127,7 @@ The PFCG roles `/DMO/AGENT_13` and `/DMO/INTERN_13` are pre-configured on AI6. N
 
 The "Agent" role may read and change all Travels and Bookings. The "Intern" role may only **read** them, and only within a subset that the business decides via PFCG, not via hardcoded ABAP. Two authorization objects drive this contrast. DCL is what actually filters the OData query.
 
-**1.1 Wire the read side in DCL**
+#### 1.1 Wire the read side in DCL
 
 PFCG roles `/DMO/AGENT_13` (Agent read/write) and `/DMO/INTERN_13` (Intern read-only) are pre-created for you. Both map to authorization objects that the DCL roles reference.
 
@@ -154,7 +171,7 @@ Create one matching DCL role per exposed entity:
 - The draft Travel role (`ZAU_R_TRAVEL_D###`) uses the same plain `inheriting conditions from entity ZAU_R_TRAVEL###`, no `replacing`.
 - The draft Booking role is the simple case: it inherits directly from the *active* Booking role (`ZAU_R_BOOKING###`) and needs neither a `replacing` clause nor a second `pfcg_auth` condition. The active Booking role already carries both; the draft role just delegates to it.
 
-All six DCL roles to create:
+The remaining four DCL roles (projections and drafts):
 
 ```
 @EndUserText.label: 'Read access Travel projection'
@@ -218,14 +235,14 @@ define role ZAU_R_BOOKING_D### {
 
 <br>
 
-**1.2 Activate the DCL check on every exposed entity**
+#### 1.2 Activate the DCL check on every exposed entity
 
 All six entities (`ZAU_R_TRAVEL###`, `ZAU_R_BOOKING###`, `ZAU_R_TRAVEL_D###`, `ZAU_R_BOOKING_D###`, `ZAU_C_TRAVEL###`, and `ZAU_C_BOOKING###`) start out with `@AccessControl.authorizationCheck: #NOT_REQUIRED` in `ZWORKSHOP_###_AUTH`. Switch every one of them to `#CHECK`. A DCL role is evaluated by the framework regardless of this setting; `#NOT_REQUIRED` instead suppresses the activation-time warning that a CDS view has no assigned DCL role. Leaving an entity on `#NOT_REQUIRED` after adding a DCL role suppresses the warning but does not affect runtime evaluation; the role is still applied.
 
 > [!TIP]
 > <a id="ref-pitfall-1"></a>If the parser rejects `aspect pfcg_auth` ("Unexpected token", expects only `aspect user`), your system runs an ABAP release older than 7.40 SP08, the minimum required for `aspect pfcg_auth` in CDS DCL. Use a literal condition (`where TotalPrice <= 10000;`) and differentiate Agent and Intern only on the modify side (section 2); see [Pitfall 1](#1-not-every-abap-release-supports-aspect-pfcg_auth-in-dcl).
 
-**1.3 Wire the global authorization in the `Travel` behavior pool**
+#### 1.3 Wire the global authorization in the `Travel` behavior pool
 
 The starting BDEF already has `with draft` but no `strict ( 2 )` and no `authorization` clause yet; add both `strict ( 2 )` and `authorization master ( global, instance )` — `strict ( 2 )` right after the opening `managed` line, and `authorization master` right after the `lock`/`etag` lines of `ZAU_R_TRAVEL###`'s behavior definition (the `instance` part is used later, in section 3.1). `GET GLOBAL AUTHORIZATION` decides whether the user may use create, update, delete, or actions on the BO at all. This is what actually stops Intern from writing, independent of the DCL read filter above.
 
@@ -337,7 +354,7 @@ Do not validate directly against a client-editable persisted field. If `BookingF
 
 No data-model changes are required for `BookingFeeForEdit`: `ZAU_R_TRAVEL###` and its draft counterpart `ZAU_R_TRAVEL_D###` already declare it alongside `BookingFee`, both with `@Semantics.amount.currencyCode: 'CurrencyCode'`. The required work is to control when its value may be copied to `BookingFee`.
 
-**2.1 BDEF: existing and required declarations**
+#### 2.1 BDEF: existing and required declarations
 
 The starting BDEF already makes `BookingFee` readonly and triggers `copyBookingFeeForEdit`. Section 1.3 adds `authorization master ( global, instance )` and `strict ( 2 )`. Add the `precheck` declaration for `create`/`update`, `field(features: instance)` for `AgencyUUID` (required by section 3.1), and the `validateBookingFeeForEdit` validation.
 
@@ -425,7 +442,7 @@ Note that `TotalPrice` is deliberately **not** in the readonly list: end users c
 > [!TIP]
 > After saving the BDEF changes, use the ADT quick-fix (**Ctrl+1**) on any "handler not implemented" error markers in the behavior pool to generate stubs for `precheck_create`, `precheck_update`, and `get_instance_features`. Add stub bodies (returning no failures) before activating, so the pool compiles cleanly while you work through the full implementations in section 3.1.2.
 
-**2.2 `Travel` behavior pool: extend the existing determination, add the validation and the authorization check**
+#### 2.2 `Travel` behavior pool: extend the existing determination, add the validation and the authorization check
 
 Both `copyBookingFeeForEdit` and `validateBookingFeeForEdit` call a shared helper `is_booking_fee_authorized`, which itself relies on `lcl_booking_fee_auth`. Declare and implement these **first** so the pool compiles before the methods that call them are added.
 
@@ -582,7 +599,7 @@ The `%state_area` on both appended entries matters: it lets a later, passing val
 
 Do not hardcode an excluded country. Reuse the existing `/DMO/TRVL` authorization object and its `/DMO/CNTRY` field so that PFCG determines the countries available to each role. The same `is_country_authorized` check is used by the value help, precheck, feature control, and draft resume.
 
-**3.1.1 The restricted value-help view**
+#### 3.1.1 The restricted value-help view
 
 `ZAU_I_AGENCYVH###` already exists in your copy of `ZWORKSHOP_###_AUTH`, with the same fields and annotations shown below, except `@AccessControl.authorizationCheck` currently reads `#NOT_REQUIRED`. Flip it to `#CHECK`, then add the DCL role, which is genuinely new. The value help enforces the restriction with `aspect pfcg_auth` against `/DMO/TRVL`/`/DMO/CNTRY`, using the same mechanism as section 1, not a literal `<> 'DE'`:
 
@@ -613,7 +630,7 @@ define role ZAU_I_AGENCYVH### {
 }
 ```
 
-**3.1.2 The same check, reused in the `Travel` behavior pool**
+#### 3.1.2 The same check, reused in the `Travel` behavior pool
 
 ```abap
 CLASS lhc_Travel DEFINITION INHERITING FROM cl_abap_behavior_handler.
@@ -953,7 +970,7 @@ ENDCLASS.
 
 <a id="ref-pitfall-3"></a>The reference implementation executes this cross-BO write in **`PRIVILEGED` mode**. Assigning an agency is an administrative operation that bypasses Travel read access (`/DMO/R__13`), fee authorization (`/DMO/U__13`), and country authorization (`/DMO/TRVL`) for this action. `IN LOCAL MODE` is restricted to a BO's own behavior pool and is not valid for cross-BO EML. `PRIVILEGED` is valid across BO boundaries only when the target entity explicitly enables it. See [Pitfall 3](#3-cross-bo-actions-must-not-run-in-local-mode-but-privileged-is-a-valid-alternative) for the distinction.
 
-**3.2.1 Opt Travel into privileged access**
+#### 3.2.1 Opt Travel into privileged access
 
 `ZAU_R_TRAVEL###`'s own BDEF needs three coordinated declarations: `define authorization context TravelPrivileged` names the authorization objects a privileged caller is allowed to bypass; `with privileged mode disabling TravelPrivileged` activates the mechanism, binding it to that named context; and `define own authorization context by privileged mode` is a security-governance declaration that enumerates the complete set of authorization objects this BO owns, so the framework can reason about what a privileged call actually bypasses:
 
@@ -978,7 +995,7 @@ authorization master ( global, instance )
 
 Without `with privileged mode disabling TravelPrivileged` and the context definition, the framework rejects `PRIVILEGED` access to Travel from another BO's behavior pool. Note: the blanket form `with privileged mode` (without `disabling <context>`) is deprecated; always use `with privileged mode disabling <context>`.
 
-**3.2.2 The unrestricted projection, action parameter, and BDEF**
+#### 3.2.2 The unrestricted projection, action parameter, and BDEF
 
 `ZAU_C_AGENCY_UI###` is the root UI projection for `Agency`. It stays `#NOT_REQUIRED`, as Agency has no read restriction of its own (only the value help in section 3.1 filters by country). Neither it nor its base table entity `ZAU_R_AGENCY###` gets a DCL role. **Both views already exist in your template package unchanged — no modifications are needed to them for this section.** They are shown here for orientation only.
 
@@ -1103,7 +1120,7 @@ define behavior for ZAU_C_AGENCY_UI### alias Agency
 }
 ```
 
-**3.2.3 `Agency` behavior pool: `GET GLOBAL AUTHORIZATION`, then the `PRIVILEGED` cross-BO write**
+#### 3.2.3 `Agency` behavior pool: `GET GLOBAL AUTHORIZATION`, then the `PRIVILEGED` cross-BO write
 
 `lhc_Agency` implements two methods: a permissive `get_global_authorizations` handler (~6 lines, required the moment `authorization master ( global )` is declared (see [Pitfall 4](#4-get-global-authorization-is-mandatory-the-moment-its-declared))) and the `assignToTravel` action (~60 lines), which resolves the target Travel UUID, performs the privileged cross-BO write, forwards any error messages, and reads back the updated `Agency` record for the action result.
 
