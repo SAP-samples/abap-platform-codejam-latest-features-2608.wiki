@@ -21,34 +21,6 @@ This guide walks through a concrete authorization scenario on the Flight Referen
 - an **Agency value-help restriction**: users can view all Agencies, but when editing a Travel they can select only Agencies in PFCG-authorized countries
 - a cross-BO **"Assign to Travel"** action on `Agency` that deliberately runs in `PRIVILEGED` mode, bypassing Travel's own read/fee/country checks for this one administrative operation
 
-### Request Flow
-
-Schematic overview of the request path.
-
-```mermaid
-%%{init: {'themeVariables': {'activationBkgColor': '#e5a11a'}}}%%
-sequenceDiagram
-  participant Stream
-  participant Buffer
-  participant DB
-
-  Stream->>Stream: Precheck
-  Stream->>Buffer: Edit request
-  activate Buffer
-  Buffer->>Buffer: Authorization handler
-  Buffer-->>Stream: Edit accepted
-  deactivate Buffer
-
-  Stream->>Buffer: Save request
-  activate Buffer
-  Buffer->>Buffer: Validation
-  Buffer->>DB: Save
-  activate DB
-  DB-->>Buffer: Save confirmed
-  deactivate DB
-  Buffer-->>Stream: Save confirmed
-  deactivate Buffer
-```
 
 **Steps**
 
@@ -597,6 +569,36 @@ The `%state_area` on both appended entries matters: it lets a later, passing val
 ---
 
 ### 3.1. Implement ValueHelp restriction for Agency
+
+### Request Flow
+
+Schematic overview of the request path.
+
+```mermaid
+%%{init: {'themeVariables': {'activationBkgColor': '#e5a11a'}}}%%
+sequenceDiagram
+  participant Stream
+  participant Buffer
+  participant DB
+
+  Stream->>Stream: Precheck
+  Stream->>Buffer: Edit request
+  activate Buffer
+  Buffer->>Buffer: Authorization handler
+  Buffer-->>Stream: Edit accepted
+  deactivate Buffer
+
+  Stream->>Buffer: Save request
+  activate Buffer
+  Buffer->>Buffer: Validation
+  Buffer->>DB: Save
+  activate DB
+  DB-->>Buffer: Save confirmed
+  deactivate DB
+  Buffer-->>Stream: Save confirmed
+  deactivate Buffer
+```
+
 
 Do not hardcode an excluded country. Reuse the existing `/DMO/TRVL` authorization object and its `/DMO/CNTRY` field so that PFCG determines the countries available to each role. The same `is_country_authorized` check is used by the value help, precheck, feature control, and draft resume.
 
