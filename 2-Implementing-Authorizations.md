@@ -235,7 +235,7 @@ define role ZAU_R_BOOKING_D### {
 
 #### 1.2 Activate the DCL check on every exposed entity
 
-All six entities (`ZAU_R_TRAVEL###`, `ZAU_R_BOOKING###`, `ZAU_R_TRAVEL_D###`, `ZAU_R_BOOKING_D###`, `ZAU_C_TRAVEL###`, and `ZAU_C_BOOKING###`) start out with `@AccessControl.authorizationCheck: #NOT_REQUIRED` in `ZWORKSHOP_###_AUTH`. Switch every one of them to `#CHECK`. A DCL role is evaluated by the framework regardless of this setting; `#NOT_REQUIRED` instead suppresses the activation-time warning that a CDS view has no assigned DCL role. Leaving an entity on `#NOT_REQUIRED` after adding a DCL role suppresses the warning but does not affect runtime evaluation; the role is still applied.
+Switch every entity from `#NOT_REQUIRED` to `#CHECK` in `ZWORKSHOP_###_AUTH` — all six: `ZAU_R_TRAVEL###`, `ZAU_R_BOOKING###`, `ZAU_R_TRAVEL_D###`, `ZAU_R_BOOKING_D###`, `ZAU_C_TRAVEL###`, and `ZAU_C_BOOKING###`. These settings control only the **activation-time warning**: `#CHECK` tells the compiler to expect a DCL role and emit a warning if none is assigned; `#NOT_REQUIRED` suppresses that warning. At runtime the behavior is the same either way — if a DCL role is assigned, the framework always applies it. Switching to `#CHECK` here turns the warning back on, so the compiler flags any entity that is still missing a role.
 
 > [!TIP]
 > <a id="ref-pitfall-1"></a>If the parser rejects `aspect pfcg_auth` ("Unexpected token", expects only `aspect user`), your system runs an ABAP release older than 7.40 SP08, the minimum required for `aspect pfcg_auth` in CDS DCL. Use a literal condition (`where TotalPrice <= 10000;`) and differentiate Agent and Intern only on the modify side (section 2); see [Pitfall 1](#1-not-every-abap-release-supports-aspect-pfcg_auth-in-dcl).
