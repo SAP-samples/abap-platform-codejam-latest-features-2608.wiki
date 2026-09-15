@@ -49,11 +49,15 @@ You can generate your BOs using the [OData UI Service from Scratch Wizard](https
 The entities and data fields you want to use for your application are entirely up to you, but to experience the _Draft Scope_ feature, it would make sense to have some editable data fields. 
 
 1. For the **first** BO, your prompt could look like this, where `###` is your assigned participant number:
-> Create a transactional application for travel agencies. Create a root entity for agencies. Add some fields like agency_id, name, city, country_code an web_adress. Create all repository objects with the prefix 'DS_' and the suffix '###'.
+```
+Create a transactional application for travel agencies. Create a root entity for agencies. Add some fields like agency_id, name, city, country_code an web_adress. Create all repository objects with the prefix 'DS_' and the suffix '###'.
+```
 
 2. For the **second** BO, you need to **include a dedicated field to hold the foreign keys** from BO one.
 Your prompt could look like this:
-> Create a transactional application for travels. Create a root entity for travel. **As the first field after the key fields, add the field agency_uuid to hold foreign keys.** Add some fields like travel_id, begin_date, end_date, total_price, currency_code and description with meaningful names.  Create all repository objects with the prefix 'DS_' and the suffix '###'.
+```
+Create a transactional application for travels. Create a root entity for travel. **As the first field after the key fields, add the field agency_uuid to hold foreign keys.** Add some fields like travel_id, begin_date, end_date, total_price, currency_code and description with meaningful names.  Create all repository objects with the prefix 'DS_' and the suffix '###'.
+```
 
 After generating your BOs, you can try to launch the Fiori Elements App Preview from the Service Binding artifact to verify that the UI Service works as expected.
 
