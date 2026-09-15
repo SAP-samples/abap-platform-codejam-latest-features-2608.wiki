@@ -7,34 +7,7 @@ RAP Business Objects are unprotected by default. Every user who can reach the OD
 - **Read**: which rows is this user even allowed to see (via activity `03`)? Enforced via DCL/CDS access control.
 - **Precheck**: can reject a create or update before the record ever reaches persistence — an earlier, behavioral gate separate from the three authorization checks above.
 
-### Request Flow
-
-Schematic overview of the request path.
-
-```mermaid
-%%{init: {'themeVariables': {'activationBkgColor': '#e5a11a'}}}%%
-sequenceDiagram
-  participant Stream
-  participant Buffer
-  participant DB
-
-  Stream->>Stream: Precheck
-  Stream->>Buffer: Edit request
-  activate Buffer
-  Buffer->>Buffer: Authorization handler
-  Buffer-->>Stream: Edit accepted
-  deactivate Buffer
-
-  Stream->>Buffer: Save request
-  activate Buffer
-  Buffer->>Buffer: Validation
-  Buffer->>DB: Save
-  activate DB
-  DB-->>Buffer: Save confirmed
-  deactivate DB
-  Buffer-->>Stream: Save confirmed
-  deactivate Buffer
-```
+**Implementing Restrictions**
 
 This guide walks through a concrete authorization scenario on the Flight Reference Scenario data model (`Travel` → `Booking`, plus a standalone `Agency` reference entity). It covers:
 
@@ -65,6 +38,35 @@ This guide walks through a concrete authorization scenario on the Flight Referen
    - [3.2.3 `Agency` behavior pool: global authorization + privileged cross-BO write](#323-agency-behavior-pool-get-global-authorization-then-the-privileged-cross-bo-write)
 
 >#### 💡  Development Effort: **XL**  💡
+
+### Request Flow
+
+Schematic overview of the request path.
+
+```mermaid
+%%{init: {'themeVariables': {'activationBkgColor': '#e5a11a'}}}%%
+sequenceDiagram
+  participant Stream
+  participant Buffer
+  participant DB
+
+  Stream->>Stream: Precheck
+  Stream->>Buffer: Edit request
+  activate Buffer
+  Buffer->>Buffer: Authorization handler
+  Buffer-->>Stream: Edit accepted
+  deactivate Buffer
+
+  Stream->>Buffer: Save request
+  activate Buffer
+  Buffer->>Buffer: Validation
+  Buffer->>DB: Save
+  activate DB
+  DB-->>Buffer: Save confirmed
+  deactivate DB
+  Buffer-->>Stream: Save confirmed
+  deactivate Buffer
+```
 
 ### Further Reading
 
