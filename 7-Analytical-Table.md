@@ -48,6 +48,10 @@ This guide explains the steps required to...
 > For organization purposes, please use the pre-generated feature-specific package for Analytical Table in AI6: `ZWORKSHOP_###_ANA`
 
 1. In your development package ZWORKSHOP_### in the ABAP system, find the already existing subpackage ZWORKSHOP_###_ANA with the database table ZATRVL_ANA### that was provided for you (### corresponds to your participant number).
+
+> [!IMPORTANT]  
+> In case you are working in Visual Studio Code, then follow the steps defined in the  [VSCGuide](https://github.tools.sap/ABAP-for-HANA-Programming-Model/CodeJam-2608/wiki/3-VS-Code---ADT-Basics-%E2%80%94-Creating,-Activating,-and-Running-ABAP-Objects)in the for creating your artifacts. 
+
 2. Based on this database table, create the following development objects for a read-only business object:
 
    2.1. An interface view
@@ -267,18 +271,18 @@ This guide explains the steps required to...
 
    2.4. A service definition
 
-   Based on your projection view, create a service definition with an OData V4 UI Service.
+   Based on your projection view, create a service definition with an OData V4 UI Service. You can adhere to the following naming convention for this artifact: `ZAN_UI_O4_TRAVEL###`.
 
    2.5. A service binding
    
-   Based on your service definition, create a service binding with an OData V4 UI Service.
+   Based on your service definition, create a service binding with an OData V4 UI Service. You can adhere to the following naming convention for this artifact: `ZAN_UI_O4_TRAVEL###`.
 
 ### 2. Add Analytical Table Capabilities
 
 As soon as you have created all your development objects, follow the steps in the following documentation in order to implement the RAP Analytical Table: [Developing Read-Only RAP Analytical Tables](https://help.sap.com/docs/abap-cloud/abap-rap/developing-read-only-rap-analytical-tables).
 
 > [!IMPORTANT]  
-> Please note that you can use the available generator ZAN_CL_DATA_GEN### located in the corresponding package ZWORKSHOP_###_ANA for generating data to your Business Object. Simply run the generator (F9). The console will show:
+> Please note that you can use the available generator ZAN_CL_DATA_GEN### located in the corresponding package ZWORKSHOP_###_ANA for generating data to your Business Object. Run the generator (F9) and the console will show:
 _Generated 100 rows in zan_a_trvl###._
 
 ---
