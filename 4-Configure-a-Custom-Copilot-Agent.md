@@ -103,6 +103,7 @@ Now that you have some initial instructions to your Custom Agent, let us create 
 
 >[!Note]
 >The following exercises screenshots show UIA as destination. Please keep in mind that your destination is AI6. 
+> Please do not expect an identical sequence of running MCP servers. Important is that you should be informed and able to allow. 
 
  <img width="1238" height="920" alt="1_ABAP_lisdestinations_allow" src="https://github.tools.sap/user-attachments/assets/2818e0fa-9bbf-480d-954d-b437b865c505" />
  
