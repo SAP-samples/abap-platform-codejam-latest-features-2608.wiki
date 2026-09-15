@@ -1,4 +1,4 @@
-## The Business Object
+## Introduction
 
 
 
@@ -20,7 +20,7 @@ Right now, anyone who can open the app can see and change everything. That's exa
 
 ---
 
-## The Two Roles: What Each Person Sees
+## Two Roles, Two Experiences
 
 The whole point of this scenario is that two people can open the same app and have a completely different experience.
 
@@ -40,7 +40,7 @@ Interns are **read-only**. The Create, Edit, and Delete buttons are gone, and th
 
 ---
 
-## Feature Overview
+## The Authorization Model
 
 RAP Business Objects are unprotected by default. Every user who can reach the OData service can read and change every instance. Authorization closes that gap on four levels:
 
@@ -284,7 +284,7 @@ authorization dependent by _Travel
 > [!TIP]
 > After adding the `authorization master` and `authorization dependent` clauses to the BDEF and saving, ADT will show activation errors for the missing handler methods (`get_global_authorizations`, `get_instance_authorizations`). Use the ADT quick-fix (**Ctrl+1** on the error marker) to generate the handler stubs directly into the behavior pool. This is the standard developer workflow and saves writing the method signatures by hand.
 >
-> The handler code lives in the behavior pool class's **CCIMP include** (the *Local Types* tab in the class editor). This is the standard location for all local handler classes in a RAP behavior pool.
+> The handler code lives in the behavior pool class's **CCIMP include** (the *Local Types* tab in the class editor; CCIMP is the class's local-implementations section, where all local classes live). This is the standard location for all local handler classes in a RAP behavior pool.
 
 Both handlers are declared and error together, so fill them in together. Start with the global handler:
 
@@ -369,17 +369,28 @@ Section 3.1.2 replaces this stub with the full country-authorization logic.
 
 ### 2. Implement Booking Fee limitation using the `ForEdit` field
 
-Do not validate directly against a client-editable persisted field. If `BookingFee` were editable, an unauthorized value could remain there until the save fails, and consumers outside the behavior layer could not determine whether it passed authorization. Use the shadow field `BookingFeeForEdit` for UI input instead. It is a transient field that accepts user input but is never written to the database directly; the determination copies it to `BookingFee` only after an authorization check, and the validation repeats the check on save to report an unauthorized value. Consequently, rejected values do not reach `BookingFee`.
+In this chapter you'll give the Agent role a spending limit: a booking fee is only accepted up to a certain amount. The interesting part is *how* you enforce it, because the obvious approach has a trap.
 
-<a id="ref-pitfall-6"></a>The fee limit itself is **not** a hardcoded ABAP constant. Both the determination and validation call one shared helper, `is_booking_fee_authorized`, which converts the fee to the authorization key used by `/DMO/U__13` and checks the PFCG value range for `/DMO/BF_13`. The business limit (e.g. 10,000 EUR) lives entirely in the PFCG role, not in code. See [Pitfall 6](#6-authorize-a-value-range-not-a-hardcoded-limit) for why this matters.
+You might be tempted to let users type straight into the `BookingFee` field and check the value on save. Don't. If `BookingFee` were directly editable, an over-the-limit amount would sit in that field until the save fails, and anything reading the data in the meantime couldn't tell whether it had been authorized yet. So instead, you give the user a **stand-in field to type into**: `BookingFeeForEdit`. It is a shadow field, a transient input that never touches the database on its own. A **determination** copies its value into the real `BookingFee` only after it passes an authorization check, and a **validation** double-checks on save so an unauthorized value is caught and reported to the user. Rejected values simply never make it into `BookingFee`.
 
-No data-model changes are required for `BookingFeeForEdit`: `ZAU_R_TRAVEL###` and its draft counterpart `ZAU_R_TRAVEL_D###` already declare it alongside `BookingFee`, both with `@Semantics.amount.currencyCode: 'CurrencyCode'`. The required work is to control when its value may be copied to `BookingFee`.
+<a id="ref-pitfall-6"></a>One more design choice worth calling out: the limit is **not** a number hardcoded in ABAP. Both the determination and the validation call the same helper, `is_booking_fee_authorized`, which turns the fee into an authorization key and asks PFCG whether it's within the user's allowed range for `/DMO/BF_13`. That means the actual limit (say, 10,000 EUR) lives entirely in the PFCG role, and an administrator can raise or lower it without anyone touching the code. [Pitfall 6](#6-authorize-a-value-range-not-a-hardcoded-limit) explains why this matters.
+
+The good news: you don't need to change the data model. `ZAU_R_TRAVEL###` and its draft twin `ZAU_R_TRAVEL_D###` already carry `BookingFeeForEdit` next to `BookingFee`, both with `@Semantics.amount.currencyCode: 'CurrencyCode'`. All that's left is to control *when* the shadow value is allowed to flow into `BookingFee`.
 
 #### 2.1 BDEF: existing and required declarations
 
-The starting BDEF already makes `BookingFee` readonly and triggers `copyBookingFeeForEdit`. Section 1.3 adds `authorization master ( global, instance )` and `strict ( 2 )`. Add the `precheck` declaration for `create`/`update`, `field(features: instance)` for `AgencyUUID` (required by section 3.1), and the `validateBookingFeeForEdit` validation.
+Some of this is already in place from earlier: the starting BDEF makes `BookingFee` read-only and runs the `copyBookingFeeForEdit` determination, and section 1.3 added `strict ( 2 )` and `authorization master ( global, instance )`. Now you add the rest.
 
-Replace the entire content of `ZAU_R_TRAVEL###.bdef` with the following. The Travel entity gains `strict ( 2 )`, the privileged-mode declarations, `authorization master`, `field ( features : instance )`, `create/update ( precheck )`, and `draft action Resume with additional implementation`. The Booking entity gains `authorization dependent by _Travel`.
+For this chapter you need three new things on the Travel entity:
+
+- `create ( precheck )` and `update ( precheck )`, so a create or update can be rejected early
+- `field ( features : instance ) AgencyUUID`, which section 3.1 will use to make the agency field read-only in certain cases
+- the `validateBookingFeeForEdit` validation, which enforces the fee limit on save
+
+After making these changes, your BDEF `ZAU_R_TRAVEL###` should look like this:
+
+<details>
+<summary><strong>🔵 Click to expand: Full <code>ZAU_R_TRAVEL###</code> BDEF after the section 2.1 changes</strong></summary>
 
 ```
 managed implementation in class ZAU_BP_R_TRAVEL### unique;
@@ -455,6 +466,8 @@ authorization dependent by _Travel
 }
 ```
 
+</details>
+
 > [!NOTE]
 > The `with privileged mode disabling TravelPrivileged` block is needed for section 3.2 (the `assignToTravel` cross-BO action). You can add it now along with the other changes, or add it when you reach section 3.2.1.
 
@@ -465,9 +478,11 @@ Note that `TotalPrice` is deliberately **not** in the readonly list: end users c
 
 #### 2.2 `Travel` behavior pool: extend the existing determination, add the validation and the authorization check
 
-Both `copyBookingFeeForEdit` and `validateBookingFeeForEdit` call a shared helper `is_booking_fee_authorized`, which itself relies on `lcl_booking_fee_auth`. Declare and implement these **first** so the pool compiles before the methods that call them are added.
+Now for the logic behind the fee limit. Two methods do the actual work, `copyBookingFeeForEdit` (which moves an authorized value into `BookingFee`) and `validateBookingFeeForEdit` (which rejects an unauthorized one on save), and both lean on the same little helper, `is_booking_fee_authorized`. That helper in turn uses a small local class, `lcl_booking_fee_auth`, to translate a fee amount into the key format the authorization check expects.
 
-`lcl_booking_fee_auth` is a local helper class that must be declared **before** `lhc_Travel` in the pool source (local classes are resolved top-to-bottom at compile time). Add it at the top of the **CCIMP include** (the *Local Types* tab in the class editor), ahead of `lhc_Travel`:
+Because everything builds on that foundation, it's easiest to work bottom-up: add the helper class first, then the methods that call it. Otherwise the pool won't compile, since ABAP resolves local classes top to bottom.
+
+So start with `lcl_booking_fee_auth`. It lives in the behavior pool's **CCIMP include** (the *Local Types* tab in the class editor), and it must sit **above** `lhc_Travel` in the source:
 
 <details>
 <summary><strong>🔵 Click to expand: Local helper: <code>lcl_booking_fee_auth</code> fee-to-authorization-key converter (declare before <code>lhc_Travel</code>)</strong></summary>
@@ -719,7 +734,7 @@ The value help `ZAU_I_AGENCYVH###` is **already bound** to `AgencyUUID` in the T
 AgencyUUID,
 ```
 
-To determine an agency's country independently of value-help restrictions, `read_agencies` in the starting class selects directly from `ZAU_R_AGENCY###`. Add `WITH PRIVILEGED ACCESS` so that it can resolve all agency countries if a restriction is introduced on that entity or an upstream entity. Pass the result to `is_country_authorized`:
+To determine an agency's country independently of value-help restrictions, `read_agencies` in the starting class selects directly from `ZAU_R_AGENCY###`, and its result is passed to `is_country_authorized`. Its declaration looks like this:
 
 ```abap
 CLASS lhc_Travel DEFINITION INHERITING FROM cl_abap_behavior_handler.
@@ -735,9 +750,7 @@ CLASS lhc_Travel IMPLEMENTATION.
   [...]
 ```
 
-Add `is_country_authorized` and `read_agencies` to the **CCIMP include** of `ZAU_BP_R_TRAVEL###` (the *Local Types* tab in the class editor). The `read_agencies` declaration and its deduplication logic already exist in the template; only the `SELECT` change below is needed.
-
-The declaration and the logic that removes duplicate Agency UUIDs already exist in the **`ZWORKSHOP_###_AUTH` starter package pool** (your starting point). Only the `SELECT` statement requires one change: add `WITH PRIVILEGED ACCESS`:
+Both `is_country_authorized` and `read_agencies` live in the **CCIMP include** of `ZAU_BP_R_TRAVEL###` (the *Local Types* tab in the class editor). The `read_agencies` declaration and its Agency-UUID deduplication logic already exist in the template, so you only need to change one line: add `WITH PRIVILEGED ACCESS` to its `SELECT`. This lets the check always read every agency's country, even if someone later puts a read restriction on the Agency entity itself. Without it, the country lookup would be filtered by the caller's own authorizations and could miss an agency it needs to check. Replace the existing `SELECT FROM ZAU_R_AGENCY###` line in your pool with:
 
 ```abap
   SELECT FROM ZAU_R_AGENCY### WITH PRIVILEGED ACCESS
@@ -746,8 +759,6 @@ The declaration and the logic that removes duplicate Agency UUIDs already exist 
     WHERE AgencyUUID = @requested_agencies-agencyuuid
     INTO TABLE @agencies.
 ```
-
-Replace the existing `SELECT FROM ZAU_R_AGENCY###` line in your pool with the line above.
 
 `ty_agency_lookups` is a `STANDARD TABLE WITH EMPTY KEY` for input, where duplicates are allowed. `ty_agencies` is a `SORTED TABLE WITH UNIQUE KEY agencyuuid` for output. See [Pitfall 5](#5-deduplicate-lookup-tables-built-from-parent-side-loops) for the reason for this distinction. Four call sites in the reference implementation use `read_agencies` and `is_country_authorized` together:
 
@@ -1048,7 +1059,7 @@ Without `with privileged mode disabling TravelPrivileged` and the context defini
 
 #### 3.2.2 The unrestricted projection, action parameter, and BDEF
 
-`ZAU_C_AGENCY_UI###` is the root UI projection for `Agency`. It stays `#NOT_REQUIRED`, as Agency has no read restriction of its own (only the value help in section 3.1 filters by country). Neither it nor its base table entity `ZAU_R_AGENCY###` gets a DCL role. **Both views already exist in your template package unchanged, so no modifications are needed to them for this section.** They are shown here for orientation only.
+`ZAU_C_AGENCY_UI###` is the root UI projection for `Agency`. Its `@AccessControl.authorizationCheck` stays `#NOT_REQUIRED`, as Agency has no read restriction of its own (only the value help in section 3.1 filters by country). Neither it nor its base table entity `ZAU_R_AGENCY###` gets a DCL role. **Both views already exist in your template package unchanged, so no modifications are needed to them for this section.** They are shown here for orientation only.
 
 <details>
 <summary><strong>🔵 Click to expand: Agency UI projection view: <code>ZAU_C_AGENCY_UI###</code> (pre-existing, no changes needed)</strong></summary>
