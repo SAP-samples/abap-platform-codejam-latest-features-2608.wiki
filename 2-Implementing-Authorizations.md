@@ -11,7 +11,7 @@ This guide walks through a concrete authorization scenario on the Flight Referen
 
 - an **"Agent"** role that may read and change all Travels and Bookings
 - an **"Intern"** role that may read Travels and Bookings but never change them
-- a **Booking Fee limit**: **Agent** may set any booking fee within their PFCG-authorized range (0–10,000). The limit is enforced through a shadow-field pattern rather than a hardcoded value, so the range can be adjusted in PFCG without touching the code:
+- a **Booking Fee limit**: An **Agent** may set any booking fee within their PFCG-authorized range (0–10,000). The limit is enforced through a shadow-field pattern rather than a hardcoded value, so the range can be adjusted in PFCG without touching the code:
   - the editable **shadow field** `BookingFeeForEdit` (a transient input field that holds user-entered data but is never persisted directly) holds the user input; persisted `BookingFee` remains protected
   - a determination copies an authorized shadow-field value to `BookingFee`
   - a validation rejects a value outside the Agent's PFCG range and reports an error to the user
