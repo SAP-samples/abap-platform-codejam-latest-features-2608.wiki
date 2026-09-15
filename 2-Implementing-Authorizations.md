@@ -7,6 +7,20 @@ RAP Business Objects are unprotected by default. Every user who can reach the OD
 - **Read**: which rows is this user even allowed to see (via activity `03`)? Enforced via DCL/CDS access control.
 - **Precheck**: can reject a create or update before the record ever reaches persistence — an earlier, behavioral gate separate from the three authorization checks above.
 
+
+**Implementing Restrictions**
+
+This guide walks through a concrete authorization scenario on the Flight Reference Scenario data model (`Travel` → `Booking`, plus a standalone `Agency` reference entity). It covers:
+
+- an **"Agent"** role that may read and change all Travels and Bookings
+- an **"Intern"** role that may read Travels and Bookings but never change them
+- a **Booking Fee limit** of 10,000: The limit is enforced through a shadow-field pattern rather than a hardcoded value, so the range can be adjusted in PFCG without touching the code:
+  - the editable **shadow field** `BookingFeeForEdit` (a transient input field that holds user-entered data but is never persisted directly) holds the user input; persisted `BookingFee` remains protected
+  - a determination copies an authorized shadow-field value to `BookingFee`
+  - a validation rejects a value outside the Agent's PFCG range and reports an error to the user
+- an **Agency value-help restriction**: users can view all Agencies, but when editing a Travel they can select only Agencies in PFCG-authorized countries
+- a cross-BO **"Assign to Travel"** action on `Agency` that deliberately runs in `PRIVILEGED` mode, bypassing Travel's own read/fee/country checks for this one administrative operation
+
 ### Request Flow
 
 Schematic overview of the request path.
@@ -35,19 +49,6 @@ sequenceDiagram
   Buffer-->>Stream: Save confirmed
   deactivate Buffer
 ```
-
-**Implementing Restrictions**
-
-This guide walks through a concrete authorization scenario on the Flight Reference Scenario data model (`Travel` → `Booking`, plus a standalone `Agency` reference entity). It covers:
-
-- an **"Agent"** role that may read and change all Travels and Bookings
-- an **"Intern"** role that may read Travels and Bookings but never change them
-- a **Booking Fee limit** of 10,000: The limit is enforced through a shadow-field pattern rather than a hardcoded value, so the range can be adjusted in PFCG without touching the code:
-  - the editable **shadow field** `BookingFeeForEdit` (a transient input field that holds user-entered data but is never persisted directly) holds the user input; persisted `BookingFee` remains protected
-  - a determination copies an authorized shadow-field value to `BookingFee`
-  - a validation rejects a value outside the Agent's PFCG range and reports an error to the user
-- an **Agency value-help restriction**: users can view all Agencies, but when editing a Travel they can select only Agencies in PFCG-authorized countries
-- a cross-BO **"Assign to Travel"** action on `Agency` that deliberately runs in `PRIVILEGED` mode, bypassing Travel's own read/fee/country checks for this one administrative operation
 
 **Steps**
 
