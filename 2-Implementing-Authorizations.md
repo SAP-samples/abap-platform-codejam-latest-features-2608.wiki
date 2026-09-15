@@ -324,7 +324,7 @@ ENDCLASS.
 >
 > Using `/DMO/R__13` in `has_change_authorization` would be wrong: it would grant write access to anyone with read authorization.
 
-Because the BDEF now declares `authorization master ( global, instance )`, the framework also expects a `GET INSTANCE AUTHORIZATION` handler. The real implementation (country-based) arrives in section 3.1. Add this permissive stub now so sections 2 and 3.1 can be tested without a runtime dump:
+Because the BDEF now declares `authorization master ( global, instance )`, the framework also expects a `GET INSTANCE AUTHORIZATION` handler in the **`Travel` behavior pool** (Booking uses `authorization dependent by _Travel` and delegates to Travel — it never needs its own instance authorization handler). The real implementation (country-based) arrives in section 3.1. Add this permissive stub now so sections 2 and 3.1 can be tested without a runtime dump:
 
 ```abap
   METHOD get_instance_authorizations.
