@@ -69,7 +69,7 @@ For reference, consult the completed implementation in package `/DMO/FLIGHT_AUTH
 
 ### Prerequisites
 
-- Access to the AI6 ABAP system, logged on in ADT
+- Access to the [AI6 ABAP System](https://95dd9c04-b618-4e5c-beb1-be3d70277ded.abap-web.eu10.hana.ondemand.com/ui#Shell-home) in a SAP BTP ABAP environment (see **Technical Setup** in the sidebar)
 - Your own package to work in: per-participant packages `ZWORKSHOP_###_AUTH` (where `###` is your assigned participant number, e.g. `ZWORKSHOP_042_AUTH`) are **pre-provisioned on AI6 by the organizer**. Open your package in ADT and work inside it. Do not attempt to copy `ZWORKSHOP_###_AUTH` yourself; a plain package copy creates an empty shell without the contained development objects. `ZWORKSHOP_###_AUTH` is the shared, read-only template; do not modify it.
 
 > [!IMPORTANT]
