@@ -42,7 +42,7 @@ This guide walks through a concrete authorization scenario on the Flight Referen
 Schematic overview of the request path.
 
 ```mermaid
-%%{init: {'theme': 'base', 'themeVariables': {'background': '#ffffff', 'actorBkg': '#ffffff', 'actorBorder': '#202020', 'actorTextColor': '#202020', 'signalColor': '#303030', 'signalTextColor': '#202020', 'activationBkgColor': '#e5a11a', 'activationBorderColor': '#202020', 'labelBoxBkgColor': '#ffffff', 'labelBoxBorderColor': '#202020', 'labelTextColor': '#202020', 'loopTextColor': '#202020'}}}%%
+%%{init: {'themeVariables': {'activationBkgColor': '#e5a11a'}}}%%
 sequenceDiagram
   participant Stream
   participant Buffer
