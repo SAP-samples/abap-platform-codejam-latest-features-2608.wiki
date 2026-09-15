@@ -1,3 +1,45 @@
+## The Business Object
+
+
+
+You're looking at a small travel-management application, built as a draft-enabled RAP Business Object from the Flight Reference Scenario and running as a **SAP Fiori elements** app. Think of it as a mini booking tool with three things in it:
+
+- **Travels** are the heart of the app. A travel has a total price, a booking fee, and an assigned travel **agency**.
+- **Bookings** live inside a travel. Each travel can have several bookings, and every booking has a status (new, booked, or canceled).
+- **Agencies** are kept separately, in their own little directory. A travel just points to one of them. Each agency belongs to a country.
+
+On the UI, you can:
+
+- **Browse and open travels.** You start on a list of travels and click one to open its detail page, where you see the price, the booking fee, the chosen agency, and, further down, the list of bookings that belong to it.
+- **Create and edit travels.** Hit **Edit** (or **Create**) and the app opens a draft, so your work-in-progress is saved automatically as you type. When you're happy, press **Save** to make it official.
+- **Pick an agency from a search dialog.** The agency field comes with a **value help**, a searchable popup, so you don't have to memorize agency IDs.
+- **Book or cancel a booking** directly from the booking rows, using the **Book** and **Cancel Booking** buttons.
+- **Work with agencies on their own page**, where an **Assign to Travel** action lets you hook an agency up to an existing travel in one step.
+
+Right now, anyone who can open the app can see and change everything. That's exactly what this guide fixes. Everything below adds *authorization* on top of this already-working app. You won't build new screens or entities; you'll decide **who gets to see and do what**.
+
+---
+
+## The Two Roles: What Each Person Sees
+
+The whole point of this scenario is that two people can open the same app and have a completely different experience.
+
+### The Agent
+
+Agents can **see every travel and booking**, with nothing hidden. They can change data too, within two guardrails:
+
+- **Booking fee** is accepted only **up to 10,000**; a higher value is rejected with an error.
+- Agencies from **Germany (DE)** can't be assigned. They don't appear in the search dialog.
+
+### The Intern
+
+Interns are **read-only**. The Create, Edit, and Delete buttons are gone, and their view is filtered:
+
+- Travels with a **total price over 10,000** are hidden.
+- Bookings with the status **canceled** don't show up.
+
+---
+
 ## Feature Overview
 
 RAP Business Objects are unprotected by default. Every user who can reach the OData service can read and change every instance. Authorization closes that gap on four levels:
@@ -8,18 +50,18 @@ RAP Business Objects are unprotected by default. Every user who can reach the OD
 - **Precheck**: can reject a create or update before the record ever reaches persistence. It is an earlier, behavioral gate separate from the three authorization checks above.
 
 
-**Implementing Restrictions**
+**How We'll Implement It**
 
-This guide walks through a concrete authorization scenario on the Flight Reference Scenario data model (`Travel` → `Booking`, plus a standalone `Agency` reference entity). It covers:
+You already know *what* each role experiences from the sections above. Here is the mechanism behind it, on the Flight Reference Scenario data model (`Travel` → `Booking`, plus a standalone `Agency` reference entity):
 
-- an **"Agent"** role that may read and change all Travels and Bookings
-- an **"Intern"** role that may read Travels and Bookings but never change them
-- a **Booking Fee limit** of 10,000: The limit is enforced through a shadow-field pattern rather than a hardcoded value, so the range can be adjusted in PFCG without touching the code:
+- The **Intern's read filter** (hiding travels over 10,000 and canceled bookings) is enforced with **DCL/CDS access control**, driven by PFCG values rather than hardcoded conditions.
+- The **Agent's write rules** are enforced in the behavior pool: global authorization blocks the Intern from changing anything, and instance-level checks apply the Agent's guardrails.
+- The **Booking Fee limit** uses a **shadow-field pattern** rather than a hardcoded value, so the range can be adjusted in PFCG without touching the code:
   - the editable **shadow field** `BookingFeeForEdit` (a transient input field that holds user-entered data but is never persisted directly) holds the user input; persisted `BookingFee` remains protected
   - a determination copies an authorized shadow-field value to `BookingFee`
   - a validation rejects a value outside the Agent's PFCG range and reports an error to the user
-- an **Agency value-help restriction**: users can view all Agencies, but when editing a Travel they can select only Agencies in PFCG-authorized countries
-- a cross-BO **"Assign to Travel"** action on `Agency` that deliberately runs in `PRIVILEGED` mode, bypassing Travel's own read/fee/country checks for this one administrative operation
+- The **Agency value-help restriction** filters the search dialog so only Agencies in PFCG-authorized countries appear when editing a Travel.
+- A cross-BO **"Assign to Travel"** action on `Agency` deliberately runs in `PRIVILEGED` mode, bypassing Travel's own read/fee/country checks for this one administrative operation.
 
 
 **Steps**
@@ -236,10 +278,15 @@ lock dependent by _Travel
 authorization dependent by _Travel
 ```
 
+> [!IMPORTANT]
+> `strict ( 2 )` is a BO-wide mode. The moment you add it here and save, the **Travel projection BDEF** (`ZAU_C_TRAVEL###`) must be strict too, or it will not activate. Add `strict ( 2 );` right after its `projection;` line at the same time. (This is why the projection samples later in the guide already show `strict ( 2 );`.)
+
 > [!TIP]
 > After adding the `authorization master` and `authorization dependent` clauses to the BDEF and saving, ADT will show activation errors for the missing handler methods (`get_global_authorizations`, `get_instance_authorizations`). Use the ADT quick-fix (**Ctrl+1** on the error marker) to generate the handler stubs directly into the behavior pool. This is the standard developer workflow and saves writing the method signatures by hand.
 >
 > The handler code lives in the behavior pool class's **CCIMP include** (the *Local Types* tab in the class editor). This is the standard location for all local handler classes in a RAP behavior pool.
+
+Both handlers are declared and error together, so fill them in together. Start with the global handler:
 
 <details>
 <summary><strong>🔵 Click to expand: Travel pool: <code>get_global_authorizations</code> + <code>has_change_authorization</code></strong></summary>
@@ -293,14 +340,9 @@ ENDCLASS.
 
 </details>
 
-> [!NOTE]
-> **Two different authorization objects are in play here, and this is intentional.**
-> - **`/DMO/R__13`** is the *read* authorization object. It is used in the DCL roles (section 1.1) to filter which rows the user can see (activity `03`).
-> - **`/DMO/U__13`** is the *change* authorization object. It is used in `has_change_authorization` to decide whether the user may create, update, or delete (activities `01`, `02`, `06`). `/DMO/BF_13` is passed as `DUMMY` here, because the field value is irrelevant for a plain yes/no change check; only `ACTVT` matters.
->
-> Using `/DMO/R__13` in `has_change_authorization` would be wrong: it would grant write access to anyone with read authorization.
+`get_global_authorizations` uses one shared helper method (`has_change_authorization`) with one parameter (`activity`) for create and update/Edit instead of near-duplicate checks. Delete is allowed globally here and is gated later by the instance-level country and activity `06` checks. Note `%action-Edit` is set alongside `%update`: entering edit mode on a draft-enabled BO is itself gated by the update check. This matters for UX: without the `%action-Edit` line, an Intern could click **Edit**, enter an edit session, and create a draft, only to have the save blocked later. Gating `%action-Edit` prevents that dead-end by hiding or disabling the Edit button for unauthorized users before they begin.
 
-Because the BDEF now declares `authorization master ( global, instance )`, the framework also expects a `GET INSTANCE AUTHORIZATION` handler in the **`Travel` behavior pool** (Booking uses `authorization dependent by _Travel` and delegates to Travel, so it never needs its own instance authorization handler). The real implementation (country-based) arrives in section 3.1. Add this permissive stub now so sections 2 and 3.1 can be tested without a runtime dump:
+Now the instance handler. Because the BDEF declares `authorization master ( global, instance )`, the framework also expects a `GET INSTANCE AUTHORIZATION` handler in the **`Travel` behavior pool** (Booking uses `authorization dependent by _Travel` and delegates to Travel, so it never needs its own instance authorization handler). The real, country-based implementation arrives in section 3.1; for now, add this permissive stub so sections 2 and 3.1 can be tested without a runtime dump:
 
 ```abap
   METHOD get_instance_authorizations.
@@ -313,7 +355,12 @@ Because the BDEF now declares `authorization master ( global, instance )`, the f
 
 Section 3.1.2 replaces this stub with the full country-authorization logic.
 
-`get_global_authorizations` uses one shared helper method (`has_change_authorization`) with one parameter (`activity`) for create and update/Edit instead of near-duplicate checks. Delete is allowed globally here and is gated later by the instance-level country and activity `06` checks. Note `%action-Edit` is set alongside `%update`: entering edit mode on a draft-enabled BO is itself gated by the update check. This matters for UX: without the `%action-Edit` line, an Intern could click **Edit**, enter an edit session, and create a draft, only to have the save blocked later. Gating `%action-Edit` prevents that dead-end by hiding or disabling the Edit button for unauthorized users before they begin.
+> [!NOTE]
+> **Two different authorization objects are in play here, and this is intentional.**
+> - **`/DMO/R__13`** is the *read* authorization object. It is used in the DCL roles (section 1.1) to filter which rows the user can see (activity `03`).
+> - **`/DMO/U__13`** is the *change* authorization object. It is used in `has_change_authorization` to decide whether the user may create, update, or delete (activities `01`, `02`, `06`). `/DMO/BF_13` is passed as `DUMMY` here, because the field value is irrelevant for a plain yes/no change check; only `ACTVT` matters.
+>
+> Using `/DMO/R__13` in `has_change_authorization` would be wrong: it would grant write access to anyone with read authorization.
 
 > [!IMPORTANT]
 > <a id="ref-pitfall-4"></a>When a BDEF declares `authorization master ( global )` or `( global, instance )` on an entity, **the behavior pool must implement `GET GLOBAL AUTHORIZATION`**. Omitting the handler does not prevent activation, but causes a runtime dump when Fiori Elements first queries the entity (`CX_RAP_HANDLER_NOT_IMPLEMENTED`, message `RAP_RUNTIME006`). See [Pitfall 4](#4-get-global-authorization-is-mandatory-the-moment-its-declared).
