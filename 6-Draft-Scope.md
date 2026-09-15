@@ -61,7 +61,7 @@ Your prompt could look like this:
 ```
 Create a transactional application for travels.
 Create a root entity for travel.
-**As the first field after the key fields, add the field agency_uuid to hold foreign keys.**
+As the first field after the key fields, add the field agency_uuid to hold foreign keys.
 Add some fields like travel_id, begin_date, end_date, total_price, currency_code and description with meaningful names.
 Create all repository objects with the prefix 'DS_' and the suffix '###'.
 ```
