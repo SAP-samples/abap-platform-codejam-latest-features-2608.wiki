@@ -1,7 +1,5 @@
 ## Introduction
 
-
-
 You're looking at a small travel-management application, built as a draft-enabled RAP Business Object from the Flight Reference Scenario and running as a **SAP Fiori elements** app. Think of it as a mini booking tool with three things in it:
 
 - **Travels** are the heart of the app. A travel has a total price, a booking fee, and an assigned travel **agency**.
@@ -104,7 +102,7 @@ For reference, consult the completed implementation in package `/DMO/FLIGHT_AUTH
 ### Prerequisites
 
 - Access to the [AI6 ABAP System](https://95dd9c04-b618-4e5c-beb1-be3d70277ded.abap-web.eu10.hana.ondemand.com/ui#Shell-home) in a SAP BTP ABAP environment (see **Technical Setup** in the sidebar)
-- Your own package to work in: per-participant packages `ZWORKSHOP_###_AUTH` (where `###` is your assigned participant number, e.g. `ZWORKSHOP_042_AUTH`) are **pre-provisioned on AI6 by the organizer**. Open your package in ADT and work inside it. Do not attempt to copy `ZWORKSHOP_###_AUTH` yourself; a plain package copy creates an empty shell without the contained development objects. `ZWORKSHOP_###_AUTH` is the shared, read-only template; do not modify it.
+- Your own package to work in: each participant gets a pre-provisioned package `ZWORKSHOP_###_AUTH` (where `###` is your assigned participant number, e.g. `ZWORKSHOP_042_AUTH`), **created on AI6 by the organizer** and already filled with the starting RAP BO. Open your package in ADT and work inside it. It is yours to modify; you do not need to copy anything.
 
 > [!IMPORTANT]
 > `ZWORKSHOP_###_AUTH` already contains the generated RAP BO for `Travel` (root, draft-enabled) with a composition child `Booking` and a standalone `Agency` reference entity, exposed as an OData V4 UI service. No BO generation is required.
@@ -568,9 +566,9 @@ METHOD copyBookingFeeForEdit.
 ENDMETHOD.
 ```
 
-`validateBookingFeeForEdit` is a genuinely new method; declare it in the BDEF (section 2.1) and implement it from scratch.
+`validateBookingFeeForEdit` is a genuinely new method. Its BDEF declaration is already in the section 2.1 listing; implement the method body from scratch as shown below.
 
-Also add the declaration and implementation for the two precheck handlers (required because section 2.1 adds `create ( precheck )` and `update ( precheck )`) and for `get_instance_features` (required because section 2.1 adds `field ( features : instance ) AgencyUUID`). These three handlers are not in the starting template. All share the same method signatures and use `read_agencies` / `is_country_authorized` from section 3.1.2; add stub implementations now and complete them when you reach section 3.1.2, or copy the finished versions from `/DMO/FLIGHT_AUTH` directly.
+The BDEF from section 2.1 also declares two prechecks (`create ( precheck )` / `update ( precheck )`) and instance feature control (`field ( features : instance ) AgencyUUID`), so the pool needs `precheck_create`, `precheck_update`, and `get_instance_features` too. All three build on `read_agencies` / `is_country_authorized`, which you add in section 3.1.2, so the cleanest path is to jump ahead and take their finished versions from there (or from `/DMO/FLIGHT_AUTH`) in one pass. If you prefer to activate now and return later, give them empty bodies (no entries added to `failed`/`reported`) so the pool compiles, then complete them in section 3.1.2.
 
 Signatures:
 
@@ -632,36 +630,6 @@ The `%state_area` on both appended entries matters: it lets a later, passing val
 ---
 
 ### 3.1. Implement ValueHelp restriction for Agency
-
-### Request Flow
-
-Schematic overview of the request path.
-
-```mermaid
-%%{init: {'themeVariables': {'activationBkgColor': '#e5a11a'}}}%%
-sequenceDiagram
-  participant Stream
-  participant Buffer
-  participant DB
-
-  Stream->>Stream: Precheck
-  Stream->>Buffer: Edit request
-  activate Buffer
-  Buffer->>Buffer: Authorization handler
-  Buffer-->>Stream: Edit accepted
-  deactivate Buffer
-
-  Stream->>Buffer: Save request
-  activate Buffer
-  Buffer->>Buffer: Validation
-  Buffer->>DB: Save
-  activate DB
-  DB-->>Buffer: Save confirmed
-  deactivate DB
-  Buffer-->>Stream: Save confirmed
-  deactivate Buffer
-```
-
 
 Do not hardcode an excluded country. Reuse the existing `/DMO/TRVL` authorization object and its `/DMO/CNTRY` field so that PFCG determines the countries available to each role. The same `is_country_authorized` check is used by the value help, precheck, feature control, and draft resume.
 
@@ -970,12 +938,10 @@ ENDCLASS.
 
 The fourth call site is the draft `resume` handler. `RESUME` is **normally fully managed**: the framework handles re-entry into an edit session without any pool implementation. The reference deliberately overrides this with a custom check that re-runs `is_country_authorized` on resume. Without the override, a user whose country authorization was revoked since they last saved the draft can resume and submit it without the restriction being re-evaluated.
 
-Add `draft action Resume` to the Travel BDEF's behavior definition block (alongside the other `draft action` declarations):
+You already switched the BDEF declaration to `draft action Resume with additional implementation` back in section 2.1; that keyword is what makes the framework call the `resume` method below in addition to the standard managed resume. Now add the method itself.
 
-```diff
--draft action Resume;
-+draft action Resume with additional implementation;
-```
+> [!WARNING]
+> If the BDEF still reads plain `draft action Resume;`, the `resume` method is **never called**, and this fails silently: no syntax error, no activation error, no dump. The country re-check simply does not run. Make sure the declaration reads `draft action Resume with additional implementation` (as shown in the full BDEF in section 2.1).
 
 <details>
 <summary><strong>🔵 Click to expand: Travel pool: <code>resume</code> draft-action override (country re-check on resume)</strong></summary>
@@ -1370,10 +1336,6 @@ Building the input from `VALUE #( FOR row IN rows ( key = row-key ) )` produces 
 *(referenced from [section 2](#ref-pitfall-6))*
 
 `AUTHORITY-CHECK OBJECT ... ID 'FIELD' FIELD value` evaluates the value ranges assigned to that field in PFCG. For the Booking Fee limit, do not hardcode the amount in ABAP: convert the fee to the authorization-key format and let `AUTHORITY-CHECK` evaluate it with activity `02`. This makes the roles behave differently while the limit remains solely in PFCG.
-
----
-
-## Feature Enhancement Ideas
 
 ---
 
