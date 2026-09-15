@@ -75,10 +75,10 @@ For reference, consult the completed implementation in package `/DMO/FLIGHT_AUTH
 ### Prerequisites
 
 - Access to the AI6 ABAP system, logged on in ADT
-- Your own package to work in: per-participant packages `ZDEVELOPER_###_AUTH` (where `###` is your assigned participant number, e.g. `ZDEVELOPER_042_AUTH`) are **pre-provisioned on AI6 by the organizer**. Open your package in ADT and work inside it. Do not attempt to copy `ZDEVELOPER_###_AUTH` yourself; a plain package copy creates an empty shell without the contained development objects. `ZDEVELOPER_###_AUTH` is the shared, read-only template; do not modify it.
+- Your own package to work in: per-participant packages `ZWORKSHOP_###_AUTH` (where `###` is your assigned participant number, e.g. `ZWORKSHOP_042_AUTH`) are **pre-provisioned on AI6 by the organizer**. Open your package in ADT and work inside it. Do not attempt to copy `ZWORKSHOP_###_AUTH` yourself; a plain package copy creates an empty shell without the contained development objects. `ZWORKSHOP_###_AUTH` is the shared, read-only template; do not modify it.
 
 > [!IMPORTANT]
-> `ZDEVELOPER_###_AUTH` already contains the generated RAP BO for `Travel` (root, draft-enabled) with a composition child `Booking` and a standalone `Agency` reference entity, exposed as an OData V4 UI service. No BO generation is required.
+> `ZWORKSHOP_###_AUTH` already contains the generated RAP BO for `Travel` (root, draft-enabled) with a composition child `Booking` and a standalone `Agency` reference entity, exposed as an OData V4 UI service. No BO generation is required.
 >
 > It also contains the `BookingFeeForEdit` shadow field, the `copyBookingFeeForEdit` determination, the `bookBooking`/`cancelBooking` actions, the unrestricted `ZAU_I_AGENCYVH###` value help, and the message class `/DMO/CM_FLIGHT_AU` (messages `001`, `002`) used by the handlers you add. Sections 2 and 3.1 identify the pre-built components and the required additions.
 
@@ -225,7 +225,7 @@ define role ZAU_R_BOOKING_D### {
 
 **1.2 Activate the DCL check on every exposed entity**
 
-All six entities (`ZAU_R_TRAVEL###`, `ZAU_R_BOOKING###`, `ZAU_R_TRAVEL_D###`, `ZAU_R_BOOKING_D###`, `ZAU_C_TRAVEL###`, and `ZAU_C_BOOKING###`) start out with `@AccessControl.authorizationCheck: #NOT_REQUIRED` in `ZDEVELOPER_###_AUTH`. Switch every one of them to `#CHECK`. A DCL role is evaluated by the framework regardless of this setting; `#NOT_REQUIRED` instead suppresses the activation-time warning that a CDS view has no assigned DCL role. Leaving an entity on `#NOT_REQUIRED` after adding a DCL role suppresses the warning but does not affect runtime evaluation; the role is still applied.
+All six entities (`ZAU_R_TRAVEL###`, `ZAU_R_BOOKING###`, `ZAU_R_TRAVEL_D###`, `ZAU_R_BOOKING_D###`, `ZAU_C_TRAVEL###`, and `ZAU_C_BOOKING###`) start out with `@AccessControl.authorizationCheck: #NOT_REQUIRED` in `ZWORKSHOP_###_AUTH`. Switch every one of them to `#CHECK`. A DCL role is evaluated by the framework regardless of this setting; `#NOT_REQUIRED` instead suppresses the activation-time warning that a CDS view has no assigned DCL role. Leaving an entity on `#NOT_REQUIRED` after adding a DCL role suppresses the warning but does not affect runtime evaluation; the role is still applied.
 
 > [!TIP]
 > <a id="ref-pitfall-1"></a>If the parser rejects `aspect pfcg_auth` ("Unexpected token", expects only `aspect user`), your system runs an ABAP release older than 7.40 SP08, the minimum required for `aspect pfcg_auth` in CDS DCL. Use a literal condition (`where TotalPrice <= 10000;`) and differentiate Agent and Intern only on the modify side (section 2); see [Pitfall 1](#1-not-every-abap-release-supports-aspect-pfcg_auth-in-dcl).
@@ -589,7 +589,7 @@ Do not hardcode an excluded country. Reuse the existing `/DMO/TRVL` authorizatio
 
 **3.1.1 The restricted value-help view**
 
-`ZAU_I_AGENCYVH###` already exists in your copy of `ZDEVELOPER_###_AUTH`, with the same fields and annotations shown below, except `@AccessControl.authorizationCheck` currently reads `#NOT_REQUIRED`. Flip it to `#CHECK`, then add the DCL role, which is genuinely new. The value help enforces the restriction with `aspect pfcg_auth` against `/DMO/TRVL`/`/DMO/CNTRY`, using the same mechanism as section 1, not a literal `<> 'DE'`:
+`ZAU_I_AGENCYVH###` already exists in your copy of `ZWORKSHOP_###_AUTH`, with the same fields and annotations shown below, except `@AccessControl.authorizationCheck` currently reads `#NOT_REQUIRED`. Flip it to `#CHECK`, then add the DCL role, which is genuinely new. The value help enforces the restriction with `aspect pfcg_auth` against `/DMO/TRVL`/`/DMO/CNTRY`, using the same mechanism as section 1, not a literal `<> 'DE'`:
 
 ```
 @AccessControl.authorizationCheck: #CHECK
@@ -674,7 +674,7 @@ CLASS lhc_Travel IMPLEMENTATION.
 
 Add `is_country_authorized` and `read_agencies` to the **CCIMP include** of `ZAU_BP_R_TRAVEL###` (the *Local Types* tab in the class editor). The `read_agencies` declaration and its deduplication logic already exist in the template; only the `SELECT` change below is needed.
 
-The declaration and the logic that removes duplicate Agency UUIDs already exist in the **`ZDEVELOPER_###_AUTH` starter package pool** (your starting point). Only the `SELECT` statement requires one change — add `WITH PRIVILEGED ACCESS`:
+The declaration and the logic that removes duplicate Agency UUIDs already exist in the **`ZWORKSHOP_###_AUTH` starter package pool** (your starting point). Only the `SELECT` statement requires one change — add `WITH PRIVILEGED ACCESS`:
 
 ```abap
   SELECT FROM ZAU_R_AGENCY### WITH PRIVILEGED ACCESS

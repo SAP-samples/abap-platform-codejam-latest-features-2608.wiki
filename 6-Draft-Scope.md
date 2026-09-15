@@ -40,7 +40,7 @@ If you get stuck or need a reference point, you may always refer to this [simple
 ### 1. Generate two separate Business Objects
 
 > [!IMPORTANT]  
-> For organization purposes, please use the pre-generated feature-specific package for Draft Scope in AI5: `ZDEVELOPER_###_DRAFTSCOPE`
+> For organization purposes, please use the pre-generated feature-specific package for Draft Scope in AI5: `ZWORKSHOP_###_DRAFTSCOPE`
 
 In this example, we will create the two separate, draft-enabled BOS _Agency_ and _Travel_.
 

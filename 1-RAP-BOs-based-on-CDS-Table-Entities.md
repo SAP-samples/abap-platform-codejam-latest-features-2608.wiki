@@ -54,7 +54,7 @@ This guide provides links to official documentation on the SAP Help Portal, that
 ### 1. Generate a RAP BO Based on Table Entities
 
 > [!IMPORTANT]  
-> For organization purposes, please use the pre-generated feature-specific package for Table Entities in the system: `ZDEVELOPER_###_TABENT`
+> For organization purposes, please use the pre-generated feature-specific package for Table Entities in the system: `ZWORKSHOP_###_TABENT`
 
 The goal is to...
 - generate a draft-enabled RAP BO using **table entities** as the persistence layer,
@@ -64,7 +64,7 @@ The entities and data fields you want to use for your application are entirely u
 
 #### Option A — Using the generator in ADT in Eclipse
 
-Launch the _OData UI Service from Scratch_ generator via the context menu on the provided package `ZDEVELOPER_###_TABENT`**→ Generate ABAP Repository Objects**. Select **OData UI Service from Scratch** from the list and confirm.
+Launch the _OData UI Service from Scratch_ generator via the context menu on the provided package `ZWORKSHOP_###_TABENT`**→ Generate ABAP Repository Objects**. Select **OData UI Service from Scratch** from the list and confirm.
 
 In the wizard, work through the initial steps until you reach the **Configure Generator** step. There you will find a radio button labeled **Use CDS Table Entities** — make sure to select it before proceeding.
 
@@ -91,7 +91,7 @@ Your prompt could look like this, where `###` is your assigned participant numbe
 Create a draft-enabled RAP BO with a root entity for travels and a child entity for bookings. 
 Add some fields like end_date, start_date, total_price and description with meaningful names. 
 Use **table entities** as the persistence layer. 
-Create all repository objects in the package ZDEVELOPER_###_TABENT with the prefix 'TE_' and the suffix '###'.
+Create all repository objects in the package ZWORKSHOP_###_TABENT with the prefix 'TE_' and the suffix '###'.
 ```
 After generating your BO, launch the Fiori Elements App Preview from the Service Binding artifact to verify that the UI service works end-to-end as expected.
 
@@ -119,7 +119,7 @@ You need one access control for each draft table entity, for example:
 3. Fill in the required fields:
    - **Name**: use a meaningful DCL name for the draft entity, for example `ZTE_R_TRAVEL_D###`
    - **Description**: describe that the role protects the draft table entity
-   - **Package**: use your feature package `ZDEVELOPER_###_TABENT`
+   - **Package**: use your feature package `ZWORKSHOP_###_TABENT`
    - **Transport Request**: select or create your transport request
 4. In the template selection step, choose `defineRoleWithInheritedConditions`.
 5. Finish the wizard.
@@ -157,7 +157,7 @@ You can also create the draft DCL artifacts directly in VS Code with your ABAP p
 1. Open the Command Palette with `Ctrl+Shift+P`.
 2. Run **ABAP: Create ABAP Repository Object**.
 3. Select **Access Control** as the repository object type.
-4. Select the package `ZDEVELOPER_###_TABENT`.
+4. Select the package `ZWORKSHOP_###_TABENT`.
 5. Enter the DCL object name for the draft table entity, for example `ZTE_R_TRAVEL_D###`.
 6. Enter a meaningful description. 
 7. Choose the CDS entity for which you want to create the access control. 
