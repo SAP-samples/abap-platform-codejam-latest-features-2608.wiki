@@ -95,7 +95,7 @@ For reference, consult the completed implementation in package `/DMO/FLIGHT_AUTH
 > [!IMPORTANT]
 > `ZWORKSHOP_###_AUTH` already contains the generated RAP BO for `Travel` (root, draft-enabled) with a composition child `Booking` and a standalone `Agency` reference entity, exposed as an OData V4 UI service. No BO generation is required.
 >
-> It also contains the `BookingFeeForEdit` shadow field, the `copyBookingFeeForEdit` determination, the `bookBooking`/`cancelBooking` actions, the unrestricted `ZAU_I_AGENCYVH###` value help, and the message class `/DMO/CM_FLIGHT_AU` (messages `001`, `002`) used by the handlers you add. Sections 2 and 3.1 identify the pre-built components and the required additions.
+> It also contains the `BookingFeeForEdit` shadow field, the `copyBookingFeeForEdit` determination, the `bookBooking`/`cancelBooking` actions, the unrestricted `ZAU_I_AGENCYVH###` value help (already bound to `AgencyUUID` in `ZAU_C_TRAVEL###`), and the message class `/DMO/CM_FLIGHT_AU` (messages `001`, `002`) used by the handlers you add. Sections 2 and 3.1 identify the pre-built components and the required additions.
 
 
 ---
@@ -656,7 +656,7 @@ CLASS lhc_Travel IMPLEMENTATION.
 ENDCLASS.
 ```
 
-Bind the value help `ZAU_I_AGENCYVH###` to `AgencyUUID` in the Travel projection view (`ZAU_C_TRAVEL###`) by adding `@Consumption.valueHelpDefinition` on the `AgencyUUID` field — this is a metadata annotation change only; the field is already projected. Open `ZAU_C_TRAVEL###` in ADT and replace the plain `AgencyUUID,` field projection with:
+The value help `ZAU_I_AGENCYVH###` is **already bound** to `AgencyUUID` in the Travel projection view (`ZAU_C_TRAVEL###`) — the `@Consumption.valueHelpDefinition` annotation ships in the template, so no projection change is required here. The binding starts enforcing the country restriction automatically once you add the DCL role above. Open `ZAU_C_TRAVEL###` in ADT and confirm the `AgencyUUID` field carries this binding:
 
 ```
 @Consumption.valueHelpDefinition: [ {
