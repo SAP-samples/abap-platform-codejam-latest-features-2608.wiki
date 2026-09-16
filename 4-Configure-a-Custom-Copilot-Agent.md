@@ -1,6 +1,6 @@
 ## Feature Overview
 
-In the RAP world, the requirement to create a ABAP RAP Business Object is the very first step to start with. Among various existing helpers, now it is also possible to use an actual Custom Agent as your assistant for this step. The idea of this guide is to help you configure such an Agent through an iterative process: prompt the agent to perform a task, observe the result, and let the agent persist learned best practices in MD files. 
+In the RAP world, the requirement to create a ABAP RAP Business Object is the very first step to start with. Among various existing helpers, now it is also possible to use a Custom Agent as your assistant for this step. The idea of this guide is to help you configure such an Agent through an iterative process by: prompting the agent to perform a task, observing the result, and letting the agent persist learned best practices in MD files. 
 Get your own experience and enjoy the development journey!
 
 >#### 💡 Development Effort: **M**  💡
@@ -33,7 +33,7 @@ It tells Copilot things like:
 * what kind of task input it expects
 
 > [!IMPORTANT] 
-> Please first ensure that your ADT MCP Server is running as below, by enabling it via Visual Studio Code Settings. 
+> Please first ensure that your ADT MCP Server is running as below by enabling it via Visual Studio Code Settings. 
 
 <img width="1111" height="358" alt="whiteadtmcpenabled" src="https://github.tools.sap/user-attachments/assets/28a14997-9ffb-4e0c-a4fa-9f0a27b88290" />
 
@@ -97,15 +97,14 @@ Replace `###` with your participant number in the Agent instructions above. You 
 You can certainly change your suffix also directly to the MD file. Save the MD file (Ctrl+S / Cmd+S).
 
 ## 5. Create your RAP Business Object based on your initial instructions 
-Now that you have some initial instructions to your RAP 
-Agent, let us create our RAP Business Object. Here is a list of some prompts/rules you can start with: 
+Now that you have some initial instructions to your RAP Agent, let us create our RAP Business Object. Here is a list of some prompts/rules you can start with: 
  1. Give the following prompt in your Copilot Chat: `Create a RAP managed Travel Business Object with Table Entities.`
  Your RAP Agent will read your MD file and follow the current rules given. Namely, it should create the artifacts at the package you specified and use   the naming convention you defined. Before doing any change, it will show the steps and always inform and ask you for your allowance, like below:
- 
- * Run abap Generators-list generators 
 
 >[!Note]
 > Please do not expect an identical sequence of running MCP servers. Important is that you are informed and able to allow all changes. 
+
+ * Run abap Generators-list generators 
 
 <img width="1049" height="486" alt="1listgenerators" src="https://github.tools.sap/user-attachments/assets/5f4d8d0c-9435-446c-a9ca-c622b2651de7" />
 
@@ -125,7 +124,7 @@ Agent, let us create our RAP Business Object. Here is a list of some prompts/rul
 <img width="970" height="299" alt="4generateobjects" src="https://github.tools.sap/user-attachments/assets/1cf9e9cb-632b-42cf-862f-1465abf5b41b" />
 
 
- * Activation of objects: The generation of the RAP Business Object will take some seconds. After you allow the changes, as a result you should see a RAP managed Business Object created for you in your package in AI6. All your RAP Business Objects artifacts should be active. You just need to publish your Service Binding and activate it as the Copilot Chat suggests you. 
+ * Activation of objects: The generation of the RAP Business Object will take some seconds. After you allow the changes, as a result you should see a RAP managed Business Object created for you in your package in AI6. All your RAP Business Objects artifacts should be active. 
 
 <img width="675" height="323" alt="ActivationSuccessful" src="https://github.tools.sap/user-attachments/assets/4d4c5781-f016-4579-9f16-32c431376e5b" />
 
@@ -136,7 +135,7 @@ Agent, let us create our RAP Business Object. Here is a list of some prompts/rul
 
 ## 6. Add a new field to your RAP Business Object
 
- 1. In case you need to add a new field to your BO, this is easily achievable with your RAP Agent. Give the following prompt to the chat: `Add a new field named MyRAPField046 of type char to my BO`. Your RAP Agent will ask you for the allowance to add the field in the corresponding artifacts like below: 
+ 1. In case you need to add a new field to your BO, this is easily achievable with your RAP Agent. Give the following prompt to the chat: `Add a new field named MyRAPField### of type char to my BO`. Your RAP Agent will ask you for the allowance to add the field in the corresponding artifacts like below: 
 
 <img width="988" height="150" alt="allowaddfields" src="https://github.tools.sap/user-attachments/assets/394d09a4-9c06-484c-ae8e-08d59102cf7f" />
 
@@ -148,6 +147,8 @@ Agent, let us create our RAP Business Object. Here is a list of some prompts/rul
 
 <img width="983" height="693" alt="projection" src="https://github.tools.sap/user-attachments/assets/957d799c-164b-4fc6-b7fa-4a492c5b2802" />
 
+> [!IMPORTANT] 
+> The Agent sometimes might not add the field to your Metadata Extension. In case it does not, please add it via the prompt: `Add the field MyRAPField### to my MetaDataExtension.`  
 
  2. Persist the rule to your MD file by prompting in the chat: `Persist the "Add a field named MyRAPField### of type char" as a rule `. This will adjust your MD file accordingly. 
 
@@ -162,7 +163,7 @@ Agent, let us create our RAP Business Object. Here is a list of some prompts/rul
 <img width="976" height="258" alt="determination_allow_changes" src="https://github.tools.sap/user-attachments/assets/4c9862e0-6204-453a-8e4a-da75e1daf80c" />
 
 
- The added determination can be seen at the BDEF:
+ The added syntax for the determination can be seen at the BDEF:
 
 <img width="1217" height="607" alt="bdef_det" src="https://github.tools.sap/user-attachments/assets/157f72e9-a542-4053-9575-85f7a16245ad" />
  
@@ -171,7 +172,7 @@ Agent, let us create our RAP Business Object. Here is a list of some prompts/rul
 <img width="1223" height="690" alt="bil_det" src="https://github.tools.sap/user-attachments/assets/db8667bd-fb1e-4f18-923e-4d369648c2ba" />
 
 
- 2. Persist the rule to your MD file. Similarly, as at the example above, you can persist this rule to your MD file, so that when generating the RAP Business Object, this determination will be included. If you are at the same session, just add the prompt `Persist this determination to my MD file` and the RAP Agent will add this to your MD file like below: 
+ 2. Persist the rule to your MD file. Similarly, as at the example above, you can persist this rule to your MD file, so that when generating the next RAP Business Object, this determination will be included. If you are at the same session, just add the prompt `Persist this determination to my MD file` and the RAP Agent will add this to your MD file like below: 
 
 <img width="1180" height="623" alt="persist_det_keep" src="https://github.tools.sap/user-attachments/assets/6e605c1e-ff89-4b8e-b574-e473992c63ca" />
 
@@ -180,24 +181,25 @@ Agent, let us create our RAP Business Object. Here is a list of some prompts/rul
 <img width="1318" height="400" alt="UI_DET" src="https://github.tools.sap/user-attachments/assets/59c3dad5-cadf-4314-81bb-25be403752bf" />
 
 
-## 8. Create another Business BO using the updaded RAP Agent 
+## 8. Create another ABAP RAP Business BO with all rules included 
 
-As you may noticed, for simplicity reasons we added the rules for the RAP Agent step by step. Now, that we have these rules persisted in our md, let us use the RAP Agent again and see the advantage of this Agent that does the recursive tasks customized accoriding to our needs. With the rules set, your RAP Agent will always generate a RAP Business Object: 
+As you may noticed, for simplicity reasons we added the rules for your RAP Agent step by step. Now, that we have these rules persisted in our MD file, let us use the RAP Agent again to create another Busines Objects and see its advantage.  With the rules set, your RAP Agent will always generate a RAP Business Object: 
 *  at the defined package
 *  include the determination for the Business Object
 *  include the field MyRAPField### 
 
-For this task, inside your `ZWORKSHOP_###_AGENT` package, please create a subpackage named `ZWORKSHOP_###_AGENT_2` and adjust this to your MD file.  Give the prompt `Create a RAP managed Trip Business Object with Table Entities.` (Choose "Trip" or another name for your artifacts to avoid existing global names). Your RAP Agent will now create your second RAP Business Object at your `ZWORKSHOP_###_AGENT_2` subpackage with all the rules defined at the MD file as it states: 
+For this task, inside your `ZWORKSHOP_###_AGENT` package, please create a subpackage named `ZWORKSHOP_###_AGENT_2` and adjust your MD file, accordingly: 
+`- Package for all objects: `ZWORKSHOP_046_AGENT_2`.
+Give the prompt `Create a RAP managed Trip Business Object with Table Entities.` Please cChoose "Trip" or another name for your artifacts to avoid existing global names. Your RAP Agent will now create your second RAP Business Object at your `ZWORKSHOP_###_AGENT_2` subpackage with all the rules defined at the MD file as it below: 
 
 <img width="969" height="186" alt="newBO" src="https://github.tools.sap/user-attachments/assets/a4f03325-039b-4e76-9745-46ec33722bd9" />
 
 <img width="936" height="350" alt="newBOActivated" src="https://github.tools.sap/user-attachments/assets/166b3cf6-7d46-4fd3-ac8f-b7c9b2b576b3" />
 
 
-
 ## 9. Be creative! 
 
-Your Agent should be your helping hand, so feel free to test exploratively, give various prompts and change the rules accordingly!
+Your Agent should be your helping hand, so feel free to test exploratively, give various prompts and change the rules accordingly. 
 Some other prompts/rules you can try: 
 
  * Add a new entity to my BO.
@@ -206,7 +208,7 @@ Some other prompts/rules you can try:
   
  * Add side effects on field X. 
 
- * For each field add a validation that ensures that no field is initial
+ * For each field add a validation that ensures that no field is initial. 
 
 ## 10. OPTIONAL: Configure Custom Agent in ADT Eclipse 
 
