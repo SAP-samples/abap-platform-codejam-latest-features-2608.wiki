@@ -104,10 +104,12 @@ Now that you have some initial instructions to your Custom Agent, let us create 
  * Run ABAP Destinations-get list
 
 >[!Note]
->The following exercises screenshots show UIA as destination. Please keep in mind that your destination is AI6. 
-> Please do not expect an identical sequence of running MCP servers. Important is that you should be informed and able to allow. 
+> Please do not expect an identical sequence of running MCP servers. Important is that you are informed and able to allow all changes. 
 
- <img width="1238" height="920" alt="1_ABAP_lisdestinations_allow" src="https://github.tools.sap/user-attachments/assets/2818e0fa-9bbf-480d-954d-b437b865c505" />
+<img width="1238" height="920" alt="1_ABAP_lisdestinations_allow" src="https://github.tools.sap/user-attachments/assets/2818e0fa-9bbf-480d-954d-b437b865c505" />
+
+<img width="1049" height="486" alt="1listgenerators" src="https://github.tools.sap/user-attachments/assets/5f4d8d0c-9435-446c-a9ca-c622b2651de7" />
+
  
  * Run abap_generators-get schema
 
