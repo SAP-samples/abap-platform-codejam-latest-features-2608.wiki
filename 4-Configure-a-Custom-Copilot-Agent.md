@@ -187,7 +187,7 @@ As you may noticed, for simplicity reasons we added the rules for the RAP Agent 
 *  include the determination for the Business Object
 *  include the field MyRAPField### 
 
-For this task, please ensure to create a subpackage named: ZWORKSHOP_###_AGENT_2 and adjust this to your MD file. 
+For this task, please ensure that inside your ZWORKSHOP_###_AGENT to create a subpackage named: ZWORKSHOP_###_AGENT_2 and adjust this to your MD file.  Give the prompt ´Create a RAP managed Business Object with Table Entities.` Your RAP Agent will now create your second RAP Business Object at your ZWORKSHOP_###_AGENT_2  with all the rules defined at the MD file. 
 
 ## 9. Be creative! 
 
