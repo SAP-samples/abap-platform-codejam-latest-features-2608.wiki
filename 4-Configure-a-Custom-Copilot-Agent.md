@@ -194,10 +194,7 @@ For this task, inside your `ZWORKSHOP_###_AGENT` package, please create a subpac
 
 Give the prompt `Create a RAP managed Trip Business Object with Table Entities.` Please choose "Trip" or another name for your artifacts to avoid the existing global names. Your RAP Agent will now create your second RAP Business Object at your package `ZWORKSHOP_###_AGENT_TripBO` subpackage with all the rules defined at the MD file as it below: 
 
-<img width="969" height="186" alt="newBO" src="https://github.tools.sap/user-attachments/assets/a4f03325-039b-4e76-9745-46ec33722bd9" />
-
-<img width="936" height="350" alt="newBOActivated" src="https://github.tools.sap/user-attachments/assets/166b3cf6-7d46-4fd3-ac8f-b7c9b2b576b3" />
-
+<img width="948" height="482" alt="newBOactivated" src="https://github.tools.sap/user-attachments/assets/96caac35-4d4b-4967-ba2e-2607f39eef1e" />
 
 ## 9. Be creative! 
 
