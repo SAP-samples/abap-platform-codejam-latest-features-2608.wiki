@@ -141,27 +141,21 @@ Now that you have some initial instructions to your Custom Agent, let us create 
 
  Once allowed, you can check that the field is added to all corresponding layers to your BO like below: 
 
-<img width="1044" height="334" alt="image" src="https://github.tools.sap/user-attachments/assets/55b99126-81a5-4abf-bf6c-2a30d90b9b23" />
-
-<img width="1044" height="875" alt="image" src="https://github.tools.sap/user-attachments/assets/ed327696-e68b-4c0f-a3db-7db37e0f438d" />
-
-<img width="902" height="751" alt="image" src="https://github.tools.sap/user-attachments/assets/5633efef-fd49-4370-89dc-96bfc855e1f8" />
-
 <img width="863" height="680" alt="root" src="https://github.tools.sap/user-attachments/assets/5b3c6549-41ab-4a2c-bed8-4ff1a6e6a0fd" />
 
 <img width="613" height="484" alt="drafroot" src="https://github.tools.sap/user-attachments/assets/04303161-0417-4c7f-860b-9534e46339db" />
 
 <img width="983" height="693" alt="projection" src="https://github.tools.sap/user-attachments/assets/957d799c-164b-4fc6-b7fa-4a492c5b2802" />
 
- 2. Persist the rule to your MD file by prompting in the chat: `Persist the rule: "Add a field named CustomAgent_Field of type char to my file: "your_filename"`. This will change your MD file accordingly. 
+ 2. Persist the rule to your MD file by prompting in the chat: `Persist the "Add a field named MyRAPField### of type char" as a rule `. This will adjust your MD file accordingly. 
 
- <img width="1200" height="500" alt="PersistRuleAddedField" src="https://github.tools.sap/user-attachments/assets/e930fe9b-07f1-43d9-aacb-594b53104f56" />
+<img width="990" height="674" alt="persistruleAddField" src="https://github.tools.sap/user-attachments/assets/ae6748e4-1122-4802-ac50-027cedc76336" />
 
 
 ## 7. Add a determination to your Business Object. 
 
- 1. Continue to customize your Custom Agent by adding a determination for your Business Object. For instance, give the following prompt in the chat: 
-`Add a determination that sets the value of field CustomAgent_Field to 'SetByAgent' on modify.` Custom Agent will ask for your allowance and apply the change at your BDEF and Behavior Implementation Class as below: 
+ 1. Continue to customize your RAP Agent by adding a determination for your Business Object. For instance, give the following prompt in the chat: 
+`Add a determination that sets the value of field MyRAPField### to 'SetByAgent' on modify.` Your RAP Agent will ask for your allowance and apply the change at your BDEF and Behavior Implementation Class as below: 
 
  <img width="1235" height="700" alt="determination_allow_changes" src="https://github.tools.sap/user-attachments/assets/7a96f23f-cab2-4d8e-908d-466f989fd995" />
 
