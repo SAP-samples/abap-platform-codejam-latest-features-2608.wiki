@@ -52,13 +52,13 @@ RAP Business Objects are unprotected by default. Every user who can reach the OD
 
 You already know *what* each role experiences from the sections above. Here is the mechanism behind it, on the Flight Reference Scenario data model (`Travel` → `Booking`, plus a standalone `Agency` reference entity):
 
-- The **Intern's read filter** (hiding travels over 10,000 and canceled bookings) is enforced with **DCL/CDS access control**, driven by PFCG values rather than hardcoded conditions.
+- The **Intern's read filter** (hiding travels over 10,000 and canceled bookings) is enforced with **DCL/CDS access control**, driven by the business-role values rather than hardcoded conditions.
 - The **Agent's write rules** are enforced in the behavior pool: global authorization blocks the Intern from changing anything, and instance-level checks apply the Agent's guardrails.
-- The **Booking Fee limit** uses a **shadow-field pattern** rather than a hardcoded value, so the range can be adjusted in PFCG without touching the code:
+- The **Booking Fee limit** uses a **shadow-field pattern** rather than a hardcoded value, so the range can be adjusted in the business role without touching the code:
   - the editable **shadow field** `BookingFeeForEdit` (a transient input field that holds user-entered data but is never persisted directly) holds the user input; persisted `BookingFee` remains protected
   - a determination copies an authorized shadow-field value to `BookingFee`
-  - a validation rejects a value outside the Agent's PFCG range and reports an error to the user
-- The **Agency value-help restriction** filters the search dialog so only Agencies in PFCG-authorized countries appear when editing a Travel.
+  - a validation rejects a value outside the Agent's authorized range and reports an error to the user
+- The **Agency value-help restriction** filters the search dialog so only Agencies in authorized countries appear when editing a Travel.
 - A cross-BO **"Assign to Travel"** action on `Agency` deliberately runs in `PRIVILEGED` mode, bypassing Travel's own read/fee/country checks for this one administrative operation.
 
 
@@ -84,7 +84,7 @@ You already know *what* each role experiences from the sections above. Here is t
 
 ### Further Reading
 
-- [Authorization Control](https://help.sap.com/docs/abap-cloud/abap-rap/authorization-control) on the SAP Help Portal: covers global, instance, and precheck authorization, and PFCG-based CDS read restrictions
+- [Authorization Control](https://help.sap.com/docs/abap-cloud/abap-rap/authorization-control) on the SAP Help Portal: covers global, instance, and precheck authorization, and role-based CDS read restrictions
 - [Feature Control](https://help.sap.com/docs/abap-cloud/abap-rap/feature-control) on the SAP Help Portal: static and dynamic control of fields and operations, including read-only fields and instance-based feature control
 - ABAP Keyword Documentation:
   - [ABAP Authorizations](https://help.sap.com/docs/abap-cloud/abap-keyword/abap-authorizations): authorization fields, objects, profiles, and the `AUTHORITY-CHECK` statement
@@ -112,27 +112,27 @@ For reference, consult the completed implementation in package `/DMO/FLIGHT_AUTH
 
 ---
 
-### PFCG Roles: Pre-configured Values
+### Business Roles: Pre-configured Values
 
-The PFCG roles `/DMO/AGENT_13` and `/DMO/INTERN_13` are pre-configured on AI6. No PFCG configuration is required. These values drive the behavior you will implement and verify throughout the guide.
+The business roles `ZDMO_AGENT` and `ZDMO_INTERN` are pre-configured on AI6. In the ABAP cloud environment, authorizations are assigned through **business roles** built from **business catalogs** and **IAM apps**, rather than classic PFCG roles (see [Business Roles](https://help.sap.com/docs/sap-btp-abap-environment/abap-environment/authorization-basics)). No role configuration is required. These values drive the behavior you will implement and verify throughout the guide.
 
 <details>
-<summary><strong>🔵 Click to expand: Role contents of /DMO/AGENT_13 and /DMO/INTERN_13</strong></summary>
+<summary><strong>🔵 Click to expand: Role contents of ZDMO_AGENT and ZDMO_INTERN</strong></summary>
 
-| Role | Object | Field | Value | Meaning |
-| --- | --- | --- | --- | --- |
-| `/DMO/AGENT_13` | `/DMO/U__13` | `ACTVT` | Create, Change, Display, Delete | May write |
-| `/DMO/AGENT_13` | `/DMO/U__13` | `/DMO/BF_13` | `0` – `10,000.00` | Max Booking Fee |
-| `/DMO/AGENT_13` | `/DMO/R__13` | `ACTVT` | Display | May read |
-| `/DMO/AGENT_13` | `/DMO/R__13` | `/DMO/TP_13` | `*` (all values) | No TotalPrice filter |
-| `/DMO/AGENT_13` | `/DMO/R__13` | `/DMO/BS_13` | All values | No BookingStatus filter |
-| `/DMO/AGENT_13` | `/DMO/TRVL` | `ACTVT` | Display | May read agencies |
-| `/DMO/AGENT_13` | `/DMO/TRVL` | `/DMO/CNTRY` | All countries except `DE` | Agency VH excludes Germany |
-| `/DMO/INTERN_13` | `/DMO/R__13` | `ACTVT` | Display | May read only |
-| `/DMO/INTERN_13` | `/DMO/R__13` | `/DMO/TP_13` | `0` – `10,000` | TotalPrice up to 10,000 |
-| `/DMO/INTERN_13` | `/DMO/R__13` | `/DMO/BS_13` | Booked, New | BookingStatus filter |
-| `/DMO/INTERN_13` | `/DMO/TRVL` | `ACTVT` | Display | May read agencies |
-| `/DMO/INTERN_13` | `/DMO/TRVL` | `/DMO/CNTRY` | All countries except `DE` | Agency VH excludes Germany |
+| Business Role | Business Catalog | IAM App | Authorization Object | Field | Value | Meaning |
+| --- | --- | --- | --- | --- | --- | --- |
+| `ZDMO_AGENT` | `ZDMO_FLIGHT_AGENT` | `ZDMO_FLIGHT_AUTH_AGENT_EXT` | `ZDMO_U_AU` | `ACTVT` | Create, Change, Display, Delete | May write |
+| `ZDMO_AGENT` | `ZDMO_FLIGHT_AGENT` | `ZDMO_FLIGHT_AUTH_AGENT_EXT` | `ZDMO_U_AU` | `ZDMO_BFEE` | `0` – `10,000` | Max Booking Fee |
+| `ZDMO_AGENT` | `ZDMO_FLIGHT_AGENT` | `ZDMO_FLIGHT_AUTH_AGENT_EXT` | `ZDMO_R_AU` | `ACTVT` | Display | May read |
+| `ZDMO_AGENT` | `ZDMO_FLIGHT_AGENT` | `ZDMO_FLIGHT_AUTH_AGENT_EXT` | `ZDMO_R_AU` | `ZDMO_TPRC` | `*` (all values) | No TotalPrice filter |
+| `ZDMO_AGENT` | `ZDMO_FLIGHT_AGENT` | `ZDMO_FLIGHT_AUTH_AGENT_EXT` | `ZDMO_R_AU` | `ZDMO_BSTTS` | All values | No BookingStatus filter |
+| `ZDMO_AGENT` | `ZDMO_FLIGHT_AGENT` | `ZDMO_FLIGHT_AUTH_AGENT_EXT` | `ZDMO_TRVL` | `ACTVT` | Display | May read agencies |
+| `ZDMO_AGENT` | `ZDMO_FLIGHT_AGENT` | `ZDMO_FLIGHT_AUTH_AGENT_EXT` | `ZDMO_TRVL` | `ZDMO_CNTRY` | Countries accepted: `FR, US` | Agency VH excludes Germany |
+| `ZDMO_INTERN` | `ZDMO_FLIGHT_INTERN` | `ZDMO_FLIGHT_AUTH_INTERN_EXT` | `ZDMO_R_AU` | `ACTVT` | Display | May read only |
+| `ZDMO_INTERN` | `ZDMO_FLIGHT_INTERN` | `ZDMO_FLIGHT_AUTH_INTERN_EXT` | `ZDMO_R_AU` | `ZDMO_TPRC` | `0` – `10,000` | TotalPrice up to 10,000 |
+| `ZDMO_INTERN` | `ZDMO_FLIGHT_INTERN` | `ZDMO_FLIGHT_AUTH_INTERN_EXT` | `ZDMO_R_AU` | `ZDMO_BSTTS` | Booked, New | BookingStatus filter |
+| `ZDMO_INTERN` | `ZDMO_FLIGHT_INTERN` | `ZDMO_FLIGHT_AUTH_INTERN_EXT` | `ZDMO_TRVL` | `ACTVT` | Display | May read agencies |
+| `ZDMO_INTERN` | `ZDMO_FLIGHT_INTERN` | `ZDMO_FLIGHT_AUTH_INTERN_EXT` | `ZDMO_TRVL` | `ZDMO_CNTRY` | Countries accepted: `FR, US` | Agency VH excludes Germany |
 
 </details>
 
@@ -142,11 +142,11 @@ The PFCG roles `/DMO/AGENT_13` and `/DMO/INTERN_13` are pre-configured on AI6. N
 
 *Authorization levels in this section: **Read** and **Global**.*
 
-We start at the two broadest levels: what the Intern may **see**, and whether they may **change anything at all**. DCL handles the read filter (it rewrites the OData query so out-of-range rows never come back); global authorization handles the write block. Neither limit is hardcoded; both are driven by the PFCG roles.
+We start at the two broadest levels: what the Intern may **see**, and whether they may **change anything at all**. DCL handles the read filter (it rewrites the OData query so out-of-range rows never come back); global authorization handles the write block. Neither limit is hardcoded; both are driven by the business roles.
 
 #### 1.1 Wire the read side in DCL
 
-PFCG roles `/DMO/AGENT_13` (Agent read/write) and `/DMO/INTERN_13` (Intern read-only) are pre-created for you. Both map to authorization objects that the DCL roles reference.
+Business roles `ZDMO_AGENT` (Agent read/write) and `ZDMO_INTERN` (Intern read-only) are pre-created for you. Both map to authorization objects that the DCL roles reference.
 
 Create six DCL roles, one per exposed entity. In ADT, right-click your package and choose **New → Other ABAP Repository Object → Core Data Services → Access Control**. Name it after the entity it protects (e.g. `ZAU_R_TRAVEL###`); ADT fills in the `define role` skeleton automatically.
 
@@ -156,7 +156,7 @@ The working syntax for `aspect pfcg_auth` in CDS DCL is:
 where (<cds_element>) = aspect pfcg_auth( <authorization_object>, <auth_field>, ACTVT = '<activity>' );
 ```
 
-<a id="ref-pitfall-2"></a>The `pfcg_auth(...)` call has a fixed structure: the **first argument is always the authorization object** (here `/DMO/R__13`). It identifies which PFCG object to check, and is not counted in the positional mapping. What follows are **authorization fields**: these map left-to-right onto the CDS element list on the left of `=`. In this example `TotalPrice` maps to `/DMO/TP_13`. An auth field written as `FIELD = 'literal'` (like `ACTVT = '03'` here) is a fixed check, not a mapped one, and is also excluded from the positional count. See [Pitfall 2](#2-pfcg_auth-dcl-syntax-the-field-list-is-positional) if activation rejects a field with a "not part of object" error.
+<a id="ref-pitfall-2"></a>The `pfcg_auth(...)` call has a fixed structure: the **first argument is always the authorization object** (here `ZDMO_R_AU`). It identifies which authorization object to check, and is not counted in the positional mapping. What follows are **authorization fields**: these map left-to-right onto the CDS element list on the left of `=`. In this example `TotalPrice` maps to `ZDMO_TPRC`. An auth field written as `FIELD = 'literal'` (like `ACTVT = '03'` here) is a fixed check, not a mapped one, and is also excluded from the positional count. See [Pitfall 2](#2-pfcg_auth-dcl-syntax-the-field-list-is-positional) if activation rejects a field with a "not part of object" error.
 
 `ZAU_R_TRAVEL###` (DCL role for the `Travel` table entity):
 
@@ -165,7 +165,7 @@ where (<cds_element>) = aspect pfcg_auth( <authorization_object>, <auth_field>, 
 @MappingRole: true
 define role ZAU_R_TRAVEL### {
   grant select on ZAU_R_TRAVEL###
-    where (TotalPrice) = aspect pfcg_auth( /DMO/R__13, /DMO/TP_13, ACTVT = '03' );
+    where (TotalPrice) = aspect pfcg_auth( ZDMO_R_AU, ZDMO_TPRC, ACTVT = '03' );
 }
 ```
 
@@ -178,7 +178,7 @@ define role ZAU_R_BOOKING### {
   grant select on ZAU_R_BOOKING###
     where inheriting conditions from entity ZAU_R_TRAVEL###
             replacing { root with _Travel }
-          and (BookingStatus) = aspect pfcg_auth( /DMO/R__13, /DMO/BS_13, ACTVT = '03' );
+          and (BookingStatus) = aspect pfcg_auth( ZDMO_R_AU, ZDMO_BSTTS, ACTVT = '03' );
 }
 ```
 
@@ -329,8 +329,8 @@ CLASS lhc_Travel IMPLEMENTATION.
   ENDMETHOD.
 
   METHOD has_change_authorization.
-    AUTHORITY-CHECK OBJECT '/DMO/U__13'
-      ID '/DMO/BF_13' DUMMY
+    AUTHORITY-CHECK OBJECT 'ZDMO_U_AU'
+      ID 'ZDMO_BFEE' DUMMY
       ID 'ACTVT'      FIELD activity.
     is_allowed = xsdbool( sy-subrc = 0 ).
   ENDMETHOD.
@@ -357,10 +357,10 @@ Section 3.1.2 replaces this stub with the full country-authorization logic.
 
 > [!NOTE]
 > **Two different authorization objects are in play here, and this is intentional.**
-> - **`/DMO/R__13`** is the *read* authorization object. It is used in the DCL roles (section 1.1) to filter which rows the user can see (activity `03`).
-> - **`/DMO/U__13`** is the *change* authorization object. It is used in `has_change_authorization` to decide whether the user may create, update, or delete (activities `01`, `02`, `06`). `/DMO/BF_13` is passed as `DUMMY` here, because the field value is irrelevant for a plain yes/no change check; only `ACTVT` matters.
+> - **`ZDMO_R_AU`** is the *read* authorization object. It is used in the DCL roles (section 1.1) to filter which rows the user can see (activity `03`).
+> - **`ZDMO_U_AU`** is the *change* authorization object. It is used in `has_change_authorization` to decide whether the user may create, update, or delete (activities `01`, `02`, `06`). `ZDMO_BFEE` is passed as `DUMMY` here, because the field value is irrelevant for a plain yes/no change check; only `ACTVT` matters.
 >
-> Using `/DMO/R__13` in `has_change_authorization` would be wrong: it would grant write access to anyone with read authorization.
+> Using `ZDMO_R_AU` in `has_change_authorization` would be wrong: it would grant write access to anyone with read authorization.
 
 > [!IMPORTANT]
 > <a id="ref-pitfall-4"></a>When a BDEF declares `authorization master ( global )` or `( global, instance )` on an entity, **the behavior pool must implement `GET GLOBAL AUTHORIZATION`**. Omitting the handler does not prevent activation, but causes a runtime dump when Fiori Elements first queries the entity (`CX_RAP_HANDLER_NOT_IMPLEMENTED`, message `RAP_RUNTIME006`). See [Pitfall 4](#4-get-global-authorization-is-mandatory-the-moment-its-declared).
@@ -375,7 +375,7 @@ Section 1 decided *who may write at all*. Now we move to the first rule about *w
 
 You might be tempted to let users type straight into the `BookingFee` field and check the value on save. Don't. If `BookingFee` were directly editable, an over-the-limit amount would sit in that field until the save fails, and anything reading the data in the meantime couldn't tell whether it had been authorized yet. So instead, you give the user a **stand-in field to type into**: `BookingFeeForEdit`. It is a shadow field, a transient input that never touches the database on its own. A **determination** copies its value into the real `BookingFee` only after it passes an authorization check, and a **validation** double-checks on save so an unauthorized value is caught and reported to the user. Rejected values simply never make it into `BookingFee`.
 
-<a id="ref-pitfall-6"></a>One more design choice worth calling out: the limit is **not** a number hardcoded in ABAP. Both the determination and the validation call the same helper, `is_booking_fee_authorized`, which turns the fee into an authorization key and asks PFCG whether it's within the user's allowed range for `/DMO/BF_13`. That means the actual limit (say, 10,000 EUR) lives entirely in the PFCG role, and an administrator can raise or lower it without anyone touching the code. [Pitfall 6](#6-authorize-a-value-range-not-a-hardcoded-limit) explains why this matters.
+<a id="ref-pitfall-6"></a>One more design choice worth calling out: the limit is **not** a number hardcoded in ABAP. Both the determination and the validation call the same helper, `is_booking_fee_authorized`, which turns the fee into an authorization key and checks whether it's within the user's allowed range for `ZDMO_BFEE`. That means the actual limit (say, 10,000 EUR) lives entirely in the business role, and an administrator can raise or lower it without anyone touching the code. [Pitfall 6](#6-authorize-a-value-range-not-a-hardcoded-limit) explains why this matters.
 
 The good news: you don't need to change the data model. `ZAU_R_TRAVEL###` and its draft twin `ZAU_R_TRAVEL_D###` already carry `BookingFeeForEdit` next to `BookingFee`, both with `@Semantics.amount.currencyCode: 'CurrencyCode'`. All that's left is to control *when* the shadow value is allowed to flow into `BookingFee`.
 
@@ -401,7 +401,7 @@ with draft;
 
 with privileged mode disabling TravelPrivileged;
 define authorization context TravelPrivileged
-  { '/DMO/R__13'; '/DMO/U__13'; '/DMO/TRVL'; }
+  { 'ZDMO_R_AU'; 'ZDMO_U_AU'; 'ZDMO_TRVL'; }
 define own authorization context by privileged mode;
 
 define behavior for ZAU_R_TRAVEL### alias Travel
@@ -512,7 +512,7 @@ ENDCLASS.
 
 </details>
 
-Declare `is_booking_fee_authorized` in `lhc_Travel` and implement it. It converts the fee into the 16-digit key used by the authorization object, then lets `AUTHORITY-CHECK` evaluate the user's PFCG value range for activity `02`:
+Declare `is_booking_fee_authorized` in `lhc_Travel` and implement it. It converts the fee into the 16-digit key used by the authorization object, then lets `AUTHORITY-CHECK` evaluate the user's authorized value range for activity `02`:
 
 ```abap
 CLASS lhc_Travel DEFINITION INHERITING FROM cl_abap_behavior_handler.
@@ -532,15 +532,15 @@ CLASS lhc_Travel IMPLEMENTATION.
 
     DATA(fee_auth_key) = lcl_booking_fee_auth=>to_auth_key( fee ).
 
-    AUTHORITY-CHECK OBJECT '/DMO/U__13'
-      ID '/DMO/BF_13' FIELD fee_auth_key
+    AUTHORITY-CHECK OBJECT 'ZDMO_U_AU'
+      ID 'ZDMO_BFEE' FIELD fee_auth_key
       ID 'ACTVT'     FIELD '02'.
     is_allowed = xsdbool( sy-subrc = 0 ).
   ENDMETHOD.
 ```
 
 > [!TIP]
-> Do not hardcode the numeric limit (for example, 10,000) in ABAP. Define it as the value range of `/DMO/BF_13` in the PFCG role. This differentiates Agent and Intern without role-specific `IF`/`ELSE` logic.
+> Do not hardcode the numeric limit (for example, 10,000) in ABAP. Define it as the value range of `ZDMO_BFEE` in the business role. This differentiates Agent and Intern without role-specific `IF`/`ELSE` logic.
 
 Now add the methods that call `is_booking_fee_authorized`.
 
@@ -637,17 +637,63 @@ The `%state_area` on both appended entries matters: it lets a later, passing val
 
 Sections 3.1 and 3.2 both revolve around the Agency. Section 3.1 restricts *which* agency a user may pick for a Travel; section 3.2 then adds a deliberate exception, an administrative action that assigns agencies while bypassing the checks. Build 3.1 first.
 
+Before diving in, here is how the authorization gates fire along a request. The diagram shows an edit-then-save round trip: the precheck and the instance authorization run when the edit is requested, and the validation runs on save, just before the record is persisted.
+
+```mermaid
+%%{init: {'themeVariables': {'activationBkgColor': '#e5a11a'}}}%%
+sequenceDiagram
+  participant Stream
+  participant Buffer
+  participant DB
+
+  Note over Stream,DB: Interaction phase
+  rect rgb(255, 244, 214)
+    Stream->>Stream: Precheck<br/>(auth check)
+  end
+  Stream->>Buffer: Edit request
+  activate Buffer
+  rect rgb(255, 244, 214)
+    Buffer->>Buffer: Instance authorization<br/>(auth check)
+  end
+  Buffer-->>Stream: Edit accepted
+  deactivate Buffer
+
+  Stream->>Buffer: write
+  activate Buffer
+  Buffer-->>Stream: write confirmed
+  deactivate Buffer
+
+  Note over Stream,DB: Save sequence
+  Stream->>Buffer: Save request
+  activate Buffer
+  rect rgb(255, 244, 214)
+    Buffer->>Buffer: Validation<br/>(auth check)
+  end
+  Buffer->>DB: Save
+  activate DB
+  DB-->>Buffer: Save confirmed
+  deactivate DB
+  Buffer-->>Stream: Save confirmed
+  deactivate Buffer
+```
+
+The diagram traces a single edit-then-save round trip through three participants: the **Stream** (the OData request coming from the UI), the **Buffer** (the RAP transactional buffer, where your behavior-pool handlers run), and the **DB** (the database).
+
+- **Precheck** runs first, on the edit request, and can reject a create or update outright before it is ever accepted into the buffer.
+- **Instance authorization** then decides whether the user may change this specific instance. If it allows the request, the edit is accepted and the user can work on the draft.
+- On **Save request**, the **validation** runs as the last gate. Only if it passes does the buffer write to the **DB** and confirm the save back to the UI.
+
 #### 3.1. Implement ValueHelp restriction for Agency
 
 *Authorization levels in this section: **Read** (on the value help) and **Instance** + **Precheck** (on Travel).*
 
-The rule here is that a user may only choose agencies from PFCG-authorized countries.
+The rule here is that a user may only choose agencies from authorized countries.
 
-Do not hardcode an excluded country. Reuse the existing `/DMO/TRVL` authorization object and its `/DMO/CNTRY` field so that PFCG determines the countries available to each role. The same `is_country_authorized` check is used by the value help, precheck, feature control, and draft resume.
+Do not hardcode an excluded country. Reuse the existing `ZDMO_TRVL` authorization object and its `ZDMO_CNTRY` field so that the business role determines the countries available to each role. The same `is_country_authorized` check is used by the value help, precheck, feature control, and draft resume.
 
 ##### 3.1.1 The restricted value-help view
 
-`ZAU_I_AGENCYVH###` already exists in your copy of `ZWORKSHOP_###_AUTH`, with the same fields and annotations shown below, except `@AccessControl.authorizationCheck` currently reads `#NOT_REQUIRED`. Flip it to `#CHECK`, then add the DCL role, which is genuinely new. The value help enforces the restriction with `aspect pfcg_auth` against `/DMO/TRVL`/`/DMO/CNTRY`, using the same mechanism as section 1, not a literal `<> 'DE'`:
+`ZAU_I_AGENCYVH###` already exists in your copy of `ZWORKSHOP_###_AUTH`, with the same fields and annotations shown below, except `@AccessControl.authorizationCheck` currently reads `#NOT_REQUIRED`. Flip it to `#CHECK`, then add the DCL role, which is genuinely new. The value help enforces the restriction with `aspect pfcg_auth` against `ZDMO_TRVL`/`ZDMO_CNTRY`, using the same mechanism as section 1, not a literal `<> 'DE'`:
 
 ```
 @AccessControl.authorizationCheck: #CHECK
@@ -672,7 +718,7 @@ define view entity ZAU_I_AGENCYVH### as select from ZAU_R_AGENCY###
 @MappingRole: true
 define role ZAU_I_AGENCYVH### {
   grant select on ZAU_I_AGENCYVH###
-    where (CountryCode) = aspect pfcg_auth( /DMO/TRVL, /DMO/CNTRY, ACTVT = '03' );
+    where (CountryCode) = aspect pfcg_auth( ZDMO_TRVL, ZDMO_CNTRY, ACTVT = '03' );
 }
 ```
 
@@ -692,8 +738,8 @@ CLASS lhc_Travel IMPLEMENTATION.
   [...]
 
   METHOD is_country_authorized.
-    AUTHORITY-CHECK OBJECT '/DMO/TRVL'
-      ID '/DMO/CNTRY' FIELD country
+    AUTHORITY-CHECK OBJECT 'ZDMO_TRVL'
+      ID 'ZDMO_CNTRY' FIELD country
       ID 'ACTVT'      FIELD '03'.
     is_allowed = xsdbool( sy-subrc = 0 ).
   ENDMETHOD.
@@ -1010,7 +1056,7 @@ ENDCLASS.
 
 Everything up to now added restrictions. This last piece is the counterpoint: one administrative action that is *allowed* to ignore them. `Agency` is its own root entity, not a Travel child. Assigning one to a Travel is therefore a **cross-BO action**: an action on `Agency` that writes a field on `Travel`.
 
-<a id="ref-pitfall-3"></a>The reference implementation executes this cross-BO write in **`PRIVILEGED` mode**. Assigning an agency is an administrative operation that bypasses Travel read access (`/DMO/R__13`), fee authorization (`/DMO/U__13`), and country authorization (`/DMO/TRVL`) for this action. `IN LOCAL MODE` is restricted to a BO's own behavior pool and is not valid for cross-BO EML. `PRIVILEGED` is valid across BO boundaries only when the target entity explicitly enables it. See [Pitfall 3](#3-cross-bo-actions-must-not-run-in-local-mode-but-privileged-is-a-valid-alternative) for the distinction.
+<a id="ref-pitfall-3"></a>The reference implementation executes this cross-BO write in **`PRIVILEGED` mode**. Assigning an agency is an administrative operation that bypasses Travel read access (`ZDMO_R_AU`), fee authorization (`ZDMO_U_AU`), and country authorization (`ZDMO_TRVL`) for this action. `IN LOCAL MODE` is restricted to a BO's own behavior pool and is not valid for cross-BO EML. `PRIVILEGED` is valid across BO boundaries only when the target entity explicitly enables it. See [Pitfall 3](#3-cross-bo-actions-must-not-run-in-local-mode-but-privileged-is-a-valid-alternative) for the distinction.
 
 ##### 3.2.1 Opt Travel into privileged access
 
@@ -1023,7 +1069,7 @@ with draft;
 
 with privileged mode disabling TravelPrivileged;
 define authorization context TravelPrivileged
-  { '/DMO/R__13'; '/DMO/U__13'; '/DMO/TRVL'; }
+  { 'ZDMO_R_AU'; 'ZDMO_U_AU'; 'ZDMO_TRVL'; }
 define own authorization context by privileged mode;
 
 define behavior for ZAU_R_TRAVEL### alias Travel
@@ -1268,30 +1314,30 @@ Because the write uses `WITH PRIVILEGED ACCESS` / `PRIVILEGED`, an Intern can as
 
 All four authorization levels from **The Authorization Model** are now in place: Read filtering via DCL (section 1), Global write blocking (section 1), Instance-level fee and country checks plus Precheck (sections 2 and 3.1), and one deliberate privileged bypass (section 3.2). The two experiences described in **Two Roles, Two Experiences** at the start are the visible result. Log on as each role to confirm them.
 
-The roles and value ranges are listed in the **PFCG Roles** table at the top of the Development Guide above.
+The roles and value ranges are listed in the **Business Roles** table at the top of the Development Guide above.
 
 ### Sections 1 and 2: DCL, global authorization, fee validation
 
 | # | Log on with role | Action | Expected |
 | --- | --- | --- | --- |
-| 1 | `/DMO/INTERN_13` | Open the Travel list | Only Travels with `TotalPrice` ≤ 10,000 appear |
-| 2 | `/DMO/INTERN_13` | Attempt to create or edit a Travel | Create/Edit button absent or disabled; global auth denies `%create`/`%update` |
-| 3 | `/DMO/AGENT_13` | Edit a Travel; set `BookingFeeForEdit` to a value ≤ 10,000 | Save succeeds; `BookingFee` is updated |
-| 4 | `/DMO/AGENT_13` | Set `BookingFeeForEdit` to a value > 10,000 | Save blocked; field highlighted; message `002` shown |
+| 1 | `ZDMO_INTERN` | Open the Travel list | Only Travels with `TotalPrice` ≤ 10,000 appear |
+| 2 | `ZDMO_INTERN` | Attempt to create or edit a Travel | Create/Edit button absent or disabled; global auth denies `%create`/`%update` |
+| 3 | `ZDMO_AGENT` | Edit a Travel; set `BookingFeeForEdit` to a value ≤ 10,000 | Save succeeds; `BookingFee` is updated |
+| 4 | `ZDMO_AGENT` | Set `BookingFeeForEdit` to a value > 10,000 | Save blocked; field highlighted; message `002` shown |
 
 ### Section 3.1: Agency value-help restriction and instance authorization
 
 | # | Log on with role | Action | Expected |
 | --- | --- | --- | --- |
-| 5 | `/DMO/AGENT_13` | Open the Agency value help on a Travel | Only agencies in PFCG-authorized countries appear |
-| 6 | `/DMO/AGENT_13` | Assign an agency whose country is not in the PFCG range | Precheck blocks the update; message `001` shown |
-| 7 | `/DMO/AGENT_13` | Open a Travel already assigned to an out-of-authorization agency | `AgencyUUID` field is read-only; message `001` shown |
+| 5 | `ZDMO_AGENT` | Open the Agency value help on a Travel | Only agencies in authorized countries appear |
+| 6 | `ZDMO_AGENT` | Assign an agency whose country is not in the authorized range | Precheck blocks the update; message `001` shown |
+| 7 | `ZDMO_AGENT` | Open a Travel already assigned to an out-of-authorization agency | `AgencyUUID` field is read-only; message `001` shown |
 
 ### Section 3.2: Cross-BO action
 
 | # | Log on with role | Action | Expected |
 | --- | --- | --- | --- |
-| 8 | `/DMO/INTERN_13` | Select an Agency; run "Assign to Travel" with a valid Travel ID | Assignment succeeds; `PRIVILEGED` mode bypasses Travel's own read and country restrictions |
+| 8 | `ZDMO_INTERN` | Select an Agency; run "Assign to Travel" with a valid Travel ID | Assignment succeeds; `PRIVILEGED` mode bypasses Travel's own read and country restrictions |
 
 > [!NOTE]
 > **Why can an Intern call `assignToTravel`?** The action is declared with `authorization : update` on `Agency`. That check is answered by `lhc_Agency.get_global_authorizations`, which unconditionally returns `auth-allowed` for `%update`, so *any* logged-on user passes the gate. The Intern's lack of Travel write authorization is irrelevant here because the write goes via `PRIVILEGED` EML, which bypasses Travel's own authorization. If you want to restrict this action to Agents only, replace the permissive `get_global_authorizations` on Agency with a real authority check, or remove the `TravelPrivileged` context opt-in on the Travel side.
@@ -1351,7 +1397,7 @@ Building the input from `VALUE #( FOR row IN rows ( key = row-key ) )` produces 
 
 *(referenced from [section 2](#ref-pitfall-6))*
 
-`AUTHORITY-CHECK OBJECT ... ID 'FIELD' FIELD value` evaluates the value ranges assigned to that field in PFCG. For the Booking Fee limit, do not hardcode the amount in ABAP: convert the fee to the authorization-key format and let `AUTHORITY-CHECK` evaluate it with activity `02`. This makes the roles behave differently while the limit remains solely in PFCG.
+`AUTHORITY-CHECK OBJECT ... ID 'FIELD' FIELD value` evaluates the value ranges assigned to that field in the business role. For the Booking Fee limit, do not hardcode the amount in ABAP: convert the fee to the authorization-key format and let `AUTHORITY-CHECK` evaluate it with activity `02`. This makes the roles behave differently while the limit remains solely in the business role.
 
 ---
 
