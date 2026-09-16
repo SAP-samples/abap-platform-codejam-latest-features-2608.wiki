@@ -48,6 +48,9 @@ You can generate your BOs using the [OData UI Service from Scratch Wizard](https
 
 The entities and data fields you want to use for your application are entirely up to you, but to experience the _Draft Scope_ feature, it would make sense to have some editable data fields. 
 
+>[!Note]
+>After sending the prompt Joule responds with a suggestion which needs your confirmation by pressing "accept". As soon as you accept, the prefix and suffix are taken over to the wizard. Check if the values are as expected otherwise correct those manually.
+
 1. For the **first** BO, your prompt could look like this, where `###` is your assigned participant number:
 ```
 Create a transactional application for travel agencies.
