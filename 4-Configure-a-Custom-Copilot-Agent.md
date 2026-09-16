@@ -138,7 +138,9 @@ Now that you have some initial instructions to your RAP Agent, let us create our
 
 <img width="988" height="150" alt="allowaddfields" src="https://github.tools.sap/user-attachments/assets/394d09a4-9c06-484c-ae8e-08d59102cf7f" />
 
+
  Once allowed, you can check that the field is added to all corresponding layers to your BO like below: 
+
 
 <img width="863" height="680" alt="root" src="https://github.tools.sap/user-attachments/assets/5b3c6549-41ab-4a2c-bed8-4ff1a6e6a0fd" />
 
