@@ -191,6 +191,8 @@ For this task, inside your ZWORKSHOP_###_AGENT package please create a subpackag
 
 <img width="969" height="186" alt="newBO" src="https://github.tools.sap/user-attachments/assets/a4f03325-039b-4e76-9745-46ec33722bd9" />
 
+<img width="936" height="350" alt="newBOActivated" src="https://github.tools.sap/user-attachments/assets/166b3cf6-7d46-4fd3-ac8f-b7c9b2b576b3" />
+
 
 ## 9. Be creative! 
 
