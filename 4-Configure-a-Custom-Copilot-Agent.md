@@ -59,10 +59,11 @@ The steps below show you how to configure a Custom Agent in Visual Studio Code.
  1. Open GitHub Copilot Chat (Ctrl+Shift+I / Cmd+Shift+I).
  2. In the chat input bar, click the agent selector icon (</>) to open the agent dropdown.
  3. Select "Configure Custom Agents..." at the bottom of the list. Then click on "+ Create new custom agent..."
- 4. Select the option _~/.copilot/agents Global (only used by Copilot Agents)_ and give a name to your Custom Agent. Click Enter. 
+ 4. Select the option _~/.copilot/agents Global (only used by Copilot Agents)_ and give the name for your agent, e.g. MyRAPAgent###. Click Enter. 
 
 Visual Studio Code opens automatically a new MD file (with the name you gave) for editing (stored in .github/ in your workspace).
- <img width="1200" height="700" alt="adt mcp enabled" src="https://github.tools.sap/user-attachments/assets/d6d1e80d-f086-458c-94c6-febb8f6fb633" />
+ <img width="1387" height="555" alt="mdfile" src="https://github.tools.sap/user-attachments/assets/c0d154b2-98d3-41e5-b3fd-cc6bf01ebfc6" />
+
 
 (Click the agent selector icon (</>) in the Copilot Chat again — your new Custom Agent now appears in the list. Select it to activate it.
 
