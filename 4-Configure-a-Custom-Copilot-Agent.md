@@ -182,12 +182,15 @@ Agent, let us create our RAP Business Object. Here is a list of some prompts/rul
 
 ## 8. RAPAgent Test with the existing rules 
 
-As you may noticed, for simplicity reasons we added the rules for the RAP Agent step by step. Now, that we have these rules persisted in our md, let us use the RAP Agent again and see the advantage of this Agent that does the recursive tasks customized accoriding to our needs. With the rules set, the RAPAgent will always generate a RAP Business Object: 
+As you may noticed, for simplicity reasons we added the rules for the RAP Agent step by step. Now, that we have these rules persisted in our md, let us use the RAP Agent again and see the advantage of this Agent that does the recursive tasks customized accoriding to our needs. With the rules set, the RAP Agent will always generate a RAP Business Object: 
 *  at the defined package
 *  include the determination for the Business Object
 *  include the field MyRAPField### 
 
-For this task, please ensure that inside your ZWORKSHOP_###_AGENT to create a subpackage named: ZWORKSHOP_###_AGENT_2 and adjust this to your MD file.  Give the prompt ´Create a RAP managed Business Object with Table Entities.` Your RAP Agent will now create your second RAP Business Object at your ZWORKSHOP_###_AGENT_2  with all the rules defined at the MD file. 
+For this task, please ensure that inside your ZWORKSHOP_###_AGENT to create a subpackage named: ZWORKSHOP_###_AGENT_2 and adjust this to your MD file.  Give the prompt ´Create a RAP managed Business Object with Table Entities.` Your RAP Agent will now create your second RAP Business Object at your ZWORKSHOP_###_AGENT_2  with all the rules defined at the MD file as it states: 
+
+<img width="969" height="186" alt="newBO" src="https://github.tools.sap/user-attachments/assets/a4f03325-039b-4e76-9745-46ec33722bd9" />
+
 
 ## 9. Be creative! 
 
