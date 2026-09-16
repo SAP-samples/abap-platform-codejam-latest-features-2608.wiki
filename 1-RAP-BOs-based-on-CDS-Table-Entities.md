@@ -64,7 +64,7 @@ The entities and data fields you want to use for your application are entirely u
 
 #### Option A — Using the generator in ADT in Eclipse
 
-Launch the _OData UI Service from Scratch_ generator via the context menu on the provided package `ZWORKSHOP_###_TABENT`**→ Generate ABAP Repository Objects**. Select **OData UI Service from Scratch** from the list and confirm.
+Launch the _OData UI Service from Scratch_ generator via the context menu on the provided package `ZWORKSHOP_###_TABENT`**→ Generate ABAP Repository Objects**. Select **OData UI Service from Scratch** from the list and confirm. For detailed step-by-step information see [Using the OData UI Service from Scratch Wizard](https://help.sap.com/docs/abap-cloud/abap-rap/using-odata-ui-service-from-scratch-wizard?locale=en-US). 
 
 In the wizard, work through the initial steps until you reach the **Configure Generator** step. There you will find a radio button labeled **Use CDS Table Entities** — make sure to select it before proceeding.
 
