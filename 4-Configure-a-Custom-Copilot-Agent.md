@@ -88,10 +88,11 @@ The steps below show you how to configure a Custom Agent in Visual Studio Code.
     `- Package for all objects: `ZWORKSHOP_###_AGENT`.
 ```
 
- 3. First Task for the Custom Agent:
-Replace `###` with your participant number in the Agent instructions above. You can do this via the Copilot chat, by giving the prompt: "Change my suffix from '###' to 'your_participant_number'". The Custom Agent knows exactly the file to change and asks for your permission to do these changes. After clicking "Allow Once", the change will take place and can be seen as below (in this example the suffix is 'Z00'). 
+ 3. First Task for your RAP Agent:
+Replace `###` with your participant number in the Agent instructions above. You can do this via the Copilot chat, by giving the prompt: "Change my suffix from '###' to 'insert_your_participant_number'". MyRAPAgent### knows exactly the file to change and asks for your permission to do these changes. After clicking "Allow Once", the change will take place and can be seen as below (in this example the suffix is '046'). 
 
- <img width="722" height="621" alt="image" src="https://github.tools.sap/user-attachments/assets/af098476-c2b3-4098-9277-99ef5c0a9f14" />
+<img width="930" height="599" alt="suffixchanged" src="https://github.tools.sap/user-attachments/assets/4098b5e1-2d1e-4eb6-ad5f-44c275e7afdb" />
+
 
 You can certainly change your suffix also directly to the MD file. Save the MD file (Ctrl+S / Cmd+S).
 
