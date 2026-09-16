@@ -59,7 +59,7 @@ The steps below show you how to configure a Custom Agent in Visual Studio Code.
  1. Open GitHub Copilot Chat (Ctrl+Shift+I / Cmd+Shift+I).
  2. In the chat input bar, click the agent selector icon (</>) to open the agent dropdown.
  3. Select "Configure Custom Agents..." at the bottom of the list. Then click on "+ Create new custom agent..."
- 4. Select the option _~/.copilot/agents Global (only used by Copilot Agents)_ and give the name for your agent, e.g. MyRAPAgent###. Click Enter. 
+ 4. Select the option _~/.copilot/agents Global (only used by Copilot Agents)_ and give the name for your agent, e.g. MyRAPAgent###. (### corresponds to your participant number). Click Enter. 
 
   Visual Studio Code opens automatically a new MD file (with the name you gave) for editing (stored in .github/ in your workspace): 
    
@@ -134,7 +134,8 @@ Now that you have some initial instructions to your RAP Agent, let us create our
 
 ## 6. Add a new field to your RAP Business Object
 
- 1. In case you need to add a new field to your BO, this is easily achievable with your RAP Agent. Give the following prompt to the chat: `Add a new field named MyRAPField### of type char to my BO`. Your RAP Agent will ask you for the allowance to add the field in the corresponding artifacts like below: 
+ 1. In case you need to add a new field to your BO, this is easily achievable with your RAP Agent. Give the following prompt to the chat: `Add a new field named MyRAPField### of type char to my BO`. Keep in mind that ### corresponds to your participant number.
+Your RAP Agent will ask you for the allowance to add the field in the corresponding artifacts like below: 
 
 <img width="988" height="150" alt="allowaddfields" src="https://github.tools.sap/user-attachments/assets/394d09a4-9c06-484c-ae8e-08d59102cf7f" />
 
