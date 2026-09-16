@@ -635,9 +635,9 @@ The `%state_area` on both appended entries matters: it lets a later, passing val
 
 ### 3. Agency authorization
 
-Sections 3.1 and 3.2 both revolve around the Agency. Section 3.1 restricts *which* agency a user may pick for a Travel; section 3.2 then adds a deliberate exception, an administrative action that assigns agencies while bypassing the checks. Build 3.1 first.
+Sections 3.1 and 3.2 both revolve around the Agency. Section 3.1 restricts *which* agency a user may pick for a Travel; section 3.2 then adds a deliberate exception, an administrative action that assigns agencies while bypassing the checks.
 
-Before diving in, here is how the authorization gates fire along a request. The diagram shows an edit-then-save round trip: the precheck and the instance authorization run when the edit is requested, and the validation runs on save, just before the record is persisted.
+Both build on the same idea: *where* along a request an authorization check runs decides whether it can be bypassed. So before implementing either section, it helps to see how the authorization gates fire during a request.
 
 ```mermaid
 %%{init: {'themeVariables': {'activationBkgColor': '#e5a11a'}}}%%
@@ -682,6 +682,12 @@ The diagram traces a single edit-then-save round trip through three participants
 - **Precheck** runs first, on the edit request, and can reject a create or update outright before it is ever accepted into the buffer.
 - **Instance authorization** then decides whether the user may change this specific instance. If it allows the request, the edit is accepted and the user can work on the draft.
 - On **Save request**, the **validation** runs as the last gate. Only if it passes does the buffer write to the **DB** and confirm the save back to the UI.
+
+Notice that the diagram groups these steps into two phases: an **Interaction phase** (the edit request, precheck, instance authorization, and the writes into the buffer) and a **Save sequence** (the save request, validation, and the write to the database). This grouping is not just cosmetic: the two phases behave differently when a caller runs in `PRIVILEGED` mode (as the cross-BO action in section 3.2 does). The **Interaction phase** runs *per request*: a given round trip through it can be privileged, in which case its auth checks (precheck and instance authorization) are bypassed and always succeed. The **Save sequence** runs *once, later*, over whatever has accumulated in the buffer. Between the last interaction and the save, several interaction-phase round trips may have happened, some privileged and some not, so by the time the validation runs the framework can no longer tell whether the data got there through a privileged path or a normal one.
+
+The consequence shapes where you place an authorization check. A check in the **precheck or instance authorization** can be cleanly skipped by a privileged caller, but a check in the **validation** cannot be bypassed the same way, because the save no longer knows the privileged context. So put a check in the interaction phase if privileged callers should be able to bypass it, and put it in the validation if it must always run, privileged or not. Section 3.2 relies on exactly this: it assigns an agency through a privileged path so the interaction-phase checks are skipped, while the fee validation on save still holds.
+
+With that groundwork in place, start with section 3.1.
 
 #### 3.1. Implement ValueHelp restriction for Agency
 
