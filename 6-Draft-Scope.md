@@ -75,6 +75,9 @@ After generating your BOs, you can try to launch the Fiori Elements App Preview 
 
 Follow the guide for [Developing Cross-BO Scenarios with Draft Scope](https://help.sap.com/docs/abap-cloud/abap-rap/developing-transactional-apps-with-draft-enabled-cross-bo-capabilities) provided in the _Develop_ section of the [RAP documentation](https://help.sap.com/docs/abap-cloud/abap-rap/abap-restful-application-programming-model?ai=true&locale=en-US&version=LATEST) on the SAP Help Portal.
 
+>[!Important]
+>The terms "/DMO/R_AgencyTP_XBO" and "/DMO/R_TravelTP_XBO" used throughout this guide are placeholders. Replace them with your generated object names containing your participant number, e.g. "ZDS_R_AGENCY###".
+
 Launch the Fiori Elements App Preview from the Service Binding artifact of your **principal draft BO** to verify that the UI service works end-to-end as expected and experience the Draft Scope in action.
 
 >[!Note]
