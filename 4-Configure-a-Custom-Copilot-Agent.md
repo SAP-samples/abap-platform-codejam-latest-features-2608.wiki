@@ -126,11 +126,11 @@ Now that you have some initial instructions to your Custom Agent, let us create 
 
  * Activation of objects: The generation of the RAP Business Object will take some seconds. After you allow the changes, as a result you should see a RAP managed Business Object created for you in your package in AI6. All your RAP Business Objects artifacts should be active. You just need to publish your Service Binding and activate it as the Copilot Chat suggests you. 
 
- <img width="982" height="457" alt="ActivationSuccessful" src="https://github.tools.sap/user-attachments/assets/54a8fa21-ba87-4056-ae01-e45f60e65737" />
+<img width="675" height="323" alt="ActivationSuccessful" src="https://github.tools.sap/user-attachments/assets/4d4c5781-f016-4579-9f16-32c431376e5b" />
 
- * For publishing the Service Binding, look for a button **"Publish"** inside the file and press it.
+ * For publishing the Service Binding, look for the button **"Publish"** inside the file and press it.
 
-<img width="499" height="413" alt="image" src="https://github.tools.sap/user-attachments/assets/6c92e28c-7e5d-448b-853a-ed6de5097157" />
+<img width="767" height="507" alt="PublishButton" src="https://github.tools.sap/user-attachments/assets/10157245-d4da-4782-a822-1667bc832ff3" />
 
 
 ## 6. Add a new field to your RAP Business Object
