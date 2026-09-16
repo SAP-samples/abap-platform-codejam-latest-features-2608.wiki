@@ -157,16 +157,16 @@ Now that you have some initial instructions to your Custom Agent, let us create 
  1. Continue to customize your RAP Agent by adding a determination for your Business Object. For instance, give the following prompt in the chat: 
 `Add a determination that sets the value of field MyRAPField### to 'SetByAgent' on modify.` Your RAP Agent will ask for your allowance and apply the change at your BDEF and Behavior Implementation Class as below: 
 
- <img width="1235" height="700" alt="determination_allow_changes" src="https://github.tools.sap/user-attachments/assets/7a96f23f-cab2-4d8e-908d-466f989fd995" />
+<img width="976" height="258" alt="determination_allow_changes" src="https://github.tools.sap/user-attachments/assets/4c9862e0-6204-453a-8e4a-da75e1daf80c" />
+
 
  The added determination can be seen at the BDEF:
- 
- <img width="724" height="872" alt="det_added_bdef" src="https://github.tools.sap/user-attachments/assets/012fec4a-69ac-4f5f-b592-19b5e99452b6" />
 
+<img width="1217" height="607" alt="bdef_det" src="https://github.tools.sap/user-attachments/assets/157f72e9-a542-4053-9575-85f7a16245ad" />
+ 
  The implementation of the determination will be added to the Behavior Implementation: 
 
-<img width="1235" height="700" alt="determination_added_in_bil" src="https://github.tools.sap/user-attachments/assets/bf92b055-7028-43b3-b3c1-5ec021780e6e" />
-
+<img width="1223" height="690" alt="bil_det" src="https://github.tools.sap/user-attachments/assets/db8667bd-fb1e-4f18-923e-4d369648c2ba" />
 
 
  2. Persist the rule to your MD file. Similarly, as at example above, you can persist this rule to your MD file, so that when generating the RAP Business Object, this determination will be included. If you are at the same session, just add the prompt `Persist this determination to my MD file` and the Custom Agent will add this to your MD file like below: 
