@@ -97,7 +97,8 @@ Replace `###` with your participant number in the Agent instructions above. You 
 You can certainly change your suffix also directly to the MD file. Save the MD file (Ctrl+S / Cmd+S).
 
 ## 5. Create your RAP Business Object based on your initial instructions 
-Now that you have some initial instructions to your Custom Agent, let us create our RAP Business Object. Here is a list of some prompts/rules you can start with: 
+Now that you have some initial instructions to your RAP 
+Agent, let us create our RAP Business Object. Here is a list of some prompts/rules you can start with: 
  1. Give the following prompt in your Copilot Chat: `Create a RAP managed Business Object with Table Entities.`
  Your RAP Agent will read your MD file and follow the current rules given. Namely, it should create the artifacts at the package you specified and use   the naming convention you defined. Before doing any change, it will show the steps and always inform and ask you for your allowance, like below:
  
@@ -170,7 +171,7 @@ Now that you have some initial instructions to your Custom Agent, let us create 
 <img width="1223" height="690" alt="bil_det" src="https://github.tools.sap/user-attachments/assets/db8667bd-fb1e-4f18-923e-4d369648c2ba" />
 
 
- 2. Persist the rule to your MD file. Similarly, as at the example above, you can persist this rule to your MD file, so that when generating the RAP Business Object, this determination will be included. If you are at the same session, just add the prompt `Persist this determination to my MD file` and the Custom Agent will add this to your MD file like below: 
+ 2. Persist the rule to your MD file. Similarly, as at the example above, you can persist this rule to your MD file, so that when generating the RAP Business Object, this determination will be included. If you are at the same session, just add the prompt `Persist this determination to my MD file` and the RAP Agent will add this to your MD file like below: 
 
 <img width="1180" height="623" alt="persist_det_keep" src="https://github.tools.sap/user-attachments/assets/6e605c1e-ff89-4b8e-b574-e473992c63ca" />
 
