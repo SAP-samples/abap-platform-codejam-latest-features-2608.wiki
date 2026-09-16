@@ -50,7 +50,7 @@ This guide explains the steps required to...
 1. In your development package ZWORKSHOP_### in the ABAP system, find the already existing subpackage ZWORKSHOP_###_ANA with the database table ZATRVL_ANA### that was provided for you (### corresponds to your participant number).
 
 >[!TIP]
-> In case you are working in Visual Studio Code, then follow the steps defined in the  [VSCGuide](https://github.tools.sap/ABAP-for-HANA-Programming-Model/CodeJam-2608/wiki/3-VS-Code---ADT-Basics-%E2%80%94-Creating,-Activating,-and-Running-ABAP-Objects) for creating your artifacts. 
+> In case you are working in Visual Studio Code, then follow the steps defined in the  [Visual Studio Guide](https://github.tools.sap/ABAP-for-HANA-Programming-Model/CodeJam-2608/wiki/3-VS-Code---ADT-Basics-%E2%80%94-Creating,-Activating,-and-Running-ABAP-Objects) for creating your artifacts. 
 
 2. Based on this database table, create the following development objects for a read-only business object:
 
