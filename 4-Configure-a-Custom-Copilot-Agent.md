@@ -35,7 +35,7 @@ It tells Copilot things like:
 > [!IMPORTANT] 
 > Please first ensure that your ADT MCP Server is running as below: 
 
-<img width="1111" height="358" alt="image" src="https://github.tools.sap/user-attachments/assets/28a14997-9ffb-4e0c-a4fa-9f0a27b88290" />
+<img width="1111" height="358" alt="whiteadtmcpenabled" src="https://github.tools.sap/user-attachments/assets/28a14997-9ffb-4e0c-a4fa-9f0a27b88290" />
 
 ## 2. Connect to the system via Visual Studio Code and add your ABAP Destination as Folder to your Workspace  
 >[!TIP]
@@ -62,7 +62,7 @@ The steps below show you how to configure a Custom Agent in Visual Studio Code.
  4. Select the option _~/.copilot/agents Global (only used by Copilot Agents)_ and give a name to your Custom Agent. Click Enter. 
 
 Visual Studio Code opens automatically a new MD file (with the name you gave) for editing (stored in .github/ in your workspace).
- <img width="1200" height="700" alt="MDfile_Agent" src="https://github.tools.sap/user-attachments/assets/d6d1e80d-f086-458c-94c6-febb8f6fb633" />
+ <img width="1200" height="700" alt="adt mcp enabled" src="https://github.tools.sap/user-attachments/assets/d6d1e80d-f086-458c-94c6-febb8f6fb633" />
 
 (Click the agent selector icon (</>) in the Copilot Chat again — your new Custom Agent now appears in the list. Select it to activate it.
 
