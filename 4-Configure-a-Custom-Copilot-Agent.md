@@ -147,6 +147,7 @@ Now that you have some initial instructions to your Custom Agent, let us create 
 
 <img width="983" height="693" alt="projection" src="https://github.tools.sap/user-attachments/assets/957d799c-164b-4fc6-b7fa-4a492c5b2802" />
 
+
  2. Persist the rule to your MD file by prompting in the chat: `Persist the "Add a field named MyRAPField### of type char" as a rule `. This will adjust your MD file accordingly. 
 
 <img width="990" height="674" alt="persistruleAddField" src="https://github.tools.sap/user-attachments/assets/ae6748e4-1122-4802-ac50-027cedc76336" />
@@ -169,16 +170,25 @@ Now that you have some initial instructions to your Custom Agent, let us create 
 <img width="1223" height="690" alt="bil_det" src="https://github.tools.sap/user-attachments/assets/db8667bd-fb1e-4f18-923e-4d369648c2ba" />
 
 
- 2. Persist the rule to your MD file. Similarly, as at example above, you can persist this rule to your MD file, so that when generating the RAP Business Object, this determination will be included. If you are at the same session, just add the prompt `Persist this determination to my MD file` and the Custom Agent will add this to your MD file like below: 
+ 2. Persist the rule to your MD file. Similarly, as at the example above, you can persist this rule to your MD file, so that when generating the RAP Business Object, this determination will be included. If you are at the same session, just add the prompt `Persist this determination to my MD file` and the Custom Agent will add this to your MD file like below: 
 
- <img width="1325" height="600" alt="persist_det_keep" src="https://github.tools.sap/user-attachments/assets/8a5cbae4-9f63-4b8f-9426-7bbc7805f24d" />
+<img width="1180" height="623" alt="persist_det_keep" src="https://github.tools.sap/user-attachments/assets/6e605c1e-ff89-4b8e-b574-e473992c63ca" />
 
  You should see the added determination in your BO. Test it in UI and you will see that it works as expected.
 
- <img width="1000" height="600" alt="UI_DET" src="https://github.tools.sap/user-attachments/assets/3036d367-5f9a-41bd-abca-7e4badcd2888" />
+<img width="1886" height="506" alt="UI_DET" src="https://github.tools.sap/user-attachments/assets/1e7a9ebd-8b5e-4993-9561-69e2b5a4ee38" />
 
 
-## 8. Be creative! 
+## 8. RAPAgent Test with the existing rules 
+
+As you may noticed, for simplicity reasons we added the rules for the RAP Agent step by step. Now, that we have these rules persisted in our md, let us use the RAP Agent again and see the advantage of this Agent that does the recursive tasks customized accoriding to our needs. With the rules set, the RAPAgent will always generate a RAP Business Object: 
+*  at the defined package
+*  include the determination for the Business Object
+*  include the field MyRAPField### 
+
+For this task, please ensure to create a subpackage named: ZWORKSHOP_###_AGENT_2 and adjust this to your MD file. 
+
+## 9. Be creative! 
 
 Your Agent should be your helping hand, so feel free to test exploratively, give various prompts and change the rules accordingly!
 Some other prompts/rules you can try: 
@@ -191,7 +201,7 @@ Some other prompts/rules you can try:
 
  * For each field add a validation that ensures that no field is initial
 
-## 9. OPTIONAL: Configure Custom Agent in ADT Eclipse 
+## 10. OPTIONAL: Configure Custom Agent in ADT Eclipse 
 
 The Custom Agent option is not enabled in SAP yet and therefore you cannot see Custom Agent in Copilot Chat in Eclipse. But, you can still create a Custom Agent via the Copilot in ADT. In order to ensure that Copilot follows the instruction that you want for your Agent, you need to click on Copilot Settings -> Custom Instructions and add your Instructions there. With this limitation you can have only one Agent for a project. Here are some helpful links for this: Copilot Instructions: [Copilot Instructions](https://docs.github.com/en/copilot/how-tos/copilot-on-github/customize-copilot/add-custom-instructions/add-repository-instructions?tool=eclipse) and [Eclipse Instructions](https://docs.github.com/en/copilot/how-tos/configure-custom-instructions-in-your-ide/add-repository-instructions-in-your-ide?tool=eclipse). 
 
