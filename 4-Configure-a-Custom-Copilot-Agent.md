@@ -159,7 +159,7 @@ Now that you have some initial instructions to your RAP Agent, let us create our
 ## 7. Add a determination to your Business Object. 
 
  1. Continue to customize your RAP Agent by adding a determination for your Business Object. For instance, give the following prompt in the chat: 
-`Add a determination that sets the value of field MyRAPField### to 'SetByAgent' on modify.` Your RAP Agent will ask for your allowance and apply the change at your BDEF and Behavior Implementation Class as below: 
+`Add a determination that sets the value of field MyRAPField### to 'SetByAgent' on create and modify.` Your RAP Agent will ask for your allowance and apply the change at your BDEF and Behavior Implementation Class as below: 
 
 <img width="976" height="258" alt="determination_allow_changes" src="https://github.tools.sap/user-attachments/assets/4c9862e0-6204-453a-8e4a-da75e1daf80c" />
 
@@ -182,12 +182,14 @@ Now that you have some initial instructions to your RAP Agent, let us create our
 <img width="1318" height="400" alt="UI_DET" src="https://github.tools.sap/user-attachments/assets/59c3dad5-cadf-4314-81bb-25be403752bf" />
 
 
-## 8. Create another ABAP RAP Business BO with all rules included 
+## 8. Create another ABAP RAP Business BO with your customized RAP Agent 
 
-As you may noticed, for simplicity reasons we added the rules for your RAP Agent step by step. Now, that we have these rules persisted in our MD file, let us use the RAP Agent again to create another Busines Object and see its core advantage. With the rules set, your RAP Agent will **always ** generate a RAP Business Object: 
+As you may have noticed, for simplicity reasons we added the rules for your RAP Agent step by step above. Now, that we have these rules persisted in our MD file, let us use the RAP Agent again to create another Busines Object and see its core advantage. With the rules set, your RAP Agent will ** always ** generate a RAP Business Object: 
 *  at the defined package
 *  include the determination for the Business Object
 *  include the field MyRAPField### 
+
+Thus, you will be able to customize your Agent according to your needs and be able to let it do the recursive tasks for you. 
 
 For this task, inside your `ZWORKSHOP_###_AGENT` package, please create a subpackage named `ZWORKSHOP_###_AGENT_TripBO` and adjust your MD file, accordingly: 
 <img width="974" height="671" alt="packagechanged" src="https://github.tools.sap/user-attachments/assets/49bbffef-f2a6-42d4-ac9d-0a01fde40c0d" />
