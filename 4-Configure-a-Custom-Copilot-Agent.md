@@ -176,7 +176,7 @@ Now that you have some initial instructions to your Custom Agent, let us create 
 
  You should see the added determination in your BO. Test it in UI and you will see that it works as expected.
 
-<img width="1318" height="480" alt="UI_DET" src="https://github.tools.sap/user-attachments/assets/c594f0c2-ee74-4676-8a6a-f4ad3eb6f238" />
+<img width="1318" height="400" alt="UI_DET" src="https://github.tools.sap/user-attachments/assets/59c3dad5-cadf-4314-81bb-25be403752bf" />
 
 
 ## 8. RAPAgent Test with the existing rules 
