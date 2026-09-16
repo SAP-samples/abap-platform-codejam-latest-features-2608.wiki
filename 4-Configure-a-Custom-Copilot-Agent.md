@@ -101,29 +101,28 @@ Now that you have some initial instructions to your Custom Agent, let us create 
  1. Give the following prompt in your Copilot Chat: `Create a RAP managed Business Object with Table Entities.`
  The Custom Agent will read your MD file and follow the current rules given. Namely, it should create the artifacts at the package you specified and use   the naming convention you defined. Before doing any change, it will show the steps and always inform and ask you for your allowance, like below:
  
- * Run ABAP Destinations-get list
+ * Run abap Generators-list generators 
 
 >[!Note]
 > Please do not expect an identical sequence of running MCP servers. Important is that you are informed and able to allow all changes. 
-
-<img width="1238" height="920" alt="1_ABAP_lisdestinations_allow" src="https://github.tools.sap/user-attachments/assets/2818e0fa-9bbf-480d-954d-b437b865c505" />
 
 <img width="1049" height="486" alt="1listgenerators" src="https://github.tools.sap/user-attachments/assets/5f4d8d0c-9435-446c-a9ca-c622b2651de7" />
 
  
  * Run abap_generators-get schema
 
- <img width="1024" height="846" alt="Allow_abap_generators_getSchema4" src="https://github.tools.sap/user-attachments/assets/4f5a4f1a-4034-4a3e-8685-62217379ed67" />
+<img width="967" height="337" alt="2getschema" src="https://github.tools.sap/user-attachments/assets/72903545-20b4-4cff-ae26-86c33c6ff712" />
+
 
  * Run abap_transport-get
 
- <img width="1015" height="873" alt="2_allow_abap_transport_get" src="https://github.tools.sap/user-attachments/assets/3ae5ad45-75e6-497f-8324-663af9c3e8fc" />
+<img width="987" height="328" alt="3abaptransportget" src="https://github.tools.sap/user-attachments/assets/77f32b03-cbe7-4b39-b570-ac746c7f28a0" />
 
 
  * Run abap_generators-generate objects 
 
+<img width="970" height="299" alt="4generateobjects" src="https://github.tools.sap/user-attachments/assets/1cf9e9cb-632b-42cf-862f-1465abf5b41b" />
 
- <img width="997" height="834" alt="4_Allow_abap_generators" src="https://github.tools.sap/user-attachments/assets/2fb351d4-0bb2-492b-a983-a70c1b6b8258" />
 
  * Activation of objects: The generation of the RAP Business Object will take some seconds. After you allow the changes, as a result you should see a RAP managed Business Object created for you in your package in AI6. All your RAP Business Objects artifacts should be active. You just need to publish your Service Binding and activate it as the Copilot Chat suggests you. 
 
