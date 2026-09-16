@@ -62,11 +62,8 @@ The steps below show you how to configure a Custom Agent in Visual Studio Code.
  4. Select the option _~/.copilot/agents Global (only used by Copilot Agents)_ and give the name for your agent, e.g. MyRAPAgent###. Click Enter. 
 
   Visual Studio Code opens automatically a new MD file (with the name you gave) for editing (stored in .github/ in your workspace): 
-    <img width="1000" height="555" alt="mdfile" src="https://github.tools.sap/user-attachments/assets/c0d154b2-98d3-41e5-b3fd-cc6bf01ebfc6" />
-    <img width="1234" height="320" alt="image" src="https://github.tools.sap/user-attachments/assets/ea73ab11-3a19-4395-a807-b54f70de04ca" />
-    
+   
 <img width="1234" height="320" alt="mdfile" src="https://github.tools.sap/user-attachments/assets/9d91a0fd-6399-4418-99de-1fd9efc3b34e" />
-
 
 (Click the agent selector icon (</>) in the Copilot Chat again — your MyRAPAgent### now appears in the list. Select it to activate it. 
 
@@ -75,9 +72,9 @@ The steps below show you how to configure a Custom Agent in Visual Studio Code.
 
 ## 4. Initial adjustment of your Agent MD file
  1. Enable the button Configure Tools by removing the '#' in front of tools. This allows you to always synchronize with Tools similarly as in the Copilot Chat. 
-
- <img width="1714" height="901" alt="ConfigureTools" src="https://github.tools.sap/user-attachments/assets/8812bd18-37a7-45ed-a5fb-c333fd76f99e" />
  
+<img width="1466" height="961" alt="ConfigureTools" src="https://github.tools.sap/user-attachments/assets/edd6358c-2235-45db-aeed-23064afc2976" />
+
 
  2. Replace the default content with some initial instructions tailored for this CodeJam. For example:
 ```
