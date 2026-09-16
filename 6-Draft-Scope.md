@@ -75,7 +75,7 @@ Follow the guide for [Developing Cross-BO Scenarios with Draft Scope](https://he
 Launch the Fiori Elements App Preview from the Service Binding artifact of your **principal draft BO** to verify that the UI service works end-to-end as expected and experience the Draft Scope in action.
 
 >[!Note]
->Ignore the warning showing upm when adding the syntax "use draft as dependent":
+>Ignore the warning showing up when adding the syntax "use draft as dependent":
 >"_Entity "ZDS_R_TRAVEL###" in BDEF "ZDS_R_TRAVEL###" should define a query view for the draft table._"
 
 
