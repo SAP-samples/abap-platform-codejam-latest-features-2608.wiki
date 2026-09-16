@@ -29,12 +29,16 @@ Agents can **see every travel and booking**, with nothing hidden. They can chang
 - **Booking fee** is accepted only **up to 10,000**; a higher value is rejected with an error.
 - Agencies from **Germany (DE)** can't be assigned. They don't appear in the search dialog.
 
+To test as an Agent, log on with the business user `codejam-wdf-###@abapcloud.sap`, which is mapped to the Agent business role (`ZDMO_AGENT`).
+
 ### The Intern
 
 Interns are **read-only**. The Create, Edit, and Delete buttons are gone, and their view is filtered:
 
 - Travels with a **total price over 10,000** are hidden.
 - Bookings with the status **canceled** don't show up.
+
+To test as an Intern, log on with the business user `tst-codejam-###@abapcloud.sap`, which is mapped to the Intern business role (`ZDMO_INTERN`).
 
 ---
 
@@ -233,7 +237,7 @@ define role ZAU_C_BOOKING### {
 ```
 
 ```
-@EndUserText.label: 'Read access Travel (draft)'
+@EndUserText.label: 'Read access Travel draft'
 @MappingRole: true
 define role ZAU_R_TRAVEL_D### {
   grant select on ZAU_R_TRAVEL_D###
@@ -386,7 +390,7 @@ Some of this is already in place from earlier: the starting BDEF makes `BookingF
 For this chapter you need three new things on the Travel entity:
 
 - `create ( precheck )` and `update ( precheck )`, so a create or update can be rejected early
-- `field ( features : instance ) AgencyUUID`, which section 3.1 will use to make the agency field read-only in certain cases
+- `field ( features : instance ) AgencyUUID, BookingFeeForEdit`, which section 3.1 will use to make the agency field and the booking-fee input read-only in certain cases
 - the `validateBookingFeeForEdit` validation, which enforces the fee limit on save
 
 After making these changes, your BDEF `ZAU_R_TRAVEL###` should look like this:
@@ -425,7 +429,7 @@ authorization master ( global, instance )
 
   field ( mandatory ) AgencyUUID, CurrencyCode;
 
-  field ( features : instance ) AgencyUUID;
+  field ( features : instance ) AgencyUUID, BookingFeeForEdit;
 
   create ( precheck );
   update ( precheck );
@@ -437,11 +441,13 @@ authorization master ( global, instance )
 
   validation validateBookingFeeForEdit on save { create; field BookingFeeForEdit; }
 
+  determine action ValidateFee { validation validateBookingFeeForEdit; }
+
   draft action Activate optimized;
   draft action Discard;
   draft action Edit;
   draft action Resume with additional implementation;
-  draft determine action Prepare;
+  draft determine action Prepare { validation validateBookingFeeForEdit; }
 
   association _Booking { create; with draft; }
 }
@@ -459,8 +465,8 @@ authorization dependent by _Travel
   update;
   delete;
 
-  action bookBooking result [1] $self;
-  action cancelBooking result [1] $self;
+  action ( authorization : update ) bookBooking result [1] $self;
+  action ( authorization : update ) cancelBooking result [1] $self;
 
   determination setInitialBookingStatus on modify { create; }
 
@@ -555,7 +561,7 @@ METHOD copyBookingFeeForEdit.
   DELETE travels WHERE BookingFeeForEdit IS INITIAL.
   LOOP AT travels ASSIGNING FIELD-SYMBOL(<travel>).
     IF is_booking_fee_authorized( <travel>-BookingFeeForEdit ) = abap_false.
-      DELETE travels.  " deletes the current loop entry (the line bound to <travel>)
+      DELETE travels.
     ENDIF.
   ENDLOOP.
   IF travels IS INITIAL.
@@ -572,7 +578,7 @@ ENDMETHOD.
 
 `validateBookingFeeForEdit` is a genuinely new method. Its BDEF declaration is already in the section 2.1 listing; implement the method body from scratch as shown below.
 
-The BDEF from section 2.1 also declares two prechecks (`create ( precheck )` / `update ( precheck )`) and instance feature control (`field ( features : instance ) AgencyUUID`), so the pool needs `precheck_create`, `precheck_update`, and `get_instance_features` too. All three build on `read_agencies` / `is_country_authorized`, which you add in section 3.1.2, so the cleanest path is to jump ahead and take their finished versions from there (or from `/DMO/FLIGHT_AUTH`) in one pass. If you prefer to activate now and return later, give them empty bodies (no entries added to `failed`/`reported`) so the pool compiles, then complete them in section 3.1.2.
+The BDEF from section 2.1 also declares two prechecks (`create ( precheck )` / `update ( precheck )`) and instance feature control (`field ( features : instance ) AgencyUUID, BookingFeeForEdit`), so the pool needs `precheck_create`, `precheck_update`, and `get_instance_features` too. All three build on `read_agencies` / `is_country_authorized`, which you add in section 3.1.2, so the cleanest path is to jump ahead and take their finished versions from there (or from `/DMO/FLIGHT_AUTH`) in one pass. If you prefer to activate now and return later, give them empty bodies (no entries added to `failed`/`reported`) so the pool compiles, then complete them in section 3.1.2.
 
 Signatures:
 
@@ -640,21 +646,43 @@ Sections 3.1 and 3.2 both revolve around the Agency. Section 3.1 restricts *whic
 Both build on the same idea: *where* along a request an authorization check runs decides whether it can be bypassed. So before implementing either section, it helps to see how the authorization gates fire during a request.
 
 ```mermaid
-%%{init: {'themeVariables': {'activationBkgColor': '#e5a11a'}}}%%
+%%{init: {"theme": "base", "themeVariables": {
+  "fontFamily": "Segoe UI, sans-serif",
+  "primaryColor": "#F4F7FA",
+  "primaryBorderColor": "#52606D",
+  "primaryTextColor": "#172B4D",
+  "lineColor": "#52606D",
+  "signalColor": "#334E68",
+  "actorBkg": "#E8F1F8",
+  "actorBorder": "#486581",
+  "actorTextColor": "#102A43",
+  "activationBkgColor": "#F6C453",
+  "activationBorderColor": "#B7791F",
+  "noteBkgColor": "#D9EAF7",
+  "noteBorderColor": "#486581",
+  "noteTextColor": "#102A43"
+}}}%%
+
 sequenceDiagram
+  autonumber
+
   participant Stream
   participant Buffer
   participant DB
 
-  Note over Stream,DB: Interaction phase
-  rect rgb(255, 244, 214)
+  Note over Stream,DB: INTERACTION PHASE
+
+  rect rgb(255, 247, 224)
     Stream->>Stream: Precheck<br/>(auth check)
   end
+
   Stream->>Buffer: Edit request
   activate Buffer
-  rect rgb(255, 244, 214)
+
+  rect rgb(255, 247, 224)
     Buffer->>Buffer: Instance authorization<br/>(auth check)
   end
+
   Buffer-->>Stream: Edit accepted
   deactivate Buffer
 
@@ -663,19 +691,26 @@ sequenceDiagram
   Buffer-->>Stream: write confirmed
   deactivate Buffer
 
-  Note over Stream,DB: Save sequence
+  Note over Stream,DB: SAVE SEQUENCE
+
   Stream->>Buffer: Save request
   activate Buffer
-  rect rgb(255, 244, 214)
+
+  rect rgb(255, 247, 224)
     Buffer->>Buffer: Validation<br/>(auth check)
   end
+
   Buffer->>DB: Save
   activate DB
   DB-->>Buffer: Save confirmed
   deactivate DB
+
   Buffer-->>Stream: Save confirmed
   deactivate Buffer
 ```
+
+> [!NOTE]
+> This diagram is heavily simplified. It shows only the handful of gates relevant to this scenario, in a single idealized edit-then-save round trip.
 
 The diagram traces a single edit-then-save round trip through three participants: the **Stream** (the OData request coming from the UI), the **Buffer** (the RAP transactional buffer, where your behavior-pool handlers run), and the **DB** (the database).
 
@@ -796,7 +831,7 @@ Both `is_country_authorized` and `read_agencies` live in the **CCIMP include** o
 
 - `get_instance_authorizations`: the main gate; both `%update` and `%delete` on a Travel require the assigned agency's country to be authorized
 - `precheck_create` / `precheck_update`: rejects assignment of an agency from an unauthorized country, in addition to the value-help restriction
-- `get_instance_features`: makes `AgencyUUID` read-only once an unauthorized-country agency is already assigned
+- `get_instance_features`: makes `AgencyUUID` read-only once an unauthorized-country agency is already assigned, and makes `BookingFeeForEdit` read-only when the current `BookingFee` is above the authorized range
 - `resume` (draft): the reference overrides the normally-managed `Resume` draft action to re-run the country check when an edit-draft is resumed, so the rule holds if the user's authorization changed in between. The BDEF declaration and implementation are shown at the end of section 3.1.2.
 
 `get_instance_authorizations` is shown in full because it also reports message `001`, which the prechecks use when the country authorization check fails:
@@ -842,9 +877,10 @@ CLASS lhc_Travel IMPLEMENTATION.
           THEN if_abap_behv=>auth-allowed
         ELSE if_abap_behv=>auth-unauthorized ).
 
-      APPEND VALUE #( %tky    = travel-%tky
-                      %update = country_authorization
-                      %delete = delete_authorization ) TO result.
+      APPEND VALUE #( %tky         = travel-%tky
+                      %update      = country_authorization
+                      %delete      = delete_authorization
+                      %action-Edit = country_authorization ) TO result.
 
       IF country_authorization = if_abap_behv=>auth-unauthorized.
         APPEND VALUE #( %tky                = travel-%tky
@@ -957,10 +993,10 @@ ENDCLASS.
 > [!IMPORTANT]
 > The `create ( precheck )` and `update ( precheck )` declarations in section 2.1 **require** these handlers to be implemented. Omitting either one causes a runtime dump on the first create or update request, following the same pattern as [Pitfall 4](#4-get-global-authorization-is-mandatory-the-moment-its-declared).
 
-`get_instance_features` (the third call site) makes `AgencyUUID` read-only when the currently assigned agency is already from an unauthorized country. This prevents a user from swapping an out-of-authorization assignment for another one while still in the same edit session:
+`get_instance_features` (the third call site) makes `AgencyUUID` read-only when the currently assigned agency is already from an unauthorized country, and makes `BookingFeeForEdit` read-only when the current `BookingFee` is above the authorized range. This prevents a user from swapping an out-of-authorization assignment for another one, or editing a fee they are not authorized for, while still in the same edit session:
 
 <details>
-<summary><strong>🔵 Click to expand: Travel pool: <code>get_instance_features</code> implementation (AgencyUUID read-only gate)</strong></summary>
+<summary><strong>🔵 Click to expand: Travel pool: <code>get_instance_features</code> implementation (AgencyUUID + BookingFeeForEdit read-only gates)</strong></summary>
 
 ```abap
 CLASS lhc_Travel DEFINITION INHERITING FROM cl_abap_behavior_handler.
@@ -976,20 +1012,27 @@ CLASS lhc_Travel IMPLEMENTATION.
 
   METHOD get_instance_features.
     READ ENTITIES OF ZAU_R_TRAVEL### IN LOCAL MODE
-      ENTITY Travel FIELDS ( AgencyUUID ) WITH CORRESPONDING #( keys )
+      ENTITY Travel FIELDS ( AgencyUUID BookingFee ) WITH CORRESPONDING #( keys )
       RESULT DATA(travels).
 
     DATA(agencies) = read_agencies( VALUE #( FOR t IN travels ( agencyuuid = t-AgencyUUID ) ) ).
 
     result = VALUE #( FOR travel IN travels
-                      ( %tky              = travel-%tky
-                        %field-AgencyUUID = COND #(
-                                                WHEN NOT line_exists( agencies[ agencyuuid = travel-AgencyUUID ] )
-                                                  THEN if_abap_behv=>fc-f-unrestricted
-                                                WHEN is_country_authorized(
-                                                       agencies[ agencyuuid = travel-AgencyUUID ]-countrycode ) = abap_true
-                                                  THEN if_abap_behv=>fc-f-unrestricted
-                                                ELSE if_abap_behv=>fc-f-read_only ) ) ).
+                      ( %tky                     = travel-%tky
+                        %field-AgencyUUID        = COND #(
+                                                       WHEN NOT line_exists( agencies[ agencyuuid = travel-AgencyUUID ] )
+                                                         THEN if_abap_behv=>fc-f-unrestricted
+                                                       WHEN is_country_authorized(
+                                                              agencies[ agencyuuid = travel-AgencyUUID ]-countrycode ) = abap_true
+                                                         THEN if_abap_behv=>fc-f-unrestricted
+                                                       ELSE if_abap_behv=>fc-f-read_only )
+                        %field-BookingFeeForEdit = COND #(
+                                                       WHEN travel-BookingFee IS INITIAL
+                                                         THEN if_abap_behv=>fc-f-unrestricted
+                                                       WHEN is_booking_fee_authorized(
+                                                              travel-BookingFee ) = abap_true
+                                                         THEN if_abap_behv=>fc-f-unrestricted
+                                                       ELSE if_abap_behv=>fc-f-read_only ) ) ).
   ENDMETHOD.
   [...]
 ENDCLASS.
@@ -998,7 +1041,7 @@ ENDCLASS.
 </details>
 
 > [!IMPORTANT]
-> The `field ( features : instance ) AgencyUUID` declaration added in section 2.1 **requires** this handler to be implemented. Omitting it causes a runtime dump the first time Fiori Elements renders a Travel form, identical in character to [Pitfall 4](#4-get-global-authorization-is-mandatory-the-moment-its-declared). Implement `get_instance_features` at the same time you add the BDEF clause.
+> The `field ( features : instance ) AgencyUUID, BookingFeeForEdit` declaration added in section 2.1 **requires** this handler to be implemented. Omitting it causes a runtime dump the first time Fiori Elements renders a Travel form, identical in character to [Pitfall 4](#4-get-global-authorization-is-mandatory-the-moment-its-declared). Implement `get_instance_features` at the same time you add the BDEF clause.
 
 The fourth call site is the draft `resume` handler. `RESUME` is **normally fully managed**: the framework handles re-entry into an edit session without any pool implementation. The reference deliberately overrides this with a custom check that re-runs `is_country_authorized` on resume. Without the override, a user whose country authorization was revoked since they last saved the draft can resume and submit it without the restriction being re-evaluated.
 
@@ -1320,30 +1363,30 @@ Because the write uses `WITH PRIVILEGED ACCESS` / `PRIVILEGED`, an Intern can as
 
 All four authorization levels from **The Authorization Model** are now in place: Read filtering via DCL (section 1), Global write blocking (section 1), Instance-level fee and country checks plus Precheck (sections 2 and 3.1), and one deliberate privileged bypass (section 3.2). The two experiences described in **Two Roles, Two Experiences** at the start are the visible result. Log on as each role to confirm them.
 
-The roles and value ranges are listed in the **Business Roles** table at the top of the Development Guide above.
+The roles and value ranges are listed in the **Business Roles** table at the top of the Development Guide above. Log on with the business user mapped to each role: `codejam-wdf-###@abapcloud.sap` for the Agent role, and `tst-codejam-###@abapcloud.sap` for the Intern role.
 
 ### Sections 1 and 2: DCL, global authorization, fee validation
 
-| # | Log on with role | Action | Expected |
+| # | Log on as | Action | Expected |
 | --- | --- | --- | --- |
-| 1 | `ZDMO_INTERN` | Open the Travel list | Only Travels with `TotalPrice` ≤ 10,000 appear |
-| 2 | `ZDMO_INTERN` | Attempt to create or edit a Travel | Create/Edit button absent or disabled; global auth denies `%create`/`%update` |
-| 3 | `ZDMO_AGENT` | Edit a Travel; set `BookingFeeForEdit` to a value ≤ 10,000 | Save succeeds; `BookingFee` is updated |
-| 4 | `ZDMO_AGENT` | Set `BookingFeeForEdit` to a value > 10,000 | Save blocked; field highlighted; message `002` shown |
+| 1 | Intern | Open the Travel list | Only Travels with `TotalPrice` ≤ 10,000 appear |
+| 2 | Intern | Attempt to create or edit a Travel | Create/Edit button absent or disabled; global auth denies `%create`/`%update` |
+| 3 | Agent | Edit a Travel; set `BookingFeeForEdit` to a value ≤ 10,000 | Save succeeds; `BookingFee` is updated |
+| 4 | Agent | Set `BookingFeeForEdit` to a value > 10,000 | Save blocked; field highlighted; message `002` shown |
 
 ### Section 3.1: Agency value-help restriction and instance authorization
 
-| # | Log on with role | Action | Expected |
+| # | Log on as | Action | Expected |
 | --- | --- | --- | --- |
-| 5 | `ZDMO_AGENT` | Open the Agency value help on a Travel | Only agencies in authorized countries appear |
-| 6 | `ZDMO_AGENT` | Assign an agency whose country is not in the authorized range | Precheck blocks the update; message `001` shown |
-| 7 | `ZDMO_AGENT` | Open a Travel already assigned to an out-of-authorization agency | `AgencyUUID` field is read-only; message `001` shown |
+| 5 | Agent | Open the Agency value help on a Travel | Only agencies in authorized countries appear |
+| 6 | Agent | Assign an agency whose country is not in the authorized range | Precheck blocks the update; message `001` shown |
+| 7 | Agent | Open a Travel already assigned to an out-of-authorization agency | `AgencyUUID` field is read-only; message `001` shown |
 
 ### Section 3.2: Cross-BO action
 
-| # | Log on with role | Action | Expected |
+| # | Log on as | Action | Expected |
 | --- | --- | --- | --- |
-| 8 | `ZDMO_INTERN` | Select an Agency; run "Assign to Travel" with a valid Travel ID | Assignment succeeds; `PRIVILEGED` mode bypasses Travel's own read and country restrictions |
+| 8 | Intern | Select an Agency; run "Assign to Travel" with a valid Travel ID | Assignment succeeds; `PRIVILEGED` mode bypasses Travel's own read and country restrictions |
 
 > [!NOTE]
 > **Why can an Intern call `assignToTravel`?** The action is declared with `authorization : update` on `Agency`. That check is answered by `lhc_Agency.get_global_authorizations`, which unconditionally returns `auth-allowed` for `%update`, so *any* logged-on user passes the gate. The Intern's lack of Travel write authorization is irrelevant here because the write goes via `PRIVILEGED` EML, which bypasses Travel's own authorization. If you want to restrict this action to Agents only, replace the permissive `get_global_authorizations` on Agency with a real authority check, or remove the `TravelPrivileged` context opt-in on the Travel side.
