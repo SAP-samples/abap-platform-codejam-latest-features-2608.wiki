@@ -73,7 +73,7 @@ Click the agent selector icon (</>) in the Copilot Chat again — your MyRAPAgen
 ## 4. Initial adjustment of your Agent MD file
  1. Enable the button Configure Tools by removing the '#' in front of tools. This allows you to always synchronize with Tools similarly as in the Copilot Chat. 
  
-<img width="1466" height="961" alt="ConfigureTools" src="https://github.tools.sap/user-attachments/assets/edd6358c-2235-45db-aeed-23064afc2976" />
+<img width="1200" height="800" alt="ConfigureTools" src="https://github.tools.sap/user-attachments/assets/edd6358c-2235-45db-aeed-23064afc2976" />
 
 
  2. Replace the default content with some initial instructions tailored for this CodeJam. For example:
@@ -159,7 +159,7 @@ Now that you have some initial instructions to your RAP Agent, let us create our
  1. Continue to customize your RAP Agent by adding a determination for your Business Object. For instance, give the following prompt in the chat: 
 `Add a determination that sets the value of field MyRAPField### to 'SetByAgent' on modify.` Your RAP Agent will ask for your allowance and apply the change at your BDEF and Behavior Implementation Class as below: 
 
-<img width="976" height="258" alt="determination_allow_changes" src="https://github.tools.sap/user-attachments/assets/4c9862e0-6204-453a-8e4a-da75e1daf80c" />
+<img width="1000" height="500" alt="determination_allow_changes" src="https://github.tools.sap/user-attachments/assets/4c9862e0-6204-453a-8e4a-da75e1daf80c" />
 
 
  The added syntax for the determination can be seen at the BDEF:
