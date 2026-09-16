@@ -135,9 +135,10 @@ Now that you have some initial instructions to your Custom Agent, let us create 
 
 ## 6. Add a new field to your RAP Business Object
 
- 1. In case you need to add a new field to your BO, this is easily achievable with the Custom Agent. Give the following prompt to the chat: `Add a new field named CustomAgent_Field of type char to my BO`. The Custom Agent will ask you for the allowance to add the field in the corresponding artifacts like below: 
+ 1. In case you need to add a new field to your BO, this is easily achievable with your RAP Agent. Give the following prompt to the chat: `Add a new field named MyRAPField046 of type char to my BO`. Your RAP Agent will ask you for the allowance to add the field in the corresponding artifacts like below: 
 
  <img width="1082" height="814" alt="allo_add_field" src="https://github.tools.sap/user-attachments/assets/41cd89d9-bc6a-4455-af45-1ef2e2103f06" />
+<img width="988" height="150" alt="image" src="https://github.tools.sap/user-attachments/assets/394d09a4-9c06-484c-ae8e-08d59102cf7f" />
 
  Once allowed, you can check that the field is added to all corresponding layers to your BO like below: 
 
