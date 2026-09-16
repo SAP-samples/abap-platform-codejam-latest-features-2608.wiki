@@ -182,14 +182,15 @@ Now that you have some initial instructions to your RAP Agent, let us create our
 
 ## 8. Create another ABAP RAP Business BO with all rules included 
 
-As you may noticed, for simplicity reasons we added the rules for your RAP Agent step by step. Now, that we have these rules persisted in our MD file, let us use the RAP Agent again to create another Busines Objects and see its advantage.  With the rules set, your RAP Agent will always generate a RAP Business Object: 
+As you may noticed, for simplicity reasons we added the rules for your RAP Agent step by step. Now, that we have these rules persisted in our MD file, let us use the RAP Agent again to create another Busines Object and see its core advantage. With the rules set, your RAP Agent will **always ** generate a RAP Business Object: 
 *  at the defined package
 *  include the determination for the Business Object
 *  include the field MyRAPField### 
 
-For this task, inside your `ZWORKSHOP_###_AGENT` package, please create a subpackage named `ZWORKSHOP_###_AGENT_2` and adjust your MD file, accordingly: 
-`- Package for all objects: `ZWORKSHOP_046_AGENT_2`.
-Give the prompt `Create a RAP managed Trip Business Object with Table Entities.` Please cChoose "Trip" or another name for your artifacts to avoid existing global names. Your RAP Agent will now create your second RAP Business Object at your `ZWORKSHOP_###_AGENT_2` subpackage with all the rules defined at the MD file as it below: 
+For this task, inside your `ZWORKSHOP_###_AGENT` package, please create a subpackage named `ZWORKSHOP_###_AGENT_TripBO` and adjust your MD file, accordingly: 
+<img width="974" height="671" alt="packagechanged" src="https://github.tools.sap/user-attachments/assets/49bbffef-f2a6-42d4-ac9d-0a01fde40c0d" />
+
+Give the prompt `Create a RAP managed Trip Business Object with Table Entities.` Please choose "Trip" or another name for your artifacts to avoid the existing global names. Your RAP Agent will now create your second RAP Business Object at your package `ZWORKSHOP_###_AGENT_TripBO` subpackage with all the rules defined at the MD file as it below: 
 
 <img width="969" height="186" alt="newBO" src="https://github.tools.sap/user-attachments/assets/a4f03325-039b-4e76-9745-46ec33722bd9" />
 
