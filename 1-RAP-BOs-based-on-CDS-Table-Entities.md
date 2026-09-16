@@ -64,9 +64,9 @@ The entities and data fields you want to use for your application are entirely u
 
 #### Option A — Using the generator in ADT in Eclipse
 
-Launch the _OData UI Service from Scratch_ generator via the context menu on the provided package `ZWORKSHOP_###_TABENT`**→ Generate ABAP Repository Objects**. Select **OData UI Service from Scratch** from the list and confirm. For detailed step-by-step information see [Using the OData UI Service from Scratch Wizard](https://help.sap.com/docs/abap-cloud/abap-rap/using-odata-ui-service-from-scratch-wizard?locale=en-US). 
+Launch the _OData UI Service from Scratch_ generator via the context menu on the provided package `ZWORKSHOP_###_TABENT`**→ Generate ABAP Repository Objects**. Select **OData UI Service from Scratch** from the list and confirm. For detailed step-by-step information, see [Using the OData UI Service from Scratch Wizard](https://help.sap.com/docs/abap-cloud/abap-rap/using-odata-ui-service-from-scratch-wizard?locale=en-US). 
 
-In the wizard, work through the initial steps until you reach the **Configure Generator** step. There you will find a radio button labeled **Use CDS Table Entities** — make sure to select it before proceeding.
+In the wizard, work through the initial steps until you reach the **Configure Generator** step. You can use Joule support to define the BO setup.  
 
 Your prompt could look like this, where `###` is your assigned participant number:
 ```
@@ -75,7 +75,7 @@ Create a root entity for travels and a child entity for bookings.
 Add some fields like end_date, start_date, total_price and description with meaningful names. 
 Create all repository objects with the prefix 'TE_' and the suffix '###'.
 ```
-Joule provides you with a proposal that you can accept and then finalize the steps in the wizard. 
+Joule provides you with a proposal that you can accept. Then check the radio button **Use CDS Table Entities** — make sure to select it before proceeding and then finalize the steps in the wizard. 
 
 Step-by-step instructions on how to use the wizard can be found on the SAP Help Portal [here](https://help.sap.com/docs/abap-cloud/abap-rap/using-odata-ui-service-from-scratch-wizard?ai=true&locale=en-US&version=LATEST).
 
