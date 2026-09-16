@@ -65,7 +65,7 @@ The steps below show you how to configure a Custom Agent in Visual Studio Code.
    
 <img width="1234" height="320" alt="mdfile" src="https://github.tools.sap/user-attachments/assets/9d91a0fd-6399-4418-99de-1fd9efc3b34e" />
 
-(Click the agent selector icon (</>) in the Copilot Chat again — your MyRAPAgent### now appears in the list. Select it to activate it. 
+Click the agent selector icon (</>) in the Copilot Chat again — your MyRAPAgent### now appears in the list. Select it to activate it. 
 
 >[!Note]
 >Once selected, Copilot will apply your MyRAPAgent### instructions automatically to every prompt you give and the rules you gave in your MD file. 
