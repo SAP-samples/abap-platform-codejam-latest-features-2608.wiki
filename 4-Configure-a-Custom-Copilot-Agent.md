@@ -35,7 +35,7 @@ It tells Copilot things like:
 > [!IMPORTANT] 
 > Please first ensure that your ADT MCP Server is running as below: 
 
-<img width="920" height="865" alt="image" src="https://github.tools.sap/user-attachments/assets/bfcd0654-22b5-4639-8b4d-5b8c104e7aa8" />
+<img width="1111" height="358" alt="image" src="https://github.tools.sap/user-attachments/assets/28a14997-9ffb-4e0c-a4fa-9f0a27b88290" />
 
 ## 2. Connect to the system via Visual Studio Code and add your ABAP Destination as Folder to your Workspace  
 >[!TIP]
