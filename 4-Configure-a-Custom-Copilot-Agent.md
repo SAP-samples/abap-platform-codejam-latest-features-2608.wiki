@@ -88,7 +88,7 @@ The steps below show you how to configure a Custom Agent in Visual Studio Code.
     `- Package for all objects: `ZWORKSHOP_###_AGENT`.
 ```
 
- 3. First Task for your RAP Agent:
+ 3. First Task for your RAP Agent
 Replace `###` with your participant number in the Agent instructions above. You can do this via the Copilot chat, by giving the prompt: "Change my suffix from '###' to 'insert_your_participant_number'". MyRAPAgent### knows exactly the file to change and asks for your permission to do these changes. After clicking "Allow Once", the change will take place and can be seen as below (in this example the suffix is '046'). 
 
 <img width="930" height="599" alt="suffixchanged" src="https://github.tools.sap/user-attachments/assets/4098b5e1-2d1e-4eb6-ad5f-44c275e7afdb" />
@@ -99,7 +99,7 @@ You can certainly change your suffix also directly to the MD file. Save the MD f
 ## 5. Create your RAP Business Object based on your initial instructions 
 Now that you have some initial instructions to your Custom Agent, let us create our RAP Business Object. Here is a list of some prompts/rules you can start with: 
  1. Give the following prompt in your Copilot Chat: `Create a RAP managed Business Object with Table Entities.`
- The Custom Agent will read your MD file and follow the current rules given. Namely, it should create the artifacts at the package you specified and use   the naming convention you defined. Before doing any change, it will show the steps and always inform and ask you for your allowance, like below:
+ Your RAP Agent will read your MD file and follow the current rules given. Namely, it should create the artifacts at the package you specified and use   the naming convention you defined. Before doing any change, it will show the steps and always inform and ask you for your allowance, like below:
  
  * Run abap Generators-list generators 
 
@@ -128,7 +128,7 @@ Now that you have some initial instructions to your Custom Agent, let us create 
 
 <img width="675" height="323" alt="ActivationSuccessful" src="https://github.tools.sap/user-attachments/assets/4d4c5781-f016-4579-9f16-32c431376e5b" />
 
- * For publishing the Service Binding, look for the button **"Publish"** inside the file and press it.
+ * For publishing the Service Binding, look for the button **"Publish"** inside the file and press it. Save and Activate the file.
 
 <img width="767" height="507" alt="PublishButton" src="https://github.tools.sap/user-attachments/assets/10157245-d4da-4782-a822-1667bc832ff3" />
 
@@ -137,8 +137,7 @@ Now that you have some initial instructions to your Custom Agent, let us create 
 
  1. In case you need to add a new field to your BO, this is easily achievable with your RAP Agent. Give the following prompt to the chat: `Add a new field named MyRAPField046 of type char to my BO`. Your RAP Agent will ask you for the allowance to add the field in the corresponding artifacts like below: 
 
- <img width="1082" height="814" alt="allo_add_field" src="https://github.tools.sap/user-attachments/assets/41cd89d9-bc6a-4455-af45-1ef2e2103f06" />
-<img width="988" height="150" alt="image" src="https://github.tools.sap/user-attachments/assets/394d09a4-9c06-484c-ae8e-08d59102cf7f" />
+<img width="988" height="150" alt="allowaddfields" src="https://github.tools.sap/user-attachments/assets/394d09a4-9c06-484c-ae8e-08d59102cf7f" />
 
  Once allowed, you can check that the field is added to all corresponding layers to your BO like below: 
 
@@ -147,6 +146,12 @@ Now that you have some initial instructions to your Custom Agent, let us create 
 <img width="1044" height="875" alt="image" src="https://github.tools.sap/user-attachments/assets/ed327696-e68b-4c0f-a3db-7db37e0f438d" />
 
 <img width="902" height="751" alt="image" src="https://github.tools.sap/user-attachments/assets/5633efef-fd49-4370-89dc-96bfc855e1f8" />
+
+<img width="863" height="680" alt="root" src="https://github.tools.sap/user-attachments/assets/5b3c6549-41ab-4a2c-bed8-4ff1a6e6a0fd" />
+
+<img width="613" height="484" alt="drafroot" src="https://github.tools.sap/user-attachments/assets/04303161-0417-4c7f-860b-9534e46339db" />
+
+<img width="983" height="693" alt="projection" src="https://github.tools.sap/user-attachments/assets/957d799c-164b-4fc6-b7fa-4a492c5b2802" />
 
  2. Persist the rule to your MD file by prompting in the chat: `Persist the rule: "Add a field named CustomAgent_Field of type char to my file: "your_filename"`. This will change your MD file accordingly. 
 
