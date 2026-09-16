@@ -33,7 +33,7 @@ It tells Copilot things like:
 * what kind of task input it expects
 
 > [!IMPORTANT] 
-> Please first ensure that your ADT MCP Server is running as below: 
+> Please first ensure that your ADT MCP Server is running as below, by enabling it via Visual Studio Code Settings. 
 
 <img width="1111" height="358" alt="whiteadtmcpenabled" src="https://github.tools.sap/user-attachments/assets/28a14997-9ffb-4e0c-a4fa-9f0a27b88290" />
 
@@ -61,14 +61,13 @@ The steps below show you how to configure a Custom Agent in Visual Studio Code.
  3. Select "Configure Custom Agents..." at the bottom of the list. Then click on "+ Create new custom agent..."
  4. Select the option _~/.copilot/agents Global (only used by Copilot Agents)_ and give the name for your agent, e.g. MyRAPAgent###. Click Enter. 
 
-Visual Studio Code opens automatically a new MD file (with the name you gave) for editing (stored in .github/ in your workspace).
-  <img width="1387" height="555" alt="mdfile" src="https://github.tools.sap/user-attachments/assets/c0d154b2-98d3-41e5-b3fd-cc6bf01ebfc6" />
-  ![alt](https://github.tools.sap/user-attachments/assets/c0d154b2-98d3-41e5-b3fd-cc6bf01ebfc6)
+  Visual Studio Code opens automatically a new MD file (with the name you gave) for editing (stored in .github/ in your workspace): 
+    <img width="1000" height="555" alt="mdfile" src="https://github.tools.sap/user-attachments/assets/c0d154b2-98d3-41e5-b3fd-cc6bf01ebfc6" />
 
-(Click the agent selector icon (</>) in the Copilot Chat again — your new Custom Agent now appears in the list. Select it to activate it.
+(Click the agent selector icon (</>) in the Copilot Chat again — your MyRAPAgent### now appears in the list. Select it to activate it. 
 
 >[!Note]
->Once selected, Copilot will apply the Custom Agent instructions automatically to every prompt you give and the rules you gave in your MD file. 
+>Once selected, Copilot will apply your MyRAPAgent## instructions automatically to every prompt you give and the rules you gave in your MD file. 
 
 ## 4. Initial adjustment of your Agent MD file
  1. Enable the button Configure Tools by removing the '#' in front of tools. This allows you to always synchronize with Tools similarly as in the Copilot Chat. 
