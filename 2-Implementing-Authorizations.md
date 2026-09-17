@@ -21,7 +21,6 @@ Agents can **see every travel and booking**, with nothing hidden. They can chang
 - **Booking fee** is accepted only **up to 10,000**; a higher value is rejected with an error.
 - Agencies from **Germany (DE)** can't be assigned. They don't appear in the search dialog.
 
-To test as an Agent, log on with the business user `codejam-tst-###@abapcloud.sap`, which is mapped to the Agent business role (`ZDMO_AGENT`).
 
 ### The Intern
 
@@ -30,7 +29,6 @@ Interns are **read-only**. The Create, Edit, and Delete buttons are gone, and th
 - Travels with a **total price over 10,000** are hidden.
 - Bookings with the status **canceled** don't show up.
 
-To test as an Intern, log on with the business user `tst-codejam-###@abapcloud.sap`, which is mapped to the Intern business role (`ZDMO_INTERN`).
 
 ---
 
