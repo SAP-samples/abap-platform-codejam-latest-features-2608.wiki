@@ -185,10 +185,10 @@ Your RAP Agent will ask you for the allowance to add the field in the correspond
 
 ## 8. Create another ABAP RAP Business BO with your customized RAP Agent 
 
-As you may have noticed, for simplicity reasons we added the rules for your RAP Agent step by step above. Now, that we have these rules persisted in our MD file, let us use the RAP Agent again to create another Busines Object and see its core advantage. With the rules set, your RAP Agent will ** always ** generate a RAP Business Object: 
-*  at the defined package
-*  include the determination for the Business Object
-*  include the field MyRAPField### 
+As you may have noticed, for simplicity reasons we added the rules for your RAP Agent step by step above. Now that we have these rules persisted in our MD file, let us use the RAP Agent again to create another Busines Object and see its core advantage. With the rules set, your RAP Agent will always generate a RAP Business Object that: 
+*  is located at the defined package
+*  includes the determination for the Business Object
+*  includes the field MyRAPField### 
 
 Thus, you will be able to customize your Agent according to your needs and be able to let it do the recursive tasks for you. 
 
