@@ -39,8 +39,8 @@ This guide walks you through the four core ADT for VS Code mechanics you will us
 
 Every ABAP object type (CDS data definition, service definition, service binding, class, etc.) is created through the same VS Code dialog.
 
->[!tip]
->If you return after a break and find yourself logged out of the Steampunk instance, your session may have expired. Right-click the destination (if it was added as a folder) and select Relogon to restore the connection.
+>[!TIP]
+>If you return after a break and find yourself logged out of the Steampunk instance, your session may have expired. Right-click the destination (if it was added as a folder) and select _Log On to Destination..._ to restore the connection.
 
 > [!IMPORTANT]  
 > All objects must be assigned to your development package (e.g. `ZWORKSHOP_###_VSC` — replace `###` with your participant number).
