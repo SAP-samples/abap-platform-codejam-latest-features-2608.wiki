@@ -32,7 +32,7 @@ This guide walks you through the four core ADT for VS Code mechanics you will us
 
 ### Prerequisites
 
-- Access to the [AI6 ABAP System](https://95dd9c04-b618-4e5c-beb1-be3d70277ded.abap-web.eu10.hana.ondemand.com/ui#Shell-home) in a SAP BTP ABAP environment (see **Technical Setup** in the sidebar)
+- Access to the AI6 ABAP System in a SAP BTP ABAP environment (see **Technical Setup** in the sidebar)
 - Completed Exercise 1 (ADT MCP Server enabled)
 
 ### 1. How to create a New ABAP Object in VS Code
