@@ -167,10 +167,22 @@ The **Explorer** sidebar (left side of VS Code) shows your ABAP project structur
 ## Practice Ideas
 
 - Explore the package structure of the pre-built reference scenario `/DMO/FLIGHT` in the Explorer to get comfortable with object categories
-- Create a simple CDS view and activate it to build muscle memory for the workflow before Exercise 2 begins
+- Create a simple CDS view and activate it to memorize the workflow before **Exercise 2** begins
 - Use batch activation (`Ctrl+Shift+F3` / `Cmd+Shift+F3`) to activate multiple objects at once and observe the **Problems** panel
 
 Ready to let GitHub Copilot generate a full RAP app for you? Continue with **[Exercise 2: Generate the SAP Fiori App via MCP Tools](https://github.com/SAP-samples/abap-platform-rap130/blob/main/exercises/ex02/README.md)**.
+
+>[!note]
+>In Exercise 2 you will be generating a Service using a prompt. Please use the following prompt instead:
+>```
+>Generate a transactional SAP Fiori app for travel management using the ABAP RAP generator.
+>Use the following specification:
+>
+>Package: ZWORKSHOP_###_VSC
+>Entity 1: Travel, based on the structure /DMO/TRAVEL_DATA
+>Entity 2: Booking, based on the structure /DMO/BOOKING_DATA (child of Travel)
+>All generated object names should end with the prefix "VS_" and suffix "###"
+>```
 
 ## Troubleshooting
 
