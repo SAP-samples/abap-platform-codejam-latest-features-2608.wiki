@@ -4,7 +4,7 @@ You're looking at a small travel-management application, built as a draft-enable
 
 - **Travels** are the heart of the app. A travel has a total price, a booking fee, and an assigned travel **agency**.
 - **Bookings** live inside a travel. Each travel can have several bookings, and every booking has a status (new, booked, or canceled).
-- **Agencies** are kept separately in their own directory. A travel just points to one of them. Each agency belongs to a country.
+- **Agencies** are kept separately in their own separate BO. A travel just points to one of them. Each agency belongs to a country.
 
 On the UI, you can:
 
