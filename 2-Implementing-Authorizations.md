@@ -106,7 +106,7 @@ You already know *what* each role experiences from the sections above. Here is t
 
 ### Reference Scenario
 
-For reference, consult the completed implementation in package `/DMO/FLIGHT_AUTH` on system AI6. Open it in ADT with **Navigate → Open ABAP Development Object** (Ctrl+Shift+A) and search for the object name, or use the direct URL: <https://95dd9c04-b618-4e5c-beb1-be3d70277ded.abap-web.eu10.hana.ondemand.com:443/sap/bc/adt/packages/%2fdmo%2fflight_auth?version=active&sap-client=100>. Use it for reference only; do not modify it.
+For reference, consult the completed implementation in package `/DMO/FLIGHT_AUTH` on system AI6. Open it in ADT with **Navigate → Open ABAP Development Object** (Ctrl+Shift+A) and search for the object name, or paste this ADT link into **Navigate → Open ADT Link** (Ctrl+Alt+O): `adt://AI6/sap/bc/adt/packages/%2fdmo%2fflight`. Use it for reference only; do not modify it.
 
 ---
 
@@ -146,7 +146,7 @@ We start at the two broadest levels: what the Intern may **see**, and whether th
 
 Business roles `ZDMO_AGENT` (Agent read/write) and `ZDMO_INTERN` (Intern read-only) are pre-created for you. Both map to authorization objects that the DCL roles reference.
 
-Create the DCL roles, one per exposed entity. In ADT, right-click your package and choose **New → Other ABAP Repository Object → Core Data Services → Access Control**. Name it after the entity it protects (e.g. `ZAU_R_TRAVEL###`); ADT fills in the `define role` skeleton automatically.
+Create six DCL roles: one for each of the two base table entities (`ZAU_R_TRAVEL###`, `ZAU_R_BOOKING###`), one for each of their draft tables (`ZAU_R_TRAVEL_D###`, `ZAU_R_BOOKING_D###`), and one for each of the two projection views (`ZAU_C_TRAVEL###`, `ZAU_C_BOOKING###`). In ADT, right-click your package and choose **New → Other ABAP Repository Object → Core Data Services → Access Control**. Name it after the entity it protects (e.g. `ZAU_R_TRAVEL###`); ADT fills in the `define role` skeleton automatically.
 
 The working syntax for `aspect pfcg_auth` in CDS DCL is:
 
@@ -208,13 +208,11 @@ define role ZAU_R_BOOKING### {
 
 </details>
 
-Create one matching DCL role per exposed entity:
+The remaining four roles — the two projections and the two draft tables — are all simple inheritance cases. None of them introduce a new `pfcg_auth` condition; they just delegate to the base roles already defined above:
 
 - The projection views `ZAU_C_TRAVEL###` and `ZAU_C_BOOKING###` each use `inheriting conditions from entity <base>`. They require neither `replacing` nor a second `pfcg_auth` condition because the base role already defines the restrictions.
 - The draft Travel role (`ZAU_R_TRAVEL_D###`) uses the same plain `inheriting conditions from entity ZAU_R_TRAVEL###`, no `replacing`.
 - The draft Booking role is the simple case: it inherits directly from the *active* Booking role (`ZAU_R_BOOKING###`) and needs neither a `replacing` clause nor a second `pfcg_auth` condition. The active Booking role already carries both; the draft role just delegates to it.
-
-The remaining four DCL roles (projections and drafts):
 
 ```
 @EndUserText.label: 'Read access Travel projection'
@@ -255,8 +253,6 @@ define role ZAU_R_BOOKING_D### {
 #### 1.2 Activate the DCL check on every exposed entity
 
 Switch every entity from `#NOT_REQUIRED` to `#CHECK` in `ZWORKSHOP_###_AUTH`, all six: `ZAU_R_TRAVEL###`, `ZAU_R_BOOKING###`, `ZAU_R_TRAVEL_D###`, `ZAU_R_BOOKING_D###`, `ZAU_C_TRAVEL###`, and `ZAU_C_BOOKING###`. These settings control only the **activation-time warning**: `#CHECK` tells the compiler to expect a DCL role and emit a warning if none is assigned; `#NOT_REQUIRED` suppresses that warning. At runtime the behavior is the same either way: if a DCL role is assigned, the framework always applies it. Switching to `#CHECK` here turns the warning back on, so the compiler flags any entity that is still missing a role.
-
-
 
 #### 1.3 Wire the global authorization in the `Travel` behavior pool
 
