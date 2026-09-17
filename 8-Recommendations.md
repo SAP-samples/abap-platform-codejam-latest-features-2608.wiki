@@ -48,7 +48,7 @@ Generate your UI Service using the OData UI Service wizard. The goal is to:
 The entities and data fields you want to use for your application are entirely up to you, but to experience the Recommendation feature, it would make sense to have one field as an input field (e.g. `Description`) for the AI to process and an output field (e.g. `Destination`) where you can add a value help to.
 
 Your prompt could look like this, where `###` is your assigned participant number:
-> Create a transactional application for a travel agency. Create a root entity for travels. Add some fields like description, destination and accommodation with meaningful names. Create all repository objects with the prefix 'RE_' and the suffix '###'.
+> Create a transactional application for a travel agency with one node. Create a root entity for travels. Add some fields like "Description", "Destination" and "Accommodation". Create all repository objects with the prefix "RE_" and the suffix "###".
 
 After generating your BO, you should try to launch the Fiori Elements App Preview from the Service Binding artifact to verify that the UI Service works as expected end-to-end.
 
