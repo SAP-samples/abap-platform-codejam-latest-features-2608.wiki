@@ -21,7 +21,7 @@ Agents can **see every travel and booking**, with nothing hidden. They can chang
 - **Booking fee** is accepted only **up to 10,000**; a higher value is rejected with an error.
 - Agencies from **Germany (DE)** can't be assigned. They don't appear in the search dialog.
 
-To test as an Agent, log on with the business user `codejam-wdf-###@abapcloud.sap`, which is mapped to the Agent business role (`ZDMO_AGENT`).
+To test as an Agent, log on with the business user `codejam-tst-###@abapcloud.sap`, which is mapped to the Agent business role (`ZDMO_AGENT`).
 
 ### The Intern
 
@@ -75,6 +75,9 @@ You already know *what* each role experiences from the sections above. Here is t
      - [3.2.1 Opt `Travel` into privileged access](#321-opt-travel-into-privileged-access)
      - [3.2.2 Projection, action parameter, and BDEF on `Agency`](#322-the-unrestricted-projection-action-parameter-and-bdef)
      - [3.2.3 `Agency` behavior pool: global authorization + privileged write to Travel](#323-agency-behavior-pool-get-global-authorization-then-the-privileged-write-to-travel)
+4. [Verify Your Implementation](#verify-your-implementation)
+5. [Pitfalls & Lessons Learned](#pitfalls--lessons-learned)
+6. [Feedback](#feedback)
 
 >#### 💡  Development Effort: **XL**  💡
 
@@ -1342,9 +1345,20 @@ Because the write uses `WITH PRIVILEGED ACCESS` / `PRIVILEGED`, an Intern can as
 
 ## Verify Your Implementation
 
+> [!IMPORTANT]
+> **Testing your own implementation requires a deployed app**
+>
+> The authorization behavior can only be observed in a **deployed** Fiori app, not in the ABAP preview. To test your own implementation end to end:
+>
+> 1. Deploy the app. See [Develop an SAP Fiori Application UI and Deploy it to ABAP Using Visual Studio Code](https://help.sap.com/docs/sap-btp-abap-environment/abap-environment/develop-sap-fiori-application-ui-and-deploy-it-to-abap-using-visual-studio-code?version=Cloud) for deployment details.
+> 2. This generates a **business catalog** for the app.
+> 3. Use your codejam-wdf-###@abapcloud.sap user to add your deployed service to the IAM apps ZDMO_FLIGHT_AUTH_AGENT_EXT and
+ZDMO_FLIGHT_AUTH_INTERN_EXT.
+
+
 All four authorization levels from **The Authorization Model** are now in place: Read filtering via DCL (section 1), Global write blocking (section 1), Instance-level fee and country checks plus Precheck (sections 2 and 3.1), and one deliberate privileged bypass (section 3.2). The two experiences described in **Two Roles, Two Experiences** at the start are the visible result. Log on as each role to confirm them.
 
-The roles and value ranges are listed in the **Business Roles** table at the top of the Development Guide above. Log on with the business user mapped to each role: `codejam-wdf-###@abapcloud.sap` for the Agent role, and `tst-codejam-###@abapcloud.sap` for the Intern role.
+The roles and value ranges are listed in the **Business Roles** table at the top of the Development Guide above. Log on with the business user mapped to each role: `codejam-tst-###@abapcloud.sap` for the Agent role, and `tst-codejam-###@abapcloud.sap` for the Intern role.
 
 ### Sections 1 and 2: DCL, global authorization, fee validation
 
