@@ -6,8 +6,6 @@ You're looking at a small travel-management application, built as a draft-enable
 - **Bookings** live inside a travel. Each travel can have several bookings, and every booking has a status (new, booked, or canceled).
 - **Agencies** are kept separately in their own BO. A travel just points to one of them. Each agency belongs to a country.
 
-
-
 Right now, anyone who can open the app can see and change everything. That's exactly what this guide fixes. Everything below adds *authorization* on top of this already-working app. You won't build new screens or entities; you'll decide **who gets to see and do what**.
 
 ---
@@ -64,7 +62,7 @@ You already know *what* each role experiences from the sections above. Here is t
 
 1. [Intern read-only role via DCL](#1-implement-the-intern-role-with-dcl-using-travel-and-booking)
    - [1.1 Write and activate six DCL roles](#11-wire-the-read-side-in-dcl)
-   - [1.2 Reference DCL roles in the BDEF](#12-activate-the-dcl-check-on-every-exposed-entity)
+   - [1.2 Activate the DCL check on every entity](#12-activate-the-dcl-check-on-every-exposed-entity)
    - [1.3 Global authorization in the `Travel` behavior pool](#13-wire-the-global-authorization-in-the-travel-behavior-pool)
 2. [Booking Fee limit](#2-implement-booking-fee-limitation-using-the-foredit-field)
    - [2.1 Declare `BookingFeeForEdit` and required BDEF entries](#21-bdef-existing-and-required-declarations)
@@ -1086,9 +1084,9 @@ ENDCLASS.
 
 *This section deliberately **bypasses** the levels built so far.*
 
-Everything up to now added restrictions. This last piece is the counterpoint: one administrative action that is *allowed* to ignore them. `Agency` is its own root entity, not a Travel child. 
+Everything up to now added restrictions. This last piece is the counterpoint: one administrative action that is *allowed* to ignore them. `Agency` is its own root entity, not a Travel child, so assigning one to a Travel means an action on the `Agency` BO that writes a field on the `Travel` BO.
 
-<a id="ref-pitfall-2"></a>The reference implementation executes this in **`PRIVILEGED` mode**. Assigning an agency is an administrative operation that bypasses Travel read access (`ZDMO_R_AU`), fee authorization (`ZDMO_U_AU`), and country authorization (`ZDMO_TRVL`) for this action. `IN LOCAL MODE` is restricted to a BO's own behavior pool. `PRIVILEGED` is valid when writing another BO only when the target entity explicitly enables it. See [Pitfall 2](#2-actions-that-write-another-bo-must-not-run-in-local-mode-but-privileged-is-a-valid-alternative) for the distinction.
+<a id="ref-pitfall-2"></a>The reference implementation executes this assignment in **`PRIVILEGED` mode**. Assigning an agency is an administrative operation that bypasses Travel read access (`ZDMO_R_AU`), fee authorization (`ZDMO_U_AU`), and country authorization (`ZDMO_TRVL`) for this action. `IN LOCAL MODE` is restricted to a BO's own behavior pool. `PRIVILEGED` is valid when writing another BO only when the target entity explicitly enables it. See [Pitfall 2](#2-actions-that-write-another-bo-must-not-run-in-local-mode-but-privileged-is-a-valid-alternative) for the distinction.
 
 ##### 3.2.1 Opt Travel into privileged access
 
