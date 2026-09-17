@@ -184,6 +184,7 @@ Ready to let GitHub Copilot generate a full RAP app for you? Continue with **[Ex
 >Package: ZWORKSHOP_###_VSC
 >Entity 1: Travel, based on the structure /DMO/TRAVEL_DATA
 >Entity 2: Booking, based on the structure /DMO/BOOKING_DATA (child of Travel)
+>Create Travel and Booking with Table Entities
 >All generated object names should end with the prefix "VS_" and suffix "###"
 >```
 
