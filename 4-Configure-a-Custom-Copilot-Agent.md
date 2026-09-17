@@ -44,7 +44,7 @@ It tells Copilot things like:
  1. In View Tab, open the Command Palette (Ctrl + Shift + P| Cmd + Shift + P).
  2. Type ``` ABAP: New Destination ``` and select **"ABAP:New Destination..."**.
  3. Select HTTP as the connection type.
- 4. Enter the **system URL** of your ABAP Cloud system: ``` https://95dd9c04-b618-4e5c-beb1-be3d70277ded.abap.eu10.hana.ondemand.com ```
+ 4. Enter the **system URL** of your ABAP Cloud system: 
  5. Press **Enter**, then enter a short ID for this destination: ``` AI6 ```
  6. Press **Enter**. The connection is established.
  7. Open the Command Palette (Ctrl + Shift + P| Cmd + Shift + P).
