@@ -1,6 +1,6 @@
 ## Introduction
 
-You're looking at a small travel-management application, built as a draft-enabled RAP Business Object from the Flight Reference Scenario and running as a **SAP Fiori elements** app. Think of it as a mini booking tool with three things in it:
+You're looking at a small travel-management application, built as a draft-enabled RAP Business Object from the Flight Reference Scenario. Think of it as a mini booking tool with three things in it:
 
 - **Travels** are the heart of the app. A travel has a total price, a booking fee, and an assigned travel **agency**.
 - **Bookings** live inside a travel. Each travel can have several bookings, and every booking has a status (new, booked, or canceled).
