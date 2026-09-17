@@ -35,7 +35,7 @@ This guide walks you through the four core ADT for VS Code mechanics you will us
 - Access to the [AI6 ABAP System](https://95dd9c04-b618-4e5c-beb1-be3d70277ded.abap-web.eu10.hana.ondemand.com/ui#Shell-home) in a SAP BTP ABAP environment (see **Technical Setup** in the sidebar)
 - Completed Exercise 1 (ADT MCP Server enabled)
 
-### 1. Create a New ABAP Object
+### 1. How to create a New ABAP Object in VS Code
 
 Every ABAP object type (CDS data definition, service definition, service binding, class, etc.) is created through the same VS Code dialog.
 
@@ -60,7 +60,7 @@ The object is created as **inactive** in the ABAP Repository, appears under the 
 >[!Note]
 >You'll use this exact same dialog to create every object in the rest of RAP 130 — CDS views, service definitions, service bindings, and more.
 
-### 2. Activate ABAP Objects
+### 2. How to activate ABAP Objects in VS Code
 
 Objects must be **activated** before they are usable (visible in the ABAP Dictionary, callable at runtime).
 
@@ -82,11 +82,11 @@ Objects must be **activated** before they are usable (visible in the ABAP Dictio
 >[!Note]
 >ADT performs a **syntax check** before activation. Activation may succeed even with syntax errors — check the **Problems** panel afterward. Warnings don't block activation.
 
-### 3. Create and Test a Business Service
+### 3. How to create and test a Business Service in VS Code
 
 A **business service** = a **service definition** (what data to expose) + a **service binding** (which protocol: OData V2, V4, SQL, InA).
 
-**Step 1 — Create the Service Definition**
+**Step 1 — Creating a Service Definition**
 
 1. Command Palette (`Ctrl+Shift+P` / `Cmd+Shift+P`) → **ABAP: Create New ABAP Object**
 2. Select **Service Definition**
@@ -103,7 +103,7 @@ define service ZVS_UI_TRAVEL_O4### {
 
 5. Save and activate (→ Exercise 1.4.2)
 
-**Step 2 — Create the Service Binding**
+**Step 2 — Creating a Service Binding**
 
 1. Command Palette (`Ctrl+Shift+P` / `Cmd+Shift+P`) → **ABAP: Create New ABAP Object**
 2. Select **Service Binding**
@@ -116,7 +116,7 @@ define service ZVS_UI_TRAVEL_O4### {
 6. Assign transport request → **Finish**
 7. Activate the binding (→ Exercise 1.4.2)
 
-**Step 3 — Publish and Preview**
+**Step 3 — Publishing and Previewing a Service**
 
 1. Open the service binding in the editor
 2. Click **Publish** to register the service
