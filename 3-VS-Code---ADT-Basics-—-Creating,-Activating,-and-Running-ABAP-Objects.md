@@ -164,6 +164,7 @@ The **Explorer** sidebar (left side of VS Code) shows your ABAP project structur
 | Save | `Ctrl+S` | `Cmd+S` |
 | Find/Replace | `Ctrl+H` | `Cmd+H` |
 | Run ABAP Unit Tests | `Ctrl+Shift+F10` | `Cmd+Shift+F10` |
+| Run ABAP Application (Console) | `F5` | `F5` |
 
 ---
 
