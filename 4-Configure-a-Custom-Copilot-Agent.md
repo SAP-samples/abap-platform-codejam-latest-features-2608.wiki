@@ -35,7 +35,7 @@ It tells Copilot things like:
 > [!IMPORTANT] 
 > Please first ensure that your ADT MCP Server is running as below by enabling it via Visual Studio Code Settings. 
 
-<img width="1111" height="358" alt="whiteadtmcpenabled" src="https://github.tools.sap/user-attachments/assets/28a14997-9ffb-4e0c-a4fa-9f0a27b88290" />
+<img width="1111" height="358" alt="whiteadtmcpenabled" src="images/agent-adt-mcp-enabled.png" />
 
 ## 2. Connect to the system via Visual Studio Code and add your ABAP Destination as Folder to your Workspace  
 >[!TIP]
@@ -63,7 +63,7 @@ The steps below show you how to configure a Custom Agent in Visual Studio Code.
 
   Visual Studio Code opens automatically a new MD file (with the name you gave) for editing (stored in .github/ in your workspace): 
    
-<img width="1234" height="320" alt="mdfile" src="https://github.tools.sap/user-attachments/assets/9d91a0fd-6399-4418-99de-1fd9efc3b34e" />
+<img width="1234" height="320" alt="mdfile" src="images/agent-md-file.png" />
 
 Click the agent selector icon (</>) in the Copilot Chat again — your MyRAPAgent### now appears in the list. Select it to activate it. 
 
@@ -73,7 +73,7 @@ Click the agent selector icon (</>) in the Copilot Chat again — your MyRAPAgen
 ## 4. Initial adjustment of your Agent MD file
  1. Enable the button Configure Tools by removing the '#' in front of tools. This allows you to always synchronize with Tools similarly as in the Copilot Chat. 
  
-<img width="1200" height="800" alt="ConfigureTools" src="https://github.tools.sap/user-attachments/assets/edd6358c-2235-45db-aeed-23064afc2976" />
+<img width="1200" height="800" alt="ConfigureTools" src="images/agent-configure-tools.png" />
 
 
  2. Replace the default content with some initial instructions tailored for this CodeJam. For example:
@@ -90,7 +90,7 @@ Click the agent selector icon (</>) in the Copilot Chat again — your MyRAPAgen
 
  3. Replace `###` with your participant number for your RAP Agent instructions. You can do this via the Copilot chat, by giving the prompt: `Change my suffix from '###' to 'insert_your_participant_number'`. MyRAPAgent### knows exactly the file to change and asks for your permission to do these changes. After clicking "Allow Once", the change will take place and can be seen as below (in this example the suffix is '046'). 
 
-<img width="930" height="599" alt="suffixchanged" src="https://github.tools.sap/user-attachments/assets/4098b5e1-2d1e-4eb6-ad5f-44c275e7afdb" />
+<img width="930" height="599" alt="suffixchanged" src="images/agent-suffix-changed.png" />
 
 
 You can certainly change your suffix also directly to the MD file. Save the MD file (Ctrl+S / Cmd+S).
@@ -105,31 +105,31 @@ Now that you have some initial instructions to your RAP Agent, let us create our
 
  * Run abap Generators-list generators 
 
-<img width="1049" height="486" alt="1listgenerators" src="https://github.tools.sap/user-attachments/assets/5f4d8d0c-9435-446c-a9ca-c622b2651de7" />
+<img width="1049" height="486" alt="1listgenerators" src="images/agent-list-generators.png" />
 
  
  * Run abap_generators-get schema
 
-<img width="967" height="337" alt="2getschema" src="https://github.tools.sap/user-attachments/assets/72903545-20b4-4cff-ae26-86c33c6ff712" />
+<img width="967" height="337" alt="2getschema" src="images/agent-get-schema.png" />
 
 
  * Run abap_transport-get
 
-<img width="987" height="328" alt="3abaptransportget" src="https://github.tools.sap/user-attachments/assets/77f32b03-cbe7-4b39-b570-ac746c7f28a0" />
+<img width="987" height="328" alt="3abaptransportget" src="images/agent-transport-get.png" />
 
 
  * Run abap_generators-generate objects 
 
-<img width="970" height="299" alt="4generateobjects" src="https://github.tools.sap/user-attachments/assets/1cf9e9cb-632b-42cf-862f-1465abf5b41b" />
+<img width="970" height="299" alt="4generateobjects" src="images/agent-generate-objects.png" />
 
 
  * Activation of objects: The generation of the RAP Business Object will take some seconds. After you allow the changes, as a result you should see a RAP managed Business Object created for you in your package in AI6. All your RAP Business Objects artifacts should be active. 
 
-<img width="675" height="323" alt="ActivationSuccessful" src="https://github.tools.sap/user-attachments/assets/4d4c5781-f016-4579-9f16-32c431376e5b" />
+<img width="675" height="323" alt="ActivationSuccessful" src="images/agent-activation-successful.png" />
 
  * For publishing the Service Binding, look for the button **"Publish"** inside the file and press it. Save and Activate the file.
 
-<img width="767" height="507" alt="PublishButton" src="https://github.tools.sap/user-attachments/assets/10157245-d4da-4782-a822-1667bc832ff3" />
+<img width="767" height="507" alt="PublishButton" src="images/agent-publish-button.png" />
 
 
 ## 6. Add a new field to your RAP Business Object
@@ -137,24 +137,24 @@ Now that you have some initial instructions to your RAP Agent, let us create our
  1. In case you need to add a new field to your BO, this is easily achievable with your RAP Agent. Give the following prompt to the chat: `Add a new field named MyRAPField### of type char to my BO`. Keep in mind that ### corresponds to your participant number.
 Your RAP Agent will ask you for the allowance to add the field in the corresponding artifacts like below: 
 
-<img width="988" height="150" alt="allowaddfields" src="https://github.tools.sap/user-attachments/assets/394d09a4-9c06-484c-ae8e-08d59102cf7f" />
+<img width="988" height="150" alt="allowaddfields" src="images/agent-allow-add-fields.png" />
 
 
  Once allowed, you can check that the field is added to all corresponding layers to your BO like below: 
 
 
-<img width="863" height="680" alt="root" src="https://github.tools.sap/user-attachments/assets/5b3c6549-41ab-4a2c-bed8-4ff1a6e6a0fd" />
+<img width="863" height="680" alt="root" src="images/agent-root.png" />
 
-<img width="613" height="484" alt="drafroot" src="https://github.tools.sap/user-attachments/assets/04303161-0417-4c7f-860b-9534e46339db" />
+<img width="613" height="484" alt="drafroot" src="images/agent-draft-root.png" />
 
-<img width="983" height="693" alt="projection" src="https://github.tools.sap/user-attachments/assets/957d799c-164b-4fc6-b7fa-4a492c5b2802" />
+<img width="983" height="693" alt="projection" src="images/agent-projection.png" />
 
 > [!IMPORTANT] 
 > The Agent sometimes might not add the field to your Metadata Extension. In case it does not, please add it via the prompt: `Add the field MyRAPField### to my MetaDataExtension.`  
 
  2. Persist the rule to your MD file by prompting in the chat: `Persist the "Add a field named MyRAPField### of type char" as a rule `. This will adjust your MD file accordingly. 
 
-<img width="990" height="674" alt="persistruleAddField" src="https://github.tools.sap/user-attachments/assets/ae6748e4-1122-4802-ac50-027cedc76336" />
+<img width="990" height="674" alt="persistruleAddField" src="images/agent-persist-add-field-rule.png" />
 
 
 ## 7. Add a determination to your Business Object. 
@@ -162,25 +162,25 @@ Your RAP Agent will ask you for the allowance to add the field in the correspond
  1. Continue to customize your RAP Agent by adding a determination for your Business Object. For instance, give the following prompt in the chat: 
 `Add a determination that sets the value of field MyRAPField### to 'SetByAgent' on create and modify.` Your RAP Agent will ask for your allowance and apply the change at your BDEF and Behavior Implementation Class as below: 
 
-<img width="976" height="258" alt="determination_allow_changes" src="https://github.tools.sap/user-attachments/assets/4c9862e0-6204-453a-8e4a-da75e1daf80c" />
+<img width="976" height="258" alt="determination_allow_changes" src="images/agent-determination-allow-changes.png" />
 
 
  The added syntax for the determination can be seen at the BDEF:
 
-<img width="1217" height="607" alt="bdef_det" src="https://github.tools.sap/user-attachments/assets/157f72e9-a542-4053-9575-85f7a16245ad" />
+<img width="1217" height="607" alt="bdef_det" src="images/agent-bdef-determination.png" />
  
  The implementation of the determination will be added to the Behavior Implementation: 
 
-<img width="1000" height="500" alt="bil_det" src="https://github.tools.sap/user-attachments/assets/db8667bd-fb1e-4f18-923e-4d369648c2ba" />
+<img width="1000" height="500" alt="bil_det" src="images/agent-bil-determination.png" />
 
 
  2. Persist the rule to your MD file. Similarly, as at the example above, you can persist this rule to your MD file, so that when generating the next RAP Business Object, this determination will be included. If you are at the same session, just add the prompt `Persist this determination to my MD file` and the RAP Agent will add this to your MD file like below: 
 
-<img width="1180" height="623" alt="persist_det_keep" src="https://github.tools.sap/user-attachments/assets/6e605c1e-ff89-4b8e-b574-e473992c63ca" />
+<img width="1180" height="623" alt="persist_det_keep" src="images/agent-persist-determination.png" />
 
  You should see the added determination in your BO. Test it in UI and you will see that it works as expected.
 
-<img width="1318" height="400" alt="UI_DET" src="https://github.tools.sap/user-attachments/assets/59c3dad5-cadf-4314-81bb-25be403752bf" />
+<img width="1318" height="400" alt="UI_DET" src="images/agent-ui-determination.png" />
 
 
 ## 8. Create another ABAP RAP Business BO with your customized RAP Agent 
@@ -193,11 +193,11 @@ As you may have noticed, for simplicity reasons we added the rules for your RAP 
 Thus, you will be able to customize your Agent according to your needs and be able to let it do the recursive tasks for you. 
 
 For this task, inside your `ZWORKSHOP_###_AGENT` package, please create a subpackage named `ZWORKSHOP_###_AGENT_TripBO` and adjust your MD file, accordingly: 
-<img width="974" height="671" alt="packagechanged" src="https://github.tools.sap/user-attachments/assets/49bbffef-f2a6-42d4-ac9d-0a01fde40c0d" />
+<img width="974" height="671" alt="packagechanged" src="images/agent-package-changed.png" />
 
 Give the prompt `Create a RAP managed Trip Business Object with Table Entities.` Please choose "Trip" or another name for your artifacts to avoid the existing global names. Your RAP Agent will now create your second RAP Business Object at your package `ZWORKSHOP_###_AGENT_TripBO` subpackage with all the rules defined at the MD file as it below: 
 
-<img width="948" height="482" alt="newBOactivated" src="https://github.tools.sap/user-attachments/assets/96caac35-4d4b-4967-ba2e-2607f39eef1e" />
+<img width="948" height="482" alt="newBOactivated" src="images/agent-new-bo-activated.png" />
 
 ## 9. Be creative! 
 

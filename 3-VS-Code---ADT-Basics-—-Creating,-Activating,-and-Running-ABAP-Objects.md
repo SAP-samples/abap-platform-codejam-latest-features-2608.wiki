@@ -126,7 +126,7 @@ define service ZVS_UI_TRAVEL_O4### {
 3. Click **Preview** to open the Fiori Elements app in your browser
 4. Test the app (list report, object page, create/update/delete if enabled)
 
-<img width="602" height="438" alt="image" src="https://github.tools.sap/user-attachments/assets/2d572358-9f41-45a7-b9c2-4de3afbf19a5" />
+<img width="602" height="438" alt="image" src="images/adt-service-preview.png" />
 
 
 >[!Note]
@@ -136,7 +136,7 @@ define service ZVS_UI_TRAVEL_O4### {
 
 The **Explorer** sidebar (left side of VS Code) shows your ABAP project structure, grouped by object type:
 
-<img width="200" height="308" alt="image" src="https://github.tools.sap/user-attachments/assets/2f487c93-e0b3-4c0d-a4f6-73fea856c8f2" />
+<img width="200" height="308" alt="image" src="images/adt-project-explorer.png" />
 
 
 
