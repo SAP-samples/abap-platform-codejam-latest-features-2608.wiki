@@ -3,7 +3,9 @@
 The _Collaborative Draft_ feature enables multiple users of a Fiori Application to work simultaneously and collaboratively on the same draft instance of an entity, similar to co-working experiences one might be already used to from working with other state of the art web applications. The creator of a draft instance and all other authorized users are allowed to modify, activate, resume or discard the draft instance. To accomplish this, a permanent WebSocket-connection is established between the client and the ABAP Application Server to transfer data in real-time. It is also possible to invite other users to collaborate with you on a draft instance. However, an explicit invitation is not required to join a collaborative draft.
 
 ![image](images/cd_001_collaboration.gif)
-
+<!-->
+Hugo
+<-->
 The purpose of the guide is provide you with basic information on how to include the Collaborative Draft feature in a _RAP_ _Business Object_ (BO) that you generate with the _OData UI Service from Scratch_ generator.
 
 You will also be provided with some pointers and ideas on how to expand your BO and enhance it with additional functionality, while having the opportunity to raise questions and address feedback directly. 
